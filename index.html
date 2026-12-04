@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tokyo Winter Trip 2026 | Dec 11 – Dec 16 (Interactive Map & Itinerary)</title>
+  <title>Tokyo Winter Trip 2026 | Dec 11 – Dec 16 (OSM & Esri Interactive Map)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  
-  <!-- Leaflet Interactive Map CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  
+
+  <!-- Leaflet CSS (No API Key Required) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -130,6 +130,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .jump-map-btn {
@@ -150,6 +151,24 @@
       color: #0b1120;
     }
 
+    .jump-add-btn {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--accent-emerald);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .jump-add-btn:hover {
+      background: var(--accent-emerald);
+      color: #064e3b;
+    }
+
     .sync-status {
       display: flex;
       align-items: center;
@@ -166,19 +185,8 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background-color: var(--accent-amber);
-      box-shadow: 0 0 8px var(--accent-amber);
-      transition: all 0.3s ease;
-    }
-
-    .status-dot.connected {
       background-color: var(--accent-emerald);
       box-shadow: 0 0 10px var(--accent-emerald);
-    }
-
-    .status-dot.offline {
-      background-color: var(--accent-rose);
-      box-shadow: 0 0 8px var(--accent-rose);
     }
 
     /* Hero Section */
@@ -213,7 +221,7 @@
 
     .hero p {
       color: var(--text-muted);
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto 24px;
       font-size: 0.98rem;
     }
@@ -329,17 +337,18 @@
 
     .map-layout {
       display: grid;
-      grid-template-columns: 1fr 290px;
+      grid-template-columns: minmax(0, 1fr) 290px;
       gap: 16px;
     }
 
     #tokyoMap {
       width: 100%;
+      min-width: 0;
       height: 450px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
       z-index: 2;
-      background: #0f172a;
+      background: #1e293b;
     }
 
     .map-sidebar {
@@ -463,13 +472,21 @@
       margin-bottom: 4px;
       color: #ffffff;
     }
+    .popup-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
     .popup-link {
       display: inline-block;
-      margin-top: 6px;
       color: #38bdf8;
       font-weight: 700;
       text-decoration: none;
       font-size: 0.8rem;
+    }
+    .popup-link.reserve {
+      color: #34d399;
     }
     .popup-link:hover {
       text-decoration: underline;
@@ -507,6 +524,9 @@
       padding: 14px;
       position: relative;
       transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .hotel-night:hover {
@@ -537,6 +557,259 @@
     .night-note {
       font-size: 0.76rem;
       color: var(--text-muted);
+    }
+
+    .night-reserve-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      text-decoration: none;
+    }
+
+    .night-reserve-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Easy + Complex Planner Composer with Live Place Autocomplete */
+    .planner-composer {
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 40;
+    }
+
+    .composer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .composer-top h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: 150px 135px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .field-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    /* Place Search Autocomplete Dropdown */
+    .place-autocomplete-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .place-input-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .place-input-inner input {
+      padding-right: 110px;
+    }
+
+    .matched-pill {
+      position: absolute;
+      right: 8px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--accent-emerald);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .matched-pill.visible {
+      display: inline-flex;
+    }
+
+    .place-suggestions {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 999;
+      display: none;
+    }
+
+    .place-suggestions.open {
+      display: block;
+    }
+
+    .suggestion-header {
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(30, 41, 59, 0.75);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 10px 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover,
+    .suggestion-item.active {
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .suggestion-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .suggestion-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .suggestion-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-status {
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .advanced-toggle-btn {
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: var(--accent-indigo);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .advanced-toggle-btn:hover {
+      background: rgba(129, 140, 248, 0.26);
+    }
+
+    .advanced-drawer {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-subtle);
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .advanced-drawer.open {
+      display: grid;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .smart-parse-hint {
+      grid-column: 1 / -1;
+      font-size: 0.76rem;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 7px 11px;
+      border-radius: 8px;
     }
 
     /* Filter & Action Bar */
@@ -582,6 +855,7 @@
 
     .action-btns {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -643,6 +917,7 @@
     .day-badges {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
 
@@ -674,6 +949,24 @@
       border: 1px solid rgba(192, 132, 252, 0.3);
     }
 
+    .quick-day-add-btn {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--accent-emerald);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .quick-day-add-btn:hover {
+      background: var(--accent-emerald);
+      color: #064e3b;
+    }
+
     /* Timeline Items */
     .timeline {
       padding: 20px 24px;
@@ -696,6 +989,11 @@
     .task-item:hover {
       background: rgba(15, 23, 42, 0.88);
       border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .task-item.newly-added {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(15, 23, 42, 0.82);
     }
 
     .task-item.completed {
@@ -765,6 +1063,14 @@
 
     .task-content {
       flex: 1;
+      min-width: 0;
+    }
+
+    .task-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .task-meta {
@@ -784,6 +1090,24 @@
       border-radius: 6px;
     }
 
+    .cost-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .custom-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #e0e7ff;
+      background: rgba(129, 140, 248, 0.22);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
     .cat-tag {
       font-size: 0.72rem;
       font-weight: 700;
@@ -797,12 +1121,42 @@
     .cat-shop { background: rgba(251, 191, 36, 0.16); color: var(--accent-amber); }
     .cat-hotel { background: rgba(52, 211, 153, 0.16); color: var(--accent-emerald); }
     .cat-konbini { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
+    .cat-transit { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+
+    .delete-task-btn {
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      color: var(--accent-rose);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .delete-task-btn:hover {
+      background: var(--accent-rose);
+      color: #0b1120;
+    }
 
     .task-title {
       font-size: 1.04rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 4px;
+    }
+
+    .clickable-place-title {
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .clickable-place-title:hover {
+      color: var(--accent-blue);
+      text-decoration: underline;
     }
 
     .task-desc {
@@ -845,6 +1199,26 @@
 
     .map-link:hover {
       text-decoration: underline;
+    }
+
+    .reserve-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .reserve-link:hover {
+      background: var(--accent-amber);
+      color: #0b1120;
     }
 
     .fly-pin-btn {
@@ -950,6 +1324,7 @@
       cursor: pointer;
       font-family: inherit;
       transition: opacity 0.2s;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -972,6 +1347,15 @@
       }
       .map-sidebar {
         height: 220px;
+      }
+      .quick-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .place-autocomplete-wrap {
+        grid-column: 1 / -1;
+      }
+      .quick-row button[type="submit"] {
+        grid-column: 1 / -1;
       }
     }
 
@@ -996,12 +1380,15 @@
         <span class="brand-badge">11–16 DEC</span>
       </div>
       <div class="nav-actions">
+        <button class="jump-add-btn" onclick="focusComposer('day1')">
+          ➕ เพิ่มรายการในแผน
+        </button>
         <button class="jump-map-btn" onclick="document.getElementById('mapSection').scrollIntoView({behavior:'smooth'})">
           🗺️ ดูแผนที่ปักหมุด
         </button>
         <div class="sync-status">
           <span class="status-dot" id="syncDot"></span>
-          <span id="syncText">Connecting Firebase...</span>
+          <span id="syncText">OSM & Esri Map</span>
         </div>
       </div>
     </div>
@@ -1013,15 +1400,15 @@
       <div class="hero-tag">❄️ Winter Family Trip • Base: Ikebukuro</div>
       <h1>แผนเที่ยวโตเกียว 11 – 16 ธันวาคม 2026</h1>
       <p>
-        จัดเส้นทางตามโซนรถไฟจาก <strong>Toyoko Inn Ikebukuro Kita-guchi</strong> พร้อมแผนที่ปักหมุดทุกจุดสำคัญ 
-        สลับตึกโรงแรมตามการจองจริง และระบบติ๊กถูกซิงก์เรียลไทม์ผ่าน Firebase
+        จัดเส้นทางตามโซนรถไฟจาก <strong>Toyoko Inn Ikebukuro Kita-guchi</strong> พร้อมแผนที่ OpenStreetMap & Esri World Street Map,
+        ค้นหาสถานที่แบบเลือกจากรายการอัตโนมัติ และปักหมุดลงแผนที่ได้ทันที
       </p>
     </section>
 
     <!-- Progress Tracker -->
     <section class="progress-card">
       <div class="progress-header">
-        <div class="progress-title">✅ ความคืบหน้าทริป (ซิงก์เรียลไทม์ผ่าน Firebase)</div>
+        <div class="progress-title">✅ ความคืบหน้าทริป</div>
         <div class="progress-stats" id="progressText">0 / 0 รายการ (0%)</div>
       </div>
       <div class="progress-bar-bg">
@@ -1032,7 +1419,7 @@
     <!-- Interactive Map Section -->
     <section class="map-section" id="mapSection">
       <div class="map-header">
-        <h2>🗺️ แผนที่ปักหมุดสถานที่ & ร้านอาหารทั้งหมด (กดหมุดเพื่อดูพิกัด)</h2>
+        <h2>🗺️ แผนที่ปักหมุดสถานที่ & ร้านอาหารทั้งหมด (OpenStreetMap / Esri)</h2>
         <div class="map-controls" id="mapFilterControls">
           <button class="map-filter-btn active" data-map-day="all">ทั้งหมด</button>
           <button class="map-filter-btn" data-map-day="hotel">🏨 โรงแรม & 7-11</button>
@@ -1056,9 +1443,10 @@
       <div class="map-legend">
         <div class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span> โรงแรม Toyoko Inn ตึก 1 & ตึก 2</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#fb923c;"></span> 7-Eleven / Lawson / FamilyMart</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span> ร้านอาหาร (Sushiro, Rikimaru, Kura, Hama, Motomura, AFURI)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span> ร้านอาหาร</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#818cf8;"></span> ที่เที่ยว & ไฟคริสต์มาส</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24;"></span> ช้อปปิ้ง (Costco, Nishimatsuya)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24;"></span> ช้อปปิ้ง</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#38bdf8;"></span> การเดินทาง / รถไฟ</div>
       </div>
     </section>
 
@@ -1066,31 +1454,130 @@
     <section aria-label="Hotel Schedule">
       <div class="hotel-grid">
         <div class="hotel-night">
-          <div class="night-date">คืนที่ 1 • ศ. 11 ธ.ค.</div>
-          <div class="night-building">🏨 ตึก 2 (Building 2)</div>
-          <div class="night-note">Toyoko Inn Kita-guchi No.2</div>
+          <div>
+            <div class="night-date">คืนที่ 1 • ศ. 11 ธ.ค.</div>
+            <div class="night-building">🏨 ตึก 2 (Building 2)</div>
+            <div class="night-note">Toyoko Inn Kita-guchi No.2</div>
+          </div>
+          <a class="night-reserve-link" href="https://www.toyoko-inn.com/eng/search/detail/00007/" target="_blank" rel="noopener">จองสาขา Kita-guchi No.2 ↗</a>
         </div>
         <div class="hotel-night switch-day">
-          <div class="night-date">คืนที่ 2 • ส. 12 ธ.ค.</div>
-          <div class="night-building">🔄 ย้ายไป ตึก 1 (Building 1)</div>
-          <div class="night-note">ฝากกระเป๋า 09:30 เช็กอิน 15:00</div>
+          <div>
+            <div class="night-date">คืนที่ 2 • ส. 12 ธ.ค.</div>
+            <div class="night-building">🔄 ย้ายไป ตึก 1 (Building 1)</div>
+            <div class="night-note">ฝากกระเป๋า 09:30 เช็กอิน 15:00</div>
+          </div>
+          <a class="night-reserve-link" href="https://www.toyoko-inn.com/eng/search/detail/00096/" target="_blank" rel="noopener">จองสาขา Kita-guchi No.1 ↗</a>
         </div>
         <div class="hotel-night switch-day">
-          <div class="night-date">คืนที่ 3 • อา. 13 ธ.ค.</div>
-          <div class="night-building">🔄 กลับ ตึก 2 (Building 2)</div>
-          <div class="night-note">เดินข้ามซอยนิดเดียว (1 นาที)</div>
+          <div>
+            <div class="night-date">คืนที่ 3 • อา. 13 ธ.ค.</div>
+            <div class="night-building">🔄 กลับ ตึก 2 (Building 2)</div>
+            <div class="night-note">เดินข้ามซอยนิดเดียว (1 นาที)</div>
+          </div>
+          <a class="night-reserve-link" href="https://www.toyoko-inn.com/eng/search/detail/00007/" target="_blank" rel="noopener">จองสาขา Kita-guchi No.2 ↗</a>
         </div>
         <div class="hotel-night">
-          <div class="night-date">คืนที่ 4 • จ. 14 ธ.ค.</div>
-          <div class="night-building">🏨 ตึก 2 (Building 2)</div>
-          <div class="night-note">พักต่อเนื่องไม่ต้องย้าย</div>
+          <div>
+            <div class="night-date">คืนที่ 4 • จ. 14 ธ.ค.</div>
+            <div class="night-building">🏨 ตึก 2 (Building 2)</div>
+            <div class="night-note">พักต่อเนื่องไม่ต้องย้าย</div>
+          </div>
+          <a class="night-reserve-link" href="https://www.toyoko-inn.com/eng/search/detail/00007/" target="_blank" rel="noopener">จองสาขา Kita-guchi No.2 ↗</a>
         </div>
         <div class="hotel-night">
-          <div class="night-date">คืนที่ 5 • อ. 15 ธ.ค.</div>
-          <div class="night-building">🏨 ตึก 2 (Building 2)</div>
-          <div class="night-note">คืนสุดท้ายก่อนกลับ 16 ธ.ค.</div>
+          <div>
+            <div class="night-date">คืนที่ 5 • อ. 15 ธ.ค.</div>
+            <div class="night-building">🏨 ตึก 2 (Building 2)</div>
+            <div class="night-note">คืนสุดท้ายก่อนกลับ 16 ธ.ค.</div>
+          </div>
+          <a class="night-reserve-link" href="https://www.toyoko-inn.com/eng/search/detail/00007/" target="_blank" rel="noopener">จองสาขา Kita-guchi No.2 ↗</a>
         </div>
       </div>
+    </section>
+
+    <!-- Easy + Complex Add Activity Composer with Live Place Search -->
+    <section class="planner-composer" id="plannerComposer">
+      <div class="composer-top">
+        <h3>➕ เพิ่มกิจกรรม / ค้นหาสถานที่แล้วปักหมุดลงแผนที่</h3>
+        <button type="button" class="advanced-toggle-btn" id="toggleAdvancedBtn">⚙️ รายละเอียดเพิ่มเติม (พิกัดแผนที่ / ลิงก์จอง / งบ / โน้ต)</button>
+      </div>
+
+      <form id="addPlanForm" autocomplete="off">
+        <!-- Easy Mode: Day + Category + Live Place Autocomplete + Add -->
+        <div class="quick-row">
+          <select class="field-control" id="planDaySelect" aria-label="เลือกวัน">
+            <option value="day1">Day 1 (11 ธ.ค.)</option>
+            <option value="day2">Day 2 (12 ธ.ค.)</option>
+            <option value="day3">Day 3 (13 ธ.ค.)</option>
+            <option value="day4">Day 4 (14 ธ.ค.)</option>
+            <option value="day5">Day 5 (15 ธ.ค.)</option>
+            <option value="day6">Day 6 (16 ธ.ค.)</option>
+          </select>
+
+          <select class="field-control" id="planCatSelect" aria-label="หมวดหมู่">
+            <option value="food">🍽️ อาหาร</option>
+            <option value="spot">🗼 สถานที่</option>
+            <option value="shop">🛍️ ช้อปปิ้ง</option>
+            <option value="transit">🚆 การเดินทาง</option>
+            <option value="hotel">🏨 โรงแรม</option>
+            <option value="konbini">🏪 Konbini</option>
+          </select>
+
+          <div class="place-autocomplete-wrap" id="placeAutocompleteWrap">
+            <div class="place-input-inner">
+              <input
+                type="text"
+                class="field-control"
+                id="planTitleInput"
+                placeholder="พิมพ์ชื่อสถานที่ในโตเกียวเพื่อเลือกจากรายการ เช่น Shibuya Sky, Ichiran, Sensoji..."
+                required
+              />
+              <span class="matched-pill" id="matchedPlacePill">📍 เลือกพิกัดแล้ว</span>
+            </div>
+            <div class="place-suggestions" id="placeSuggestions"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">+ เพิ่มลงแผน</button>
+        </div>
+
+        <!-- Complex Mode: Expandable full details -->
+        <div class="advanced-drawer" id="advancedDrawer">
+          <div class="field-group">
+            <label class="field-label" for="planTimeInput">🕒 เวลา / ช่วงเวลา</label>
+            <input type="text" class="field-control" id="planTimeInput" placeholder="เช่น 18:30 หรือ ช่วงบ่าย" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="planCostInput">💴 งบประมาณ / ค่าใช้จ่าย (ถ้ามี)</label>
+            <input type="text" class="field-control" id="planCostInput" placeholder="เช่น ¥2,500 / คน หรือ ฟรี" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="planReserveInput">🎟️ ลิงก์จองออนไลน์ / เว็บไซต์สาขา</label>
+            <input type="url" class="field-control" id="planReserveInput" placeholder="https://..." />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="planCoordsInput">📍 พิกัดแผนที่ (อัปเดตอัตโนมัติเมื่อเลือกสถานที่)</label>
+            <input type="text" class="field-control" id="planCoordsInput" placeholder="35.xxxx, 139.xxxx หรือวางลิงก์แผนที่" />
+          </div>
+
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="field-label" for="planDescInput">📝 รายละเอียด / ที่อยู่ / วิธีเดินทาง</label>
+            <input type="text" class="field-control" id="planDescInput" placeholder="เช่น ออกทางออก East Exit เดิน 3 นาที เมนูแนะนำ..." />
+          </div>
+
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="field-label" for="planTipInput">💡 ทิปส์เพิ่มเติม / ข้อควรระวัง</label>
+            <input type="text" class="field-control" id="planTipInput" placeholder="เช่น ควรไปก่อน 17:30 เพื่อเลี่ยงคิวยาว" />
+          </div>
+
+          <div class="smart-parse-hint">
+            ✨ <strong>ค้นหาสถานที่อัจฉริยะ (OpenStreetMap Search):</strong> พิมพ์ชื่อร้านหรือสถานที่ในโตเกียว แล้วคลิกเลือกจากรายการที่เด้งขึ้นมา ระบบจะดึงพิกัดจริง ปักหมุดลงบนแผนที่ และเพิ่มรายการไว้ด้านล่างของวันนั้นทันที
+          </div>
+        </div>
+      </form>
     </section>
 
     <!-- Filters & Controls -->
@@ -1106,7 +1593,8 @@
       </div>
       <div class="action-btns">
         <button class="btn-ghost" id="hideCompletedBtn">👁️ ซ่อนที่ติ๊กแล้ว</button>
-        <button class="btn-ghost" id="resetAllBtn">↺ ล้างการติ๊กทั้งหมด</button>
+        <button class="btn-ghost" id="resetCheckedBtn">↺ ล้างการติ๊กถูก</button>
+        <button class="btn-ghost" id="restoreDefaultBtn">🔄 คืนค่าแผนเริ่มต้น</button>
       </div>
     </section>
 
@@ -1130,7 +1618,7 @@
             <div class="task-desc">นั่ง Shinkansen จากสถานี Ueno หรือ Tokyo ใช้เวลาเพียง 75 นาทีถึงลานสกีหน้าสถานีเลย</div>
           </div>
           <div class="konbini-box">
-            <div class="konbini-name">📝 เพิ่มรายการส่วนตัว / โน้ตของครอบครัว</div>
+            <div class="konbini-name">📝 โน้ตย่อ / เช็กลิสต์ของครอบครัว</div>
             <form class="custom-add-form" id="customNoteForm">
               <input type="text" class="custom-input" id="customNoteInput" placeholder="เช่น ซื้อขนม Tokyo Banana, เช็กพยากรณ์อากาศ..." required />
               <button type="submit" class="btn-primary">+ เพิ่ม</button>
@@ -1172,828 +1660,959 @@
     </section>
 
     <footer>
-      Tokyo Family Trip Planner (Dec 11–16, 2026) • Interactive Map + Firebase Realtime Database (gawynt-hub)
+      Tokyo Family Trip Planner (Dec 11–16, 2026) • OpenStreetMap & Esri World Street Map
     </footer>
   </main>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Leaflet JS (No API Key Required) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-  <!-- Firebase & App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import {
-      getDatabase,
-      ref,
-      onValue,
-      set,
-      update,
-      remove
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  <script>
+    // Snowfall effect
+    (function createSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakes = ['❄', '❅', '•'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'snowflake';
+        el.textContent = flakes[i % flakes.length];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.animationDuration = (8 + Math.random() * 10) + 's';
+        el.style.animationDelay = (Math.random() * 8) + 's';
+        el.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+        container.appendChild(el);
+      }
+    })();
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBuWWnqDX5mUra5pF3uuBxEVSKjcESifTk",
-      authDomain: "gawynt-hub.firebaseapp.com",
-      databaseURL: "https://gawynt-hub-default-rtdb.firebaseio.com",
-      projectId: "gawynt-hub",
-      storageBucket: "gawynt-hub.firebasestorage.app",
-      messagingSenderId: "330651852035",
-      appId: "1:330651852035:web:db931f867da21b6a519d36",
-      measurementId: "G-XLXGTVSPXT"
-    };
+    // Curated Tokyo Place Directory (Instant local matches + supplemented by live OpenStreetMap Nominatim search)
+    const curatedTokyoPlaces = [
+      { name: 'Shibuya Sky (ชิบูย่า สกาย)', sub: 'Shibuya Scramble Square, Shibuya, Tokyo', lat: 35.6584, lng: 139.7022, cat: 'spot' },
+      { name: 'Shibuya Crossing (ห้าแยกชิบูย่า)', sub: 'Dogenzaka / Jinnan, Shibuya, Tokyo', lat: 35.6595, lng: 139.7004, cat: 'spot' },
+      { name: 'Senso-ji Temple (วัดอาซากุสะ / โคมแดง)', sub: '2-3-1 Asakusa, Taito, Tokyo', lat: 35.7148, lng: 139.7967, cat: 'spot' },
+      { name: 'Tokyo Skytree (โตเกียวสกายทรี)', sub: '1-1-2 Oshiage, Sumida, Tokyo', lat: 35.7101, lng: 139.8107, cat: 'spot' },
+      { name: 'Tokyo Tower (โตเกียวทาวเวอร์)', sub: '4-2-8 Shibakoen, Minato, Tokyo', lat: 35.6586, lng: 139.7454, cat: 'spot' },
+      { name: 'teamLab Planets TOKYO', sub: '6-1-16 Toyosu, Koto, Tokyo', lat: 35.6491, lng: 139.7898, cat: 'spot' },
+      { name: 'teamLab Borderless (Azabudai Hills)', sub: 'Azabudai Hills Garden Plaza B, Minato, Tokyo', lat: 35.6606, lng: 139.7417, cat: 'spot' },
+      { name: 'Tokyo DisneySea', sub: '1-13 Maihama, Urayasu, Chiba', lat: 35.6267, lng: 139.8851, cat: 'spot' },
+      { name: 'Tokyo Disneyland', sub: '1-1 Maihama, Urayasu, Chiba', lat: 35.6329, lng: 139.8804, cat: 'spot' },
+      { name: 'Ueno Park & Ameyoko Market', sub: 'Ueno, Taito, Tokyo', lat: 35.7114, lng: 139.7745, cat: 'spot' },
+      { name: 'Meiji Jingu Shrine & Harajuku', sub: '1-1 Yoyogikamizonocho, Shibuya, Tokyo', lat: 35.6764, lng: 139.6993, cat: 'spot' },
+      { name: 'Akihabara Electric Town', sub: 'Sotokanda, Chiyoda, Tokyo', lat: 35.6984, lng: 139.7731, cat: 'shop' },
+      { name: 'Ginza Six & Chuo-dori Shopping', sub: '6-10-1 Ginza, Chuo, Tokyo', lat: 35.6696, lng: 139.7640, cat: 'shop' },
+      { name: 'Don Quijote Ikebukuro East Exit', sub: '1-43-12 Minami-Ikebukuro, Toshima, Tokyo', lat: 35.7294, lng: 139.7135, cat: 'shop' },
+      { name: 'Ichiran Ramen Ikebukuro', sub: '1-39-11 Higashi-Ikebukuro, Toshima, Tokyo', lat: 35.7306, lng: 139.7131, cat: 'food' },
+      { name: 'Mutekiya Ramen Ikebukuro', sub: '1-17-1 Minami-Ikebukuro, Toshima, Tokyo', lat: 35.7273, lng: 139.7124, cat: 'food' },
+      { name: 'Tsukiji Outer Market (ตลาดปลาซึกิจิ)', sub: '4-16-2 Tsukiji, Chuo, Tokyo', lat: 35.6655, lng: 139.7707, cat: 'food' },
+      { name: 'Odaiba DiverCity (Gundam Base)', sub: '1-1-10 Aomi, Koto, Tokyo', lat: 35.6251, lng: 139.7755, cat: 'spot' },
+      { name: 'Shinjuku Gyoen National Garden', sub: '11 Naitomachi, Shinjuku, Tokyo', lat: 35.6852, lng: 139.7101, cat: 'spot' },
+      { name: 'Warner Bros. Studio Tour Tokyo (Harry Potter)', sub: '1-1-7 Kasugacho, Nerima, Tokyo', lat: 35.7449, lng: 139.6462, cat: 'spot' }
+    ];
 
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (e) { console.warn("Analytics skipped:", e); }
-    const db = getDatabase(app);
-
-    const TRIP_PATH = "tokyo_trip_2026_dec11_16";
-    const checksRef = ref(db, `${TRIP_PATH}/checks`);
-    const customNotesRef = ref(db, `${TRIP_PATH}/custom_notes`);
-
-    // Map Locations Database (Accurate Coordinates)
-    const mapLocations = [
+    // Default Map Pins
+    const defaultMapLocations = [
       {
-        id: "pin_hotel2",
-        name: "🏨 Toyoko Inn Ikebukuro Kita-guchi No.2 (ตึก 2)",
-        area: "Ikebukuro • คืนที่ 1, 3, 4, 5",
-        day: "hotel",
-        type: "hotel",
-        lat: 35.73365,
-        lng: 139.71042,
-        desc: "ที่พักหลักคืนวันที่ 11, 13, 14, 15 ธ.ค. เดินจากทางออก 20a สถานี Ikebukuro ประมาณ 4 นาที",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Tokyo+Ikebukuro+Kita-guchi+No.2"
+        id: 'hotel2',
+        name: 'Toyoko Inn Ikebukuro Kita-guchi No.2 (ตึก 2)',
+        group: 'hotel',
+        day: 'hotel',
+        color: '#34d399',
+        label: 'H2',
+        lat: 35.7327,
+        lng: 139.7082,
+        note: 'ฐานหลักคืนที่ 1, 3, 4, 5',
+        reserveUrl: 'https://www.toyoko-inn.com/eng/search/detail/00007/',
+        reserveLabel: 'จอง Toyoko Inn Kita-guchi No.2 ↗'
       },
       {
-        id: "pin_hotel1",
-        name: "🏨 Toyoko Inn Ikebukuro Kita-guchi No.1 (ตึก 1)",
-        area: "Ikebukuro • คืนที่ 2 (12 ธ.ค.)",
-        day: "hotel",
-        type: "hotel",
-        lat: 35.73322,
-        lng: 139.71088,
-        desc: "ที่พักคืนที่ 2 (12 ธ.ค.) อยู่ถัดจากตึก 2 เพียง 1 นาที เดินย้ายกระเป๋าง่ายมาก",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Tokyo+Ikebukuro+Kita-guchi+No.1"
+        id: 'hotel1',
+        name: 'Toyoko Inn Ikebukuro Kita-guchi No.1 (ตึก 1)',
+        group: 'hotel',
+        day: 'hotel',
+        color: '#34d399',
+        label: 'H1',
+        lat: 35.7321,
+        lng: 139.7088,
+        note: 'คืนที่ 2 (12 ธ.ค.) เดินใกล้กันมาก',
+        reserveUrl: 'https://www.toyoko-inn.com/eng/search/detail/00096/',
+        reserveLabel: 'จอง Toyoko Inn Kita-guchi No.1 ↗'
       },
       {
-        id: "pin_7eleven",
-        name: "🏪 7-Eleven & Lawson & FamilyMart (หน้าซอยโรงแรม)",
-        area: "Ikebukuro Kita-guchi",
-        day: "hotel",
-        type: "konbini",
-        lat: 35.73275,
-        lng: 139.71035,
-        desc: "ร้านสะดวกซื้อเปิด 24 ชม. ห่างจากโรงแรมตึก 1 และตึก 2 แค่ 1–2 นาที",
-        gmap: "https://www.google.com/maps/search/?api=1&query=7-Eleven+Ikebukuro+2-chome"
+        id: '7eleven_ike',
+        name: '7-Eleven Ikebukuro 2-Chome',
+        group: 'hotel',
+        day: 'hotel',
+        color: '#fb923c',
+        label: '7',
+        lat: 35.7324,
+        lng: 139.7076,
+        note: 'เปิด 24 ชม. ใกล้โรงแรม'
       },
       {
-        id: "pin_sushiro",
-        name: "🍣 Sushiro สาขาจอใหญ่ (Ikebukuro East / Minami)",
-        area: "Day 1 • เดินจากโรงแรม/สถานี 5 นาที",
-        day: "day1",
-        type: "food",
-        lat: 35.72895,
-        lng: 139.71315,
-        desc: "ซูชิสายพานรุ่นจอใหญ่ Digiro ใกล้โรงแรม สั่งผ่านจอทัชสกรีนพร้อมมินิเกม",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Sushiro+Minami+Ikebukuro"
+        id: 'sunshine',
+        name: 'Sunshine City Ikebukuro',
+        group: 'day1',
+        day: 'day1',
+        color: '#818cf8',
+        label: '1',
+        lat: 35.7295,
+        lng: 139.7191,
+        note: 'เดินเล่น ช้อปปิ้ง และโซนครอบครัว'
       },
       {
-        id: "pin_mutekiya",
-        name: "🍜 ราเมน Mutekiya (無敵家)",
-        area: "Day 1 • Ikebukuro East",
-        day: "day1",
-        type: "food",
-        lat: 35.72792,
-        lng: 139.71248,
-        desc: "ราเมนซุปกระดูกหมูเข้มข้นเจ้าดังของอิเคะบุคุโระ เปิดถึงตี 4",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Mutekiya+Ramen+Ikebukuro"
+        id: 'sushiro_ike',
+        name: 'Sushiro Ikebukuro',
+        group: 'day1',
+        day: 'day1',
+        color: '#fb7185',
+        label: '🍣',
+        lat: 35.7298,
+        lng: 139.7124,
+        note: 'ซูชิสายพานยอดฮิต'
       },
       {
-        id: "pin_sunshine",
-        name: "🐧 Sunshine City (Aquarium / Pokémon Center / NAMJATOWN)",
-        area: "Day 2 • Ikebukuro",
-        day: "day2",
-        type: "spot",
-        lat: 35.72892,
-        lng: 139.71965,
-        desc: "ศูนย์รวมอควาเรียมเพนกวินลอยฟ้า โปเกมอนเซ็นเตอร์ และสวนสนุกในร่ม NAMJATOWN",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Sunshine+City+Ikebukuro"
+        id: 'rikimaru',
+        name: 'Yakiniku Rikimaru Ikebukuro',
+        group: 'day2',
+        day: 'day2',
+        color: '#fb7185',
+        label: '🥩',
+        lat: 35.7302,
+        lng: 139.7136,
+        note: 'ปิ้งย่างยากินิกุ'
       },
       {
-        id: "pin_rikimaru",
-        name: "🥩 Yakiniku Rikimaru (Ikebukuro East Exit)",
-        area: "Day 2 • ใกล้สถานี Ikebukuro 1 นาที",
-        day: "day2",
-        type: "food",
-        lat: 35.73035,
-        lng: 139.71265,
-        desc: "บุฟเฟต์ปิ้งย่างวากิวและลิ้นวัวหั่นหนา ชั้น 5 ตึก F・L・C ฝั่ง East Exit",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Yakiniku+Rikimaru+Ikebukuro+Higashiguchi"
+        id: 'nishimatsuya',
+        name: 'Nishimatsuya (สินค้าเด็ก/ครอบครัว)',
+        group: 'day2',
+        day: 'day2',
+        color: '#fbbf24',
+        label: '🛍',
+        lat: 35.7345,
+        lng: 139.7065,
+        note: 'ช้อปปิ้งเสื้อผ้าและของใช้'
       },
       {
-        id: "pin_sensoji",
-        name: "🏮 วัดเซนโซจิ (Senso-ji Temple)",
-        area: "Day 3 • Asakusa",
-        day: "day3",
-        type: "spot",
-        lat: 35.71476,
-        lng: 139.79665,
-        desc: "วัดโคมแดงคู่บ้านคู่เมืองโตเกียว พร้อมถนนของกินนากามิเสะ",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Senso-ji+Temple+Asakusa"
+        id: 'kura_sushi',
+        name: 'Kura Sushi',
+        group: 'day3',
+        day: 'day3',
+        color: '#fb7185',
+        label: '🍣',
+        lat: 35.7289,
+        lng: 139.7118,
+        note: 'ซูชิสายพาน & กาชาปอง'
       },
       {
-        id: "pin_ueno",
-        name: "🐼 สวนสัตว์อุเอโนะ & พิพิธภัณฑ์วิทยาศาสตร์",
-        area: "Day 3 • Ueno Park",
-        day: "day3",
-        type: "spot",
-        lat: 35.71632,
-        lng: 139.77315,
-        desc: "Ueno Zoo และ National Museum of Nature and Science (โซนไดโนเสาร์)",
-        gmap: "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Nature+and+Science+Ueno"
+        id: 'roppongi_xmas',
+        name: 'Roppongi Hills Christmas Illumination',
+        group: 'day3',
+        day: 'day3',
+        color: '#818cf8',
+        label: '✨',
+        lat: 35.6604,
+        lng: 139.7292,
+        note: 'ไฟคริสต์มาสและวิวโตเกียวทาวเวอร์'
       },
       {
-        id: "pin_kurasushi",
-        name: "🎰 Kura Sushi (Ikebukuro East • กาชาปองทุก 5 จาน)",
-        area: "Day 3 • ใกล้โรงแรม",
-        day: "day3",
-        type: "food",
-        lat: 35.72855,
-        lng: 139.71385,
-        desc: "ซูชิสายพานหยอดจานครบ 5 ใบลุ้นหมุนกาชาปอง ชั้น B1 ตึก G-Bldg Minami-Ikebukuro",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Kura+Sushi+Ikebukuro+East"
+        id: 'hama_sushi',
+        name: 'Hama-Sushi',
+        group: 'day4',
+        day: 'day4',
+        color: '#fb7185',
+        label: '🍣',
+        lat: 35.7310,
+        lng: 139.7105,
+        note: 'ซูชิสายพานราคาน่ารัก'
       },
       {
-        id: "pin_teamlab",
-        name: "✨ teamLab Planets TOKYO (Toyosu)",
-        area: "Day 4 • Toyosu",
-        day: "day4",
-        type: "spot",
-        lat: 35.64912,
-        lng: 139.78975,
-        desc: "พิพิธภัณฑ์ศิลปะดิจิทัลเดินลุยน้ำสุดอลังการ",
-        gmap: "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO"
+        id: 'motomura',
+        name: 'Gyukatsu Motomura ShinjukuHonten',
+        group: 'day5',
+        day: 'day5',
+        color: '#fb7185',
+        label: '🍱',
+        lat: 35.6909,
+        lng: 139.7003,
+        note: 'เนื้อทอดกิวคัตสึย่างบนหินร้อน (สาขา ShinjukuHonten)',
+        reserveUrl: 'https://www.tablecheck.com/en/shops/gyukatsu-motomura-nishishinjuku/reserve',
+        reserveLabel: 'จอง Gyukatsu Motomura (ShinjukuHonten) ↗'
       },
       {
-        id: "pin_footbath",
-        name: "♨️ แช่เท้าฟรีบนตึกสูงวิวเมือง (Toyosu Senkyakubanrai)",
-        area: "Day 4 • ดาดฟ้า Toyosu",
-        day: "day4",
-        type: "spot",
-        lat: 35.64685,
-        lng: 139.78525,
-        desc: "บ่อแช่เท้าน้ำพุร้อนฟรีชั้นดาดฟ้า ชมวิวอ่าวโตเกียวและสะพานสายรุ้ง",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Toyosu+Senkyakubanrai"
+        id: 'afuri',
+        name: 'AFURI Ramen',
+        group: 'day5',
+        day: 'day5',
+        color: '#fb7185',
+        label: '🍜',
+        lat: 35.6915,
+        lng: 139.6995,
+        note: 'ราเมนยูซุหอมสดชื่น'
       },
       {
-        id: "pin_odaiba",
-        name: "🧱 โอไดบะ: LEGOLAND & Tokyo Joypolis",
-        area: "Day 4 • Odaiba",
-        day: "day4",
-        type: "spot",
-        lat: 35.62915,
-        lng: 139.77645,
-        desc: "LEGOLAND Discovery Center และสวนสนุกในร่ม SEGA Joypolis",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Tokyo+Joypolis+Odaiba"
-      },
-      {
-        id: "pin_roppongi",
-        name: "🎄 ไฟคริสต์มาส Roppongi Hills & Tokyo Midtown + ราเมน AFURI",
-        area: "Day 4 • Roppongi",
-        day: "day4",
-        type: "spot",
-        lat: 35.66045,
-        lng: 139.72925,
-        desc: "ชมไฟประดับ Keyakizaka วิว Tokyo Tower ต่อด้วย Tokyo Midtown และราเมนยูซุ AFURI",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Keyakizaka+Illumination"
-      },
-      {
-        id: "pin_costco",
-        name: "🛒 Costco Makuhari Warehouse (สาขา 2 ชั้น)",
-        area: "Day 5 • Makuhari (Chiba)",
-        day: "day5",
-        type: "shop",
-        lat: 35.65425,
-        lng: 140.02565,
-        desc: "Costco ขนาดใหญ่ 2 ชั้น เดินจากสถานี JR Makuhari-Toyosuna 5 นาที (รับเฉพาะบัตร Mastercard / เงินสด)",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+Makuhari+Warehouse"
-      },
-      {
-        id: "pin_nishimatsuya",
-        name: "🐰 Nishimatsuya (ร้านเสื้อผ้าเด็กโลโก้กระต่าย)",
-        area: "Day 5 • Makuhari / Tokyo",
-        day: "day5",
-        type: "shop",
-        lat: 35.65610,
-        lng: 140.02820,
-        desc: "ร้านเสื้อผ้าและของใช้เด็กญี่ปุ่นราคาประหยัด โลโก้กระต่าย",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Nishimatsuya+Makuhari"
-      },
-      {
-        id: "pin_hamasushi",
-        name: "🍣 Hama Sushi (はま寿司)",
-        area: "Day 5 • เก็บครบ 3 ร้านซูชิสายพาน",
-        day: "day5",
-        type: "food",
-        lat: 35.71345,
-        lng: 139.70425,
-        desc: "ซูชิสายพานร้านที่ 3 ตามลิสต์ (สาขา Takadanobaba / Ikebukuro)",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Hama+Sushi+Takadanobaba"
-      },
-      {
-        id: "pin_tocho",
-        name: "🏙️ จุดชมวิวฟรีตึก Tocho ชั้น 45 (ศาลาว่าการโตเกียว)",
-        area: "Day 6 • Shinjuku",
-        day: "day6",
-        type: "spot",
-        lat: 35.68963,
-        lng: 139.69210,
-        desc: "จุดชมวิวฟรีบนชั้น 45 มองเห็นทั่วโตเกียวและภูเขาไฟฟูจิ",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Tokyo+Metropolitan+Government+Building+Observatory"
-      },
-      {
-        id: "pin_gyukatsu",
-        name: "🥩 Gyukatsu Motomura (เนื้อทอดย่างบนหินร้อน)",
-        area: "Day 6 • Shinjuku / Harajuku",
-        day: "day6",
-        type: "food",
-        lat: 35.69145,
-        lng: 139.70215,
-        desc: "เนื้อทอดกรอบนอกนุ่มใน ย่างต่อบนเตาหินร้อนส่วนตัว เติมข้าวเติมผักไม่อั้น",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Gyukatsu+Motomura+Shinjuku"
-      },
-      {
-        id: "pin_shibuya_blue",
-        name: "💙 อุโมงค์ไฟสีน้ำเงินชิบูย่า (Ao no Dokutsu)",
-        area: "Day 6 • Shibuya / Yoyogi Park",
-        day: "day6",
-        type: "spot",
-        lat: 35.66595,
-        lng: 139.69785,
-        desc: "อุโมงค์ไฟประดับสีน้ำเงินสุดโรแมนติกบริเวณ Shibuya Koen-dori ถึงสวน Yoyogi",
-        gmap: "https://www.google.com/maps/search/?api=1&query=Ao+no+Dokutsu+Shibuya"
+        id: 'costco_tokyo',
+        name: 'Costco Wholesale (โซนโตเกียว/ใกล้เคียง)',
+        group: 'day6',
+        day: 'day6',
+        color: '#fbbf24',
+        label: '🛒',
+        lat: 35.6565,
+        lng: 139.8825,
+        note: 'ช้อปของฝากและขนมก่อนเดินทางกลับ'
       }
     ];
 
-    // Initialize Leaflet Map
-    const map = L.map("tokyoMap", {
-      center: [35.698, 139.745],
-      zoom: 11,
-      zoomControl: true
-    });
+    // Default Itinerary Days
+    const defaultItineraryDays = [
+      {
+        id: 'day1',
+        title: 'Day 1 • ศุกร์ 11 ธ.ค. 2026 — ถึงโตเกียว & เดินเล่นอิเคะบุคุโระ',
+        subtitle: 'เช็กอินตึก 2 เดินสำรวจย่านอิเคะบุคุโระและมื้อเย็นซูชิสายพาน',
+        hotelBadge: 'พัก ตึก 2',
+        areaBadge: 'Ikebukuro',
+        tasks: [
+          {
+            id: 'd1_1',
+            time: 'บ่าย',
+            cat: 'hotel',
+            title: 'เช็กอิน Toyoko Inn Ikebukuro Kita-guchi No.2 (ตึก 2)',
+            desc: 'เก็บกระเป๋า พักผ่อน และเช็กเส้นทางเดินรอบสถานี',
+            pinId: 'hotel2'
+          },
+          {
+            id: 'd1_2',
+            time: 'เย็น',
+            cat: 'spot',
+            title: 'เดินเล่น Sunshine City Ikebukuro',
+            desc: 'เดินย่อย ชมบรรยากาศไฟหน้าหนาวและร้านค้าในห้าง',
+            pinId: 'sunshine'
+          },
+          {
+            id: 'd1_3',
+            time: 'ค่ำ',
+            cat: 'food',
+            title: 'มื้อเย็นที่ Sushiro',
+            desc: 'เลือกเมนูซูชิ แซลมอน ของทอด และของหวานตามใจชอบ',
+            pinId: 'sushiro_ike'
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        title: 'Day 2 • เสาร์ 12 ธ.ค. 2026 — วันสลับตึกโรงแรม & ปิ้งย่าง Rikimaru',
+        subtitle: 'ฝากกระเป๋าย้ายไปตึก 1 ช้อปปิ้ง และจัดปิ้งย่างมื้อค่ำ',
+        hotelBadge: 'ย้ายไป ตึก 1',
+        warnBadge: 'Switch Building',
+        areaBadge: 'Ikebukuro',
+        tasks: [
+          {
+            id: 'd2_1',
+            time: '09:30',
+            cat: 'hotel',
+            title: 'ฝากกระเป๋าและเตรียมย้ายไป ตึก 1 (Building 1)',
+            desc: 'แพ็กของให้เรียบร้อย เช็กอินตึก 1 ช่วงบ่าย (15:00)',
+            pinId: 'hotel1'
+          },
+          {
+            id: 'd2_2',
+            time: 'บ่าย',
+            cat: 'shop',
+            title: 'แวะช้อปปิ้งที่ Nishimatsuya',
+            desc: 'เลือกซื้อเสื้อผ้ากันหนาวและของใช้จุกจิก',
+            pinId: 'nishimatsuya'
+          },
+          {
+            id: 'd2_3',
+            time: 'ค่ำ',
+            cat: 'food',
+            title: 'มื้อเย็นปิ้งย่าง Yakiniku Rikimaru',
+            desc: 'อิ่มอร่อยกับเนื้อย่างและเครื่องเคียงสไตล์ญี่ปุ่น',
+            pinId: 'rikimaru'
+          }
+        ]
+      },
+      {
+        id: 'day3',
+        title: 'Day 3 • อาทิตย์ 13 ธ.ค. 2026 — กลับตึก 2 & ไฟคริสต์มาส Roppongi Hills',
+        subtitle: 'ย้ายกลับตึก 2 ทาน Kura Sushi และชมไฟประดับช่วงเย็น',
+        hotelBadge: 'กลับ ตึก 2',
+        warnBadge: 'Switch Back',
+        areaBadge: 'Ikebukuro & Roppongi',
+        tasks: [
+          {
+            id: 'd3_1',
+            time: 'เช้า/บ่าย',
+            cat: 'hotel',
+            title: 'ย้ายกลับ Toyoko Inn ตึก 2',
+            desc: 'เดินข้ามใกล้กันนิดเดียว สะดวกสำหรับพักยาวคืนที่เหลือ',
+            pinId: 'hotel2'
+          },
+          {
+            id: 'd3_2',
+            time: 'กลางวัน',
+            cat: 'food',
+            title: 'ทานซูชิสายพาน Kura Sushi',
+            desc: 'สนุกกับการสั่งอาหารผ่านหน้าจอและลุ้นแคปซูล',
+            pinId: 'kura_sushi'
+          },
+          {
+            id: 'd3_3',
+            time: 'ค่ำ',
+            cat: 'spot',
+            title: 'ชมไฟคริสต์มาส Roppongi Hills',
+            desc: 'ถ่ายรูป Keyakizaka Illumination และวิวเมืองยามค่ำคืน',
+            pinId: 'roppongi_xmas'
+          }
+        ]
+      },
+      {
+        id: 'day4',
+        title: 'Day 4 • จันทร์ 14 ธ.ค. 2026 — วันสบาย ๆ / ยืดหยุ่นตามอากาศ',
+        subtitle: 'พักต่อเนื่องตึก 2 ไม่ต้องย้ายกระเป๋า ทาน Hama-Sushi หรือปรับแผน DisneySea / สกี',
+        hotelBadge: 'พัก ตึก 2',
+        areaBadge: 'Flexible Day',
+        tasks: [
+          {
+            id: 'd4_1',
+            time: 'กลางวัน/เย็น',
+            cat: 'food',
+            title: 'แวะทาน Hama-Sushi',
+            desc: 'เลือกซูชิและเมนูอุด้ง/ซุปอุ่น ๆ คลายหนาว',
+            tip: 'หากอากาศดีฟ้าใส สามารถสลับไป Tokyo DisneySea หรือ Gala Yuzawa ได้',
+            pinId: 'hama_sushi'
+          }
+        ]
+      },
+      {
+        id: 'day5',
+        title: 'Day 5 • อังคาร 15 ธ.ค. 2026 — สายกินฟิน ๆ Motomura & AFURI',
+        subtitle: 'คืนสุดท้ายที่ตึก 2 จัดเต็มเนื้อทอดกิวคัตสึและราเมน',
+        hotelBadge: 'พัก ตึก 2',
+        areaBadge: 'Shinjuku / Central',
+        tasks: [
+          {
+            id: 'd5_1',
+            time: 'กลางวัน',
+            cat: 'food',
+            title: 'ทาน Gyukatsu Motomura ShinjukuHonten',
+            desc: 'เนื้อชุบเกล็ดขนมปังทอดกรอบ ย่างเพิ่มบนเตาหินร้อนตามชอบ (สาขา ShinjukuHonten)',
+            pinId: 'motomura'
+          },
+          {
+            id: 'd5_2',
+            time: 'เย็น/ค่ำ',
+            cat: 'food',
+            title: 'ปิดท้ายด้วย AFURI Ramen',
+            desc: 'ซดน้ำซุปร้อน ๆ หอมยูซุ ก่อนเตรียมตัวเก็บกระเป๋า',
+            pinId: 'afuri'
+          }
+        ]
+      },
+      {
+        id: 'day6',
+        title: 'Day 6 • พุธ 16 ธ.ค. 2026 — ช้อปส่งท้าย & เดินทางกลับ',
+        subtitle: 'เช็กเอาต์ แวะซื้อของฝาก และเดินทางกลับโดยสวัสดิภาพ',
+        hotelBadge: 'Check-out',
+        areaBadge: 'Departure',
+        tasks: [
+          {
+            id: 'd6_1',
+            time: 'เช้า',
+            cat: 'hotel',
+            title: 'เช็กเอาต์และตรวจเช็กสัมภาระ',
+            desc: 'ตรวจสอบพาสปอร์ต บัตร IC และของใช้ทั้งหมดให้ครบถ้วน',
+            pinId: 'hotel2'
+          },
+          {
+            id: 'd6_2',
+            time: 'สาย/บ่าย',
+            cat: 'shop',
+            title: 'แวะช้อปของฝาก / Costco',
+            desc: 'เลือกซื้อขนมและของฝากติดไม้ติดมือก่อนมุ่งหน้าสู่สนามบิน',
+            pinId: 'costco_tokyo'
+          }
+        ]
+      }
+    ];
 
-    // Dark CartoDB Basemap matching theme
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: "abcd",
-      maxZoom: 19
-    }).addTo(map);
-
-    const typeColors = {
-      hotel: "#34d399",
-      konbini: "#fb923c",
-      food: "#fb7185",
-      spot: "#818cf8",
-      shop: "#fbbf24"
+    // State Management (Persists added/deleted tasks & custom map pins)
+    const STORAGE_KEY = 'tokyo_2026_trip_state_v2';
+    let appState = {
+      completed: {},
+      customNotes: [],
+      customTasks: {},
+      deletedTaskIds: [],
+      customPins: [],
+      hideCompleted: false,
+      activeDayFilter: 'all',
+      activeMapFilter: 'all'
     };
 
-    const typeEmoji = {
-      hotel: "🏨",
-      konbini: "🏪",
-      food: "🍽️",
-      spot: "✨",
-      shop: "🛍️"
-    };
+    let lastAddedTaskId = null;
+    let selectedSuggestion = null; // Stores chosen place from autocomplete dropdown
 
-    const markerLayerGroup = L.layerGroup().addTo(map);
-    const markerRegistry = {};
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            customTasks: parsed.customTasks || {},
+            deletedTaskIds: parsed.deletedTaskIds || [],
+            customPins: parsed.customPins || []
+          };
+        }
+      } catch (e) {}
+    }
 
-    function createMarkerIcon(type) {
-      const color = typeColors[type] || "#38bdf8";
-      const emoji = typeEmoji[type] || "📍";
-      return L.divIcon({
-        className: "",
-        html: `<div class="custom-pin" style="background:${color}; width:30px; height:30px;">${emoji}</div>`,
-        iconSize: [30, 30],
-        iconAnchor: [15, 15],
-        popupAnchor: [0, -16]
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function getAllLocations() {
+      return [...defaultMapLocations, ...appState.customPins];
+    }
+
+    function getDayTasks(day) {
+      const baseTasks = day.tasks.filter(t => !appState.deletedTaskIds.includes(t.id));
+      const addedTasks = (appState.customTasks[day.id] || []).filter(t => !appState.deletedTaskIds.includes(t.id));
+      return [...baseTasks, ...addedTasks];
+    }
+
+    // Parse Lat/Lng from coordinates or map URLs, or infer a clickable Tokyo pin
+    function resolveLocationCoords(title, dayId, rawCoords) {
+      if (selectedSuggestion && typeof selectedSuggestion.lat === 'number' && typeof selectedSuggestion.lng === 'number') {
+        return {
+          lat: selectedSuggestion.lat,
+          lng: selectedSuggestion.lng,
+          inferred: false,
+          area: selectedSuggestion.sub || ''
+        };
+      }
+
+      if (rawCoords) {
+        const text = rawCoords.trim();
+        let match = text.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+        if (match) return { lat: parseFloat(match[1]), lng: parseFloat(match[2]), inferred: false };
+
+        match = text.match(/#map=\d+\/(-?\d+\.\d+)\/(-?\d+\.\d+)/);
+        if (match) return { lat: parseFloat(match[1]), lng: parseFloat(match[2]), inferred: false };
+
+        const mlat = text.match(/mlat=(-?\d+\.\d+)/);
+        const mlon = text.match(/mlon=(-?\d+\.\d+)/);
+        if (mlat && mlon) return { lat: parseFloat(mlat[1]), lng: parseFloat(mlon[1]), inferred: false };
+
+        match = text.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
+        if (match) {
+          const lat = parseFloat(match[1]);
+          const lng = parseFloat(match[2]);
+          if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+            return { lat, lng, inferred: false };
+          }
+        }
+      }
+
+      const lower = (title || '').toLowerCase();
+      const areaPresets = [
+        { keys: ['shibuya', 'ชิบูย่า'], lat: 35.6595, lng: 139.7004, area: 'Shibuya' },
+        { keys: ['shinjuku', 'ชินจูกุ'], lat: 35.6896, lng: 139.7006, area: 'Shinjuku' },
+        { keys: ['roppongi', 'รปปงหงิ'], lat: 35.6628, lng: 139.7314, area: 'Roppongi' },
+        { keys: ['ueno', 'อุเอโนะ'], lat: 35.7141, lng: 139.7774, area: 'Ueno' },
+        { keys: ['asakusa', 'อาซากุสะ'], lat: 35.7148, lng: 139.7967, area: 'Asakusa' },
+        { keys: ['ginza', 'กินซ่า'], lat: 35.6717, lng: 139.7649, area: 'Ginza' },
+        { keys: ['akihabara', 'อากิฮาบาระ'], lat: 35.6984, lng: 139.7731, area: 'Akihabara' },
+        { keys: ['toyosu', 'teamlab', 'odaiba'], lat: 35.6492, lng: 139.7898, area: 'Toyosu / Bay' },
+        { keys: ['disney', 'maihama'], lat: 35.6267, lng: 139.8851, area: 'Maihama' },
+        { keys: ['narita', 'haneda', 'airport'], lat: 35.7719, lng: 140.3929, area: 'Airport' }
+      ];
+
+      for (const preset of areaPresets) {
+        if (preset.keys.some(k => lower.includes(k))) {
+          const jitter = (appState.customPins.length % 7) * 0.0008;
+          return { lat: preset.lat + jitter, lng: preset.lng + jitter, inferred: true, area: preset.area };
+        }
+      }
+
+      const dayBase = {
+        day1: { lat: 35.7315, lng: 139.7135, area: 'Ikebukuro' },
+        day2: { lat: 35.7325, lng: 139.7115, area: 'Ikebukuro' },
+        day3: { lat: 35.6615, lng: 139.7295, area: 'Roppongi' },
+        day4: { lat: 35.7305, lng: 139.7120, area: 'Ikebukuro' },
+        day5: { lat: 35.6912, lng: 139.7010, area: 'Shinjuku' },
+        day6: { lat: 35.7290, lng: 139.7110, area: 'Ikebukuro' }
+      }[dayId] || { lat: 35.7315, lng: 139.7135, area: 'Ikebukuro' };
+
+      const step = ((appState.customPins.length % 8) - 3.5) * 0.0012;
+      return { lat: dayBase.lat + step, lng: dayBase.lng - step, inferred: true, area: dayBase.area };
+    }
+
+    // Live Place Autocomplete (Curated Tokyo places + OpenStreetMap Nominatim Tokyo Bias)
+    const titleInputEl = document.getElementById('planTitleInput');
+    const suggestionsBoxEl = document.getElementById('placeSuggestions');
+    const matchedPillEl = document.getElementById('matchedPlacePill');
+    let searchDebounceTimer = null;
+    let activeSearchController = null;
+    let currentSuggestions = [];
+    let highlightedIndex = -1;
+
+    function clearSelectedSuggestion() {
+      selectedSuggestion = null;
+      matchedPillEl.classList.remove('visible');
+    }
+
+    function applySuggestion(item) {
+      selectedSuggestion = item;
+      titleInputEl.value = item.name;
+      matchedPillEl.classList.add('visible');
+
+      // Auto-fill category, coordinates, and description if empty
+      if (item.cat) {
+        document.getElementById('planCatSelect').value = item.cat;
+      }
+      document.getElementById('planCoordsInput').value = `${item.lat.toFixed(5)}, ${item.lng.toFixed(5)}`;
+      const descEl = document.getElementById('planDescInput');
+      if (!descEl.value.trim() && item.sub) {
+        descEl.value = item.sub;
+      }
+
+      closeSuggestions();
+    }
+
+    function closeSuggestions() {
+      suggestionsBoxEl.classList.remove('open');
+      suggestionsBoxEl.innerHTML = '';
+      currentSuggestions = [];
+      highlightedIndex = -1;
+    }
+
+    function inferCategoryFromOSM(osmClass, osmType) {
+      if (osmClass === 'amenity' && ['restaurant', 'cafe', 'fast_food', 'bar', 'izakaya', 'food_court'].includes(osmType)) return 'food';
+      if (osmClass === 'shop' || osmType === 'mall' || osmType === 'department_store') return 'shop';
+      if (osmClass === 'tourism' && ['hotel', 'hostel', 'guest_house'].includes(osmType)) return 'hotel';
+      if (osmClass === 'railway' || osmType === 'station') return 'transit';
+      if (osmType === 'convenience') return 'konbini';
+      return 'spot';
+    }
+
+    function renderSuggestionsList(items, isLoading = false, queryText = '') {
+      currentSuggestions = items;
+      highlightedIndex = -1;
+
+      if (items.length === 0 && !isLoading) {
+        suggestionsBoxEl.innerHTML = `
+          <div class="suggestion-status">
+            ไม่พบชื่อสถานที่ที่ตรงเป๊ะในรายการ — สามารถกด <strong>"+ เพิ่มลงแผน"</strong> เพื่อเพิ่ม "${queryText}" ได้เลย
+          </div>
+        `;
+        suggestionsBoxEl.classList.add('open');
+        return;
+      }
+
+      const headerHtml = `
+        <div class="suggestion-header">
+          <span>📍 เลือกสถานที่เพื่อดึงพิกัดปักหมุดอัตโนมัติ</span>
+          <span>${isLoading ? 'กำลังค้นหาเพิ่มเติม...' : `${items.length} รายการ`}</span>
+        </div>
+      `;
+
+      const rowsHtml = items.map((item, idx) => `
+        <button type="button" class="suggestion-item" data-sug-idx="${idx}">
+          <div class="suggestion-main">
+            <div class="suggestion-title">${item.name}</div>
+            <div class="suggestion-sub">${item.sub || `${item.lat.toFixed(4)}, ${item.lng.toFixed(4)}`}</div>
+          </div>
+          <span class="suggestion-badge">${item.source === 'osm' ? 'OSM Map' : 'Tokyo Hit'}</span>
+        </button>
+      `).join('');
+
+      suggestionsBoxEl.innerHTML = headerHtml + rowsHtml;
+      suggestionsBoxEl.classList.add('open');
+
+      suggestionsBoxEl.querySelectorAll('.suggestion-item').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault(); // Prevent blur before click registers
+          const idx = parseInt(btn.dataset.sugIdx, 10);
+          if (currentSuggestions[idx]) {
+            applySuggestion(currentSuggestions[idx]);
+          }
+        });
       });
     }
 
-    function renderMapMarkers(filterDay = "all") {
-      markerLayerGroup.clearLayers();
-      const pinListEl = document.getElementById("mapPinList");
-      pinListEl.innerHTML = "";
+    async function searchPlaces(query) {
+      const q = query.trim();
+      if (q.length < 2) {
+        closeSuggestions();
+        return;
+      }
 
-      const filteredPins =
-        filterDay === "all"
-          ? mapLocations
-          : mapLocations.filter((loc) => loc.day === filterDay);
+      const lower = q.toLowerCase();
+      // 1. Instant local matches from curated Tokyo places & existing map pins
+      const localMatches = curatedTokyoPlaces
+        .filter(p => p.name.toLowerCase().includes(lower) || p.sub.toLowerCase().includes(lower))
+        .slice(0, 4)
+        .map(p => ({ ...p, source: 'preset' }));
+
+      renderSuggestionsList(localMatches, true, q);
+
+      // 2. Live OpenStreetMap Nominatim query biased to Tokyo
+      if (activeSearchController) {
+        activeSearchController.abort();
+      }
+      activeSearchController = new AbortController();
+
+      try {
+        const searchQ = /tokyo|japan|โตเกียว/i.test(q) ? q : `${q} Tokyo`;
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(searchQ)}&countrycodes=jp&limit=6&addressdetails=1`;
+        const res = await fetch(url, {
+          signal: activeSearchController.signal,
+          headers: { 'Accept-Language': 'en,ja,th' }
+        });
+        if (!res.ok) throw new Error('Search failed');
+        const data = await res.json();
+
+        const osmMatches = data.map(row => {
+          const shortName = row.name || (row.display_name ? row.display_name.split(',')[0] : q);
+          const cleanAddress = row.display_name
+            ? row.display_name.split(',').slice(1, 4).join(',').trim()
+            : 'Tokyo, Japan';
+          return {
+            name: shortName,
+            sub: cleanAddress || 'Tokyo, Japan',
+            lat: parseFloat(row.lat),
+            lng: parseFloat(row.lon),
+            cat: inferCategoryFromOSM(row.class, row.type),
+            source: 'osm'
+          };
+        });
+
+        // Deduplicate by similar coordinates/name
+        const combined = [...localMatches];
+        osmMatches.forEach(osm => {
+          const dup = combined.some(c =>
+            c.name.toLowerCase() === osm.name.toLowerCase() &&
+            Math.abs(c.lat - osm.lat) < 0.002
+          );
+          if (!dup) combined.push(osm);
+        });
+
+        if (titleInputEl.value.trim() === q) {
+          renderSuggestionsList(combined.slice(0, 8), false, q);
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError' && titleInputEl.value.trim() === q) {
+          renderSuggestionsList(localMatches, false, q);
+        }
+      }
+    }
+
+    titleInputEl.addEventListener('input', () => {
+      clearSelectedSuggestion();
+      clearTimeout(searchDebounceTimer);
+      const val = titleInputEl.value;
+      if (val.trim().length < 2) {
+        closeSuggestions();
+        return;
+      }
+      searchDebounceTimer = setTimeout(() => searchPlaces(val), 280);
+    });
+
+    titleInputEl.addEventListener('keydown', (e) => {
+      if (!suggestionsBoxEl.classList.contains('open') || currentSuggestions.length === 0) return;
+      const items = suggestionsBoxEl.querySelectorAll('.suggestion-item');
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        highlightedIndex = (highlightedIndex + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === highlightedIndex));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        highlightedIndex = (highlightedIndex - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('active', i === highlightedIndex));
+      } else if (e.key === 'Enter' && highlightedIndex >= 0) {
+        e.preventDefault();
+        applySuggestion(currentSuggestions[highlightedIndex]);
+      } else if (e.key === 'Escape') {
+        closeSuggestions();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('placeAutocompleteWrap').contains(e.target)) {
+        closeSuggestions();
+      }
+    });
+
+    // OpenStreetMap + Esri World Street Map Initialization (No API Key)
+    let map;
+    let markerLayerGroup;
+    const markerMap = {};
+
+    function initMap() {
+      if (typeof L === 'undefined') {
+        document.getElementById('tokyoMap').innerHTML =
+          '<div style="padding:24px;color:#fb7185;">ไม่สามารถโหลดไลบรารีแผนที่ Leaflet ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</div>';
+        return;
+      }
+
+      const openStreetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      });
+
+      const esriWorldStreetMap = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      map = L.map('tokyoMap', {
+        center: [35.7295, 139.7125],
+        zoom: 12,
+        layers: [esriWorldStreetMap],
+        zoomControl: true
+      });
+
+      L.control.layers(
+        {
+          'Esri World Street Map': esriWorldStreetMap,
+          'OpenStreetMap': openStreetMap
+        },
+        null,
+        { position: 'topright', collapsed: false }
+      ).addTo(map);
+
+      let esriErrors = 0;
+      esriWorldStreetMap.on('tileerror', () => {
+        esriErrors++;
+        if (esriErrors >= 3 && !map.hasLayer(openStreetMap)) {
+          map.removeLayer(esriWorldStreetMap);
+          openStreetMap.addTo(map);
+        }
+      });
+
+      markerLayerGroup = L.layerGroup().addTo(map);
+      renderMapPins(appState.activeMapFilter);
+
+      setTimeout(() => map.invalidateSize(), 100);
+      setTimeout(() => map.invalidateSize(), 500);
+      window.addEventListener('resize', () => map.invalidateSize());
+    }
+
+    function createPinIcon(loc) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="custom-pin" style="width:30px;height:30px;background:${loc.color};">${loc.label}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -15]
+      });
+    }
+
+    function renderMapPins(filter = 'all', skipFitBounds = false) {
+      if (!markerLayerGroup || !map) return;
+      markerLayerGroup.clearLayers();
+      Object.keys(markerMap).forEach(k => delete markerMap[k]);
+
+      const allLocs = getAllLocations();
+      const filtered = allLocs.filter(loc => {
+        if (filter === 'all') return true;
+        return loc.group === filter || loc.day === filter;
+      });
+
+      const listEl = document.getElementById('mapPinList');
+      listEl.innerHTML = '';
 
       const bounds = [];
 
-      filteredPins.forEach((loc) => {
-        const marker = L.marker([loc.lat, loc.lng], {
-          icon: createMarkerIcon(loc.type)
-        });
+      filtered.forEach(loc => {
+        const marker = L.marker([loc.lat, loc.lng], { icon: createPinIcon(loc) });
+        const osmUrl = `https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lng}#map=16/${loc.lat}/${loc.lng}`;
+        const reserveHtml = loc.reserveUrl
+          ? `<a class="popup-link reserve" href="${loc.reserveUrl}" target="_blank" rel="noopener">${loc.reserveLabel || 'จองออนไลน์ ↗'}</a>`
+          : '';
 
-        const popupHtml = `
-          <div>
-            <span class="popup-badge">${loc.area}</span>
-            <div class="popup-title">${loc.name}</div>
-            <div>${loc.desc}</div>
-            <a href="${loc.gmap}" target="_blank" rel="noopener noreferrer" class="popup-link">เปิดนำทางใน Google Maps ↗</a>
+        marker.bindPopup(`
+          <div class="popup-badge">${loc.group.toUpperCase()}</div>
+          <div class="popup-title">${loc.name}</div>
+          <div>${loc.note || ''}</div>
+          <div class="popup-links">
+            ${reserveHtml}
+            <a class="popup-link" href="${osmUrl}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
           </div>
-        `;
+        `);
 
-        marker.bindPopup(popupHtml);
         marker.addTo(markerLayerGroup);
-        markerRegistry[loc.id] = marker;
+        markerMap[loc.id] = marker;
         bounds.push([loc.lat, loc.lng]);
 
-        // Sidebar button
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pin-item";
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pin-item';
         btn.innerHTML = `
-          <span class="pin-dot" style="background:${typeColors[loc.type] || "#38bdf8"};"></span>
+          <span class="pin-dot" style="background:${loc.color};"></span>
           <div>
             <div class="pin-info-title">${loc.name}</div>
-            <div class="pin-info-sub">${loc.area}</div>
+            <div class="pin-info-sub">${loc.note || ''}</div>
           </div>
         `;
-        btn.addEventListener("click", () => {
-          map.flyTo([loc.lat, loc.lng], 15, { duration: 0.9 });
-          setTimeout(() => marker.openPopup(), 450);
+        btn.addEventListener('click', () => {
+          focusPin(loc.id);
         });
-        pinListEl.appendChild(btn);
+        listEl.appendChild(btn);
       });
 
-      if (bounds.length > 1) {
-        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
-      } else if (bounds.length === 1) {
-        map.setView(bounds[0], 15);
+      if (!skipFitBounds && bounds.length > 0) {
+        map.invalidateSize();
+        map.fitBounds(bounds, { padding: [35, 35], maxZoom: 15 });
       }
     }
 
-    // Global helper for itinerary cards to fly directly to map pin
-    window.focusMapPin = function (pinId) {
-      const target = mapLocations.find((p) => p.id === pinId);
-      if (!target) return;
-      document.getElementById("mapSection").scrollIntoView({ behavior: "smooth" });
-      document.querySelectorAll(".map-filter-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelector('.map-filter-btn[data-map-day="all"]').classList.add("active");
-      renderMapMarkers("all");
+    function focusPin(pinId, shouldScrollToMap = true) {
+      const loc = getAllLocations().find(m => m.id === pinId);
+      if (!loc || !map) return;
+
+      if (!markerMap[pinId]) {
+        appState.activeMapFilter = 'all';
+        document.querySelectorAll('.map-filter-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mapDay === 'all');
+        });
+        renderMapPins('all', true);
+      }
+
+      if (shouldScrollToMap) {
+        document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
       setTimeout(() => {
-        map.flyTo([target.lat, target.lng], 16, { duration: 1.0 });
-        if (markerRegistry[pinId]) {
-          markerRegistry[pinId].openPopup();
+        map.invalidateSize();
+        map.setView([loc.lat, loc.lng], 15, { animate: true });
+        if (markerMap[pinId]) {
+          markerMap[pinId].openPopup();
         }
-      }, 450);
+      }, shouldScrollToMap ? 300 : 80);
+    }
+
+    function focusComposer(dayId) {
+      const select = document.getElementById('planDaySelect');
+      const input = document.getElementById('planTitleInput');
+      if (dayId) select.value = dayId;
+      document.getElementById('plannerComposer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => input.focus(), 250);
+    }
+
+    function deleteTask(dayId, taskId, pinId) {
+      if (taskId.startsWith('custom_')) {
+        if (appState.customTasks[dayId]) {
+          appState.customTasks[dayId] = appState.customTasks[dayId].filter(t => t.id !== taskId);
+        }
+      } else {
+        if (!appState.deletedTaskIds.includes(taskId)) {
+          appState.deletedTaskIds.push(taskId);
+        }
+      }
+
+      if (pinId && pinId.startsWith('custom_pin_')) {
+        appState.customPins = appState.customPins.filter(p => p.id !== pinId);
+        renderMapPins(appState.activeMapFilter);
+      }
+
+      delete appState.completed[taskId];
+      if (lastAddedTaskId === taskId) lastAddedTaskId = null;
+      saveState();
+      renderItinerary();
+    }
+
+    // Itinerary & Progress Rendering
+    const catLabels = {
+      food: 'อาหาร',
+      spot: 'สถานที่',
+      shop: 'ช้อปปิ้ง',
+      hotel: 'โรงแรม',
+      konbini: 'Konbini',
+      transit: 'การเดินทาง'
     };
 
-    document.getElementById("mapFilterControls").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("map-filter-btn")) return;
-      document.querySelectorAll(".map-filter-btn").forEach((b) => b.classList.remove("active"));
-      e.target.classList.add("active");
-      renderMapMarkers(e.target.dataset.mapDay);
-    });
-
-    renderMapMarkers("all");
-
-    // Master Itinerary Data
-    const itineraryData = [
-      {
-        id: "day1",
-        title: "Day 1 • ศุกร์ 11 ธ.ค. 2026",
-        subtitle: "เดินทางถึงโตเกียว • เช็กอินตึก 2 • ราเมนดัง & ซูชิสายพานจอใหญ่ใกล้โรงแรม",
-        hotelBadge: "พัก: Toyoko Inn ตึก 2 (คืนที่ 1)",
-        areaBadge: "โซน: Ikebukuro",
-        tasks: [
-          {
-            id: "d1_t1",
-            pinId: "pin_hotel2",
-            time: "15:00",
-            category: "hotel",
-            catLabel: "Hotel",
-            title: "เช็กอิน Toyoko Inn Tokyo Ikebukuro Kita-guchi No.2 (ตึก 2)",
-            desc: "เดินจากสถานี Ikebukuro ทางออก 20a ประมาณ 4 นาที เก็บกระเป๋าและพักผ่อนเตรียมลุยรอบโรงแรม",
-            tip: "ตึก 1 กับตึก 2 อยู่ใกล้กันมากในซอยเดียวกัน เดินถึงกันใน 1 นาที",
-            map: "https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Tokyo+Ikebukuro+Kita-guchi+No.2"
-          },
-          {
-            id: "d1_t2",
-            pinId: "pin_7eleven",
-            time: "16:30",
-            category: "konbini",
-            catLabel: "7-Eleven / Konbini",
-            title: "แวะ 7-Eleven / Lawson / FamilyMart หน้าปากซอยโรงแรม",
-            desc: "ซื้อน้ำดื่ม ขนมรองท้อง สมูทตี้ 7-Eleven หรือไก่ทอด Famichiki และเติมเงินบัตรรถไฟ Suica/PASMO",
-            tip: "ร้านสะดวกซื้ออยู่ติดซอยโรงแรมเลย สะดวกมากสำหรับมื้อดึก",
-            map: "https://www.google.com/maps/search/?api=1&query=7-Eleven+Ikebukuro+2-chome"
-          },
-          {
-            id: "d1_t3",
-            pinId: "pin_sushiro",
-            time: "18:00",
-            category: "food",
-            catLabel: "Sushi จอใหญ่",
-            title: "มื้อเย็น: Sushiro สาขา Ikebukuro (รุ่นจอใหญ่ Digiro / สาขาใกล้โรงแรม)",
-            desc: "เลือกสาขาใกล้โรงแรมที่สุด: Sushiro Ikebukuro Eki Higashiguchi (ตึก Ikebukuro Tokyu ชั้น 3) หรือ Minami-Ikebukuro (เดิน 5 นาทีจากสถานี) สั่งอาหารผ่านหน้าจอทัชสกรีนขนาดใหญ่พร้อมมินิเกม",
-            tip: "แนะนำกดรับคิวผ่านแอป Sushiro ล่วงหน้าช่วง 17:00 น. จะได้ไม่ต้องรอนาน",
-            map: "https://www.google.com/maps/search/?api=1&query=Sushiro+Minami+Ikebukuro"
-          },
-          {
-            id: "d1_t4",
-            pinId: "pin_mutekiya",
-            time: "20:00",
-            category: "food",
-            catLabel: "Ramen รอบดึก",
-            title: "แวะชิมราเมน Mutekiya (無敵家) หรือเดินเล่น Don Quijote Ikebukuro",
-            desc: "ราเมนซุปกระดูกหมูเข้มข้นระดับตำนานของอิเคะบุคุโระ (เปิดดึกถึงตี 4) หรือเดินย่อยที่ Donki สาขาทางออกตะวันออก",
-            tip: "Mutekiya คิวยาวช่วงหัวค่ำ ถ้าไปหลัง 21:30 คิวจะสั้นลงมาก",
-            map: "https://www.google.com/maps/search/?api=1&query=Mutekiya+Ramen+Ikebukuro"
-          }
-        ]
-      },
-      {
-        id: "day2",
-        title: "Day 2 • เสาร์ 12 ธ.ค. 2026",
-        subtitle: "ย้ายห้องไปตึก 1 • ตะลุย Sunshine City • บุฟเฟต์ปิ้งย่างลิ้นวัว Yakiniku Rikimaru",
-        hotelBadge: "พัก: Toyoko Inn ตึก 1 (คืนที่ 2)",
-        areaBadge: "โซน: Ikebukuro (เดินเที่ยวสบาย)",
-        warnBadge: "⚠️ วันนี้ย้ายจากตึก 2 -> ตึก 1",
-        tasks: [
-          {
-            id: "d2_t1",
-            pinId: "pin_hotel1",
-            time: "09:30",
-            category: "hotel",
-            catLabel: "ย้ายตึกโรงแรม",
-            title: "เช็กเอาต์ตึก 2 -> ฝากกระเป๋าที่ Toyoko Inn ตึก 1 (Building 1)",
-            desc: "เดินออกจากตึก 2 ไปตึก 1 (ใช้เวลา 1 นาที) ฝากกระเป๋าไว้ที่ล็อบบี้ตึก 1 ก่อนออกไปเที่ยว แล้วค่อยกลับมาเช็กอินรับคีย์การ์ดหลัง 15:00 น.",
-            tip: "อย่าลืมเช็กของในตู้เซฟและปลั๊กชาร์จแบตก่อนออกจากตึก 2",
-            map: "https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Tokyo+Ikebukuro+Kita-guchi+No.1"
-          },
-          {
-            id: "d2_t2",
-            pinId: "pin_sunshine",
-            time: "10:30",
-            category: "spot",
-            catLabel: "Attraction",
-            title: "Sunshine City: Sunshine Aquarium + Pokémon Center Mega Tokyo",
-            desc: "เดินจากโรงแรมประมาณ 10–12 นาที ชมเพนกวินบินได้บนดาดฟ้าอควาเรียม และช้อปสินค้าโปเกมอนสาขาใหญ่สุดแห่งหนึ่งในโตเกียว",
-            tip: "วันเสาร์คนค่อนข้างเยอะ แนะนำจองตั๋วอควาเรียมออนไลน์ล่วงหน้า",
-            map: "https://www.google.com/maps/search/?api=1&query=Sunshine+City+Ikebukuro"
-          },
-          {
-            id: "d2_t3",
-            pinId: "pin_sunshine",
-            time: "13:30",
-            category: "spot",
-            catLabel: "Theme Park & Cafe",
-            title: "NAMJATOWN (สวนสนุกในร่ม) & แวะเค้กส้มร้าน Coffee-Tei",
-            desc: "เล่นเครื่องเล่นในร่มและกินเกี๊ยวซ่าใน NAMJATOWN (ชั้น 2 Sunshine City) หรือแวะชิม Hyuganatsu Cheese Cake ที่ร้าน Coffee-Tei คาเฟ่อันดับ 1 ของย่าน",
-            tip: "Coffee-Tei อยู่ฝั่ง East Exit ทางเดินกลับโรงแรมพอดี",
-            map: "https://www.google.com/maps/search/?api=1&query=NAMJATOWN+Ikebukuro"
-          },
-          {
-            id: "d2_t4",
-            pinId: "pin_hotel1",
-            time: "15:30",
-            category: "hotel",
-            catLabel: "Check-in ตึก 1",
-            title: "กลับมาเช็กอินรับห้องพักที่ Toyoko Inn ตึก 1",
-            desc: "รับกระเป๋าที่ฝากไว้ เข้าห้องพักผ่อน เตรียมท้องให้ว่างสำหรับมื้อเย็นจัดเต็ม",
-            tip: "เตรียมตัวไปกินปิ้งย่างใกล้สถานี Ikebukuro East Exit"
-          },
-          {
-            id: "d2_t5",
-            pinId: "pin_rikimaru",
-            time: "18:30",
-            category: "food",
-            catLabel: "Yakiniku Buffet",
-            title: "มื้อเย็น: Yakiniku Rikimaru (焼肉力丸) สาขา Ikebukuro East Exit",
-            desc: "บุฟเฟต์ปิ้งย่างวากิวและสเต็กลิ้นวัวหั่นหนาเจ้าดังจากโอซาก้า ตั้งอยู่ชั้น 5 ตึก F・L・C เดิน 1 นาทีจากสถานี Ikebukuro ฝั่ง East Exit",
-            tip: "แนะนำจองรอบเวลาผ่าน Klook หรือเว็บของร้านล่วงหน้า โดยเฉพาะคืนวันเสาร์!",
-            map: "https://www.google.com/maps/search/?api=1&query=Yakiniku+Rikimaru+Ikebukuro+Higashiguchi"
-          }
-        ]
-      },
-      {
-        id: "day3",
-        title: "Day 3 • อาทิตย์ 13 ธ.ค. 2026",
-        subtitle: "ย้ายกลับตึก 2 • วัดเซนโซจิ อาซากุสะ • สวนสัตว์อุเอโนะ & พิพิธภัณฑ์วิทยาศาสตร์",
-        hotelBadge: "พัก: Toyoko Inn ตึก 2 (คืนที่ 3)",
-        areaBadge: "โซน: Asakusa • Ueno",
-        warnBadge: "⚠️ ย้ายกลับตึก 2 (พักยาวถึงวันกลับ)",
-        tasks: [
-          {
-            id: "d3_t1",
-            pinId: "pin_hotel2",
-            time: "08:30",
-            category: "hotel",
-            catLabel: "ย้ายกลับตึก 2",
-            title: "เช็กเอาต์ตึก 1 -> ย้ายกระเป๋ากลับมาฝากที่ Toyoko Inn ตึก 2",
-            desc: "ย้ายกระเป๋ากลับตึก 2 (รอบนี้พักยาว 3 คืนรวดจนถึงวันที่ 16 ธ.ค. ไม่ต้องย้ายอีกแล้ว)",
-            tip: "ทานอาหารเช้าฟรีของโรงแรมให้เรียบร้อยก่อนออกเดินทาง"
-          },
-          {
-            id: "d3_t2",
-            pinId: "pin_sensoji",
-            time: "09:30",
-            category: "spot",
-            catLabel: "Landmark",
-            title: "วัดเซนโซจิ (Senso-ji) & ถนนนากามิเสะ อาซากุสะ",
-            desc: "ถ่ายรูปโคมแดง Kaminarimon ไหว้พระขอพร และเดินชิมขนมดัง: ดังโงะ Kibidango Azuma, ไอติมชาเขียว 7 ระดับ Suzukien, เครปชาเขียว Tabanenoshi",
-            tip: "ถ้าอยากกินสุกี้ยากี้ระดับตำนาน Asakusa Imahan ให้ไปต่อคิวหน้าร้านตอน 10:30 น. (ร้านเปิด 11:30)",
-            map: "https://www.google.com/maps/search/?api=1&query=Senso-ji+Temple+Asakusa"
-          },
-          {
-            id: "d3_t3",
-            pinId: "pin_ueno",
-            time: "13:30",
-            category: "spot",
-            catLabel: "Zoo & Museum",
-            title: "สวนสัตว์อุเอโนะ (Ueno Zoo) & พิพิธภัณฑ์วิทยาศาสตร์แห่งชาติ (National Museum of Nature and Science)",
-            desc: "นั่งรถไฟ Ginza Line จาก Asakusa มาลง Ueno เพียง 5 นาที เดินเที่ยวชมสัตว์น่ารักและโซนไดโนเสาร์/อวกาศสุดอลังการ",
-            tip: "พิพิธภัณฑ์วิทยาศาสตร์ปิด 17:00 น. แนะนำเข้าชมก่อน 15:00 น.",
-            map: "https://www.google.com/maps/search/?api=1&query=National+Museum+of+Nature+and+Science+Ueno"
-          },
-          {
-            id: "d3_t4",
-            pinId: "pin_kurasushi",
-            time: "17:30",
-            category: "food",
-            catLabel: "Sushi & Gachapon",
-            title: "มื้อเย็น: Kura Sushi (くら寿司) สาขา Ikebukuro East",
-            desc: "กลับมาอิเคะบุคุโระ กินซูชิสายพาน Kura Sushi หยอดจานครบทุก 5 จานลุ้นหมุนกาชาปอง Bikkura-Pon! (สาขาชั้น B1 ตึก G-Bldg Minami-Ikebukuro)",
-            tip: "กดจองคิวผ่านแอป Kura Sushi ล่วงหน้าก่อนนั่งรถไฟกลับมาจาก Ueno",
-            map: "https://www.google.com/maps/search/?api=1&query=Kura+Sushi+Ikebukuro+East"
-          },
-          {
-            id: "d3_t5",
-            pinId: "pin_7eleven",
-            time: "20:00",
-            category: "konbini",
-            catLabel: "7-Eleven Night",
-            title: "แวะ 7-Eleven / FamilyMart ซื้อของหวานและเครื่องดื่มก่อนเข้าตึก 2",
-            desc: "เช็กอินเข้าห้องพักตึก 2 รอบสุดท้าย พร้อมตุนขนมและเครื่องดื่มอุ่นๆ รับลมหนาวเดือนธันวาคม"
-          }
-        ]
-      },
-      {
-        id: "day4",
-        title: "Day 4 • จันทร์ 14 ธ.ค. 2026",
-        subtitle: "teamLab • แช่เท้าฟรีบนตึกสูงวิวเมือง • โอไดบะ LEGOLAND & Joypolis • ไฟคริสต์มาส Roppongi",
-        hotelBadge: "พัก: Toyoko Inn ตึก 2 (คืนที่ 4)",
-        areaBadge: "โซน: Toyosu • Odaiba • Roppongi",
-        tasks: [
-          {
-            id: "d4_t1",
-            pinId: "pin_teamlab",
-            time: "09:30",
-            category: "spot",
-            catLabel: "Digital Art",
-            title: "teamLab Planets TOKYO (Toyosu) เดินลุยน้ำชมศิลปะดิจิทัล",
-            desc: "นั่งรถไฟใต้ดินสาย Yurakucho Line ต่อเดียวจาก Ikebukuro ลงสถานี Toyosu เดินต่ออีกนิด สัมผัสห้องศิลปะดิจิทัลเดินลุยน้ำสุดตระการตา",
-            tip: "ใส่กางเกงที่พับขาง่าย (พับได้ถึงเข่า) และต้องจองตั๋วล่วงหน้าตามรอบเวลาเท่านั้น",
-            map: "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO"
-          },
-          {
-            id: "d4_t2",
-            pinId: "pin_footbath",
-            time: "12:00",
-            category: "spot",
-            catLabel: "Free Foot Bath",
-            title: "แช่เท้าฟรีบนตึกสูงวิวเมือง: Toyosu Senkyakubanrai (ชั้นดาดฟ้า)",
-            desc: "เดินจาก teamLab มาเพียง 5 นาที แวะหาของกินที่ตลาด Toyosu Senkyakubanrai แล้วขึ้นดาดฟ้าไปแช่เท้าน้ำพุร้อนฟรี ชมวิวอ่าวโตเกียวและสะพาน Rainbow Bridge",
-            tip: "พกผ้าขนหนูผืนเล็กติดกระเป๋าไปด้วย (หรือซื้อหน้างาน 200 เยน)",
-            map: "https://www.google.com/maps/search/?api=1&query=Toyosu+Senkyakubanrai"
-          },
-          {
-            id: "d4_t3",
-            pinId: "pin_odaiba",
-            time: "14:00",
-            category: "spot",
-            catLabel: "Odaiba Fun",
-            title: "โอไดบะ (Odaiba): LEGOLAND Discovery Center & Tokyo Joypolis",
-            desc: "นั่งรถไฟสาย Yurikamome ข้ามสะพานชมวิวอ่าวโตเกียว แวะต่อเลโก้ที่ LEGOLAND (Decks Tokyo Beach) และเล่นเครื่องเล่นในร่มสุดมันส์ที่ Joypolis",
-            tip: "อย่าลืมแวะถ่ายรูปกับหุ่นยนต์กันดั้ม Unicorn หน้าห้าง DiverCity ด้วย",
-            map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Joypolis+Odaiba"
-          },
-          {
-            id: "d4_t4",
-            pinId: "pin_roppongi",
-            time: "18:00",
-            category: "food",
-            catLabel: "Ramen & Gyoza",
-            title: "มื้อเย็น: ราเมน AFURI (ซุปยูซุหอมสดชื่น) สาขา Roppongi / Shinjuku",
-            desc: "นั่งรถไฟเข้าเมืองมาทานราเมนน้ำซุปไก่ผสมส้มยูซุ Yuzu Shio Ramen อันเป็นเอกลักษณ์ของร้าน AFURI",
-            tip: "แนะนำสั่ง Yuzu Shio Ramen คู่กับข้าวหน้าหมูชาชูย่างถ่าน",
-            map: "https://www.google.com/maps/search/?api=1&query=AFURI+Roppongi"
-          },
-          {
-            id: "d4_t5",
-            pinId: "pin_roppongi",
-            time: "19:30",
-            category: "spot",
-            catLabel: "X'mas Lights",
-            title: "ชมไฟคริสต์มาส Roppongi Hills (Keyakizaka) & Tokyo Midtown",
-            desc: "เดินชมอุโมงค์ไฟประดับถนน Keyakizaka ที่มองเห็น Tokyo Tower เป็นฉากหลัง แล้วเดินต่อไปชมไฟคริสต์มาสสุดอลังการที่ Tokyo Midtown (Roppongi)",
-            tip: "ไฟเปิดช่วง 17:00 – 23:00 น. ช่วง 2 ทุ่มถ่ายรูปสวยมากและคนเริ่มซา",
-            map: "https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Keyakizaka+Illumination"
-          }
-        ]
-      },
-      {
-        id: "day5",
-        title: "Day 5 • อังคาร 15 ธ.ค. 2026",
-        subtitle: "ช้อปปิ้ง Costco Makuhari 2 ชั้น • ร้านเสื้อผ้าเด็ก Nishimatsuya • ซูชิ Hama Sushi",
-        hotelBadge: "พัก: Toyoko Inn ตึก 2 (คืนที่ 5)",
-        areaBadge: "โซน: Makuhari (Chiba) • Ikebukuro",
-        tasks: [
-          {
-            id: "d5_t1",
-            pinId: "pin_costco",
-            time: "09:30",
-            category: "shop",
-            catLabel: "Costco 2 ชั้น",
-            title: "ช้อปปิ้ง Costco Makuhari Warehouse (สาขาใหญ่ 2 ชั้น)",
-            desc: "นั่งรถไฟไปลงสถานี JR Makuhari-Toyosuna เดิน 5 นาที ถึง Costco สาขาดังที่มี 2 ชั้น (ชั้นบนของใช้/เสื้อผ้า ชั้นล่างอาหาร/ขนมญี่ปุ่นแพ็กใหญ่)",
-            tip: "⚠️ สำคัญ: Costco ญี่ปุ่นรับเฉพาะบัตรเครดิต Mastercard (หรือเงินสดเยน) และอย่าลืมพกบัตรสมาชิก Costco + ถุงช้อปปิ้งใบใหญ่",
-            map: "https://www.google.com/maps/search/?api=1&query=Costco+Wholesale+Makuhari+Warehouse"
-          },
-          {
-            id: "d5_t2",
-            pinId: "pin_nishimatsuya",
-            time: "13:30",
-            category: "shop",
-            catLabel: "Kids Shopping",
-            title: "แวะช้อปร้านเสื้อผ้าเด็กโลโก้กระต่าย Nishimatsuya (西松屋)",
-            desc: "เลือกซื้อเสื้อผ้าเด็ก ชุดนอน ถุงเท้า ของใช้เด็กคุณภาพญี่ปุ่นราคาสุดคุ้ม (สาขาโซน Makuhari / Aeon Mall ใกล้เส้นทางกลับ)",
-            tip: "ซื้อครบ 5,000 เยน (ไม่รวมภาษี) อย่าลืมยื่นพาสปอร์ตทำ Tax-Free ที่เคาน์เตอร์",
-            map: "https://www.google.com/maps/search/?api=1&query=Nishimatsuya+Makuhari"
-          },
-          {
-            id: "d5_t3",
-            pinId: "pin_hamasushi",
-            time: "18:00",
-            category: "food",
-            catLabel: "Conveyor Sushi",
-            title: "มื้อเย็น: Hama Sushi (はま寿司) เก็บครบ 3 ร้านซูชิสายพาน!",
-            desc: "ปิดจ็อบซูชิสายพานร้านที่ 3 ตามลิสต์คุณแม่ (สาขาใกล้เคียงเช่น Takadanobaba / Ikebukuro / Otsuka) มีโชยุให้เลือกถึง 5 ชนิดและซูชิหลากหลายราคาประหยัด",
-            tip: "แนะนำสั่งเมนูเทมปุระทอดใหม่ๆ และซูชิเนื้อย่างของ Hama Sushi อร่อยมาก",
-            map: "https://www.google.com/maps/search/?api=1&query=Hama+Sushi+Takadanobaba"
-          },
-          {
-            id: "d5_t4",
-            pinId: "pin_7eleven",
-            time: "20:30",
-            category: "konbini",
-            catLabel: "Packing & Konbini",
-            title: "แวะ 7-Eleven ซื้อของฝากโค้งสุดท้าย & แพ็กกระเป๋าเตรียมกลับพรุ่งนี้",
-            desc: "ซื้อขนมยอดฮิตใน 7-Eleven / Lawson (เช่น ช็อกโกแลต, ขนมปังเมลอน, ชาเขียวขวด) แพ็กใส่กระเป๋าเดินทางให้เรียบร้อย"
-          }
-        ]
-      },
-      {
-        id: "day6",
-        title: "Day 6 • พุธ 16 ธ.ค. 2026",
-        subtitle: "จุดชมวิวฟรีตึก Tocho ชั้น 45 • เนื้อทอด Gyukatsu Motomura • อุโมงค์ไฟสีน้ำเงินชิบูย่า (ถ้าไฟล์ทดึก)",
-        hotelBadge: "เช็กเอาต์ตึก 2 ก่อน 10:00 น.",
-        areaBadge: "โซน: Shinjuku • Harajuku • Shibuya",
-        tasks: [
-          {
-            id: "d6_t1",
-            pinId: "pin_hotel2",
-            time: "09:30",
-            category: "hotel",
-            catLabel: "Check-out",
-            title: "เช็กเอาต์ Toyoko Inn ตึก 2 (ฝากกระเป๋าที่โรงแรม หรือตู้ล็อกเกอร์สถานี Shinjuku)",
-            desc: "เช็กเอาต์ก่อน 10:00 น. หากขึ้นรถไฟกลับสนามบินจาก Shinjuku/Ikebukuro สามารถฝากกระเป๋าไว้ที่ล็อบบี้โรงแรมแล้วค่อยกลับมาเอาได้",
-            tip: "เช็กพาสปอร์ตและของมีค่าก่อนออกจากห้อง"
-          },
-          {
-            id: "d6_t2",
-            pinId: "pin_tocho",
-            time: "10:30",
-            category: "spot",
-            catLabel: "Free Observatory",
-            title: "จุดชมวิวตึกสูงฟรี: ศาลาว่าการกรุงโตเกียว (Tocho / Tokyo Metropolitan Gov. Bldg ชั้น 45)",
-            desc: "ขึ้นลิฟต์ฟรีสู่ชั้น 45 ชมวิวเมืองโตเกียวแบบ 360 องศา วันฟ้าใสในเดือนธันวาคมมีโอกาสเห็นภูเขาไฟฟูจิชัดมาก!",
-            tip: "เข้าชมฟรี ไม่ต้องจองล่วงหน้า (มีตรวจกระเป๋าเล็กน้อยก่อนขึ้นลิฟต์)",
-            map: "https://www.google.com/maps/search/?api=1&query=Tokyo+Metropolitan+Government+Building+Observatory"
-          },
-          {
-            id: "d6_t3",
-            pinId: "pin_gyukatsu",
-            time: "12:00",
-            category: "food",
-            catLabel: "Gyukatsu",
-            title: "มื้อเที่ยง: Gyukatsu Motomura (牛かつもと村) สาขา Shinjuku หรือ Harajuku",
-            desc: "เนื้อชุบเกล็ดขนมปังทอดกรอบนอกนุ่มใน นำมาย่างต่อบนเตาหินร้อนส่วนตัว เสิร์ฟพร้อมซอสเมนไทโกะ เติมข้าวและกะหล่ำปลีได้ไม่อั้น",
-            tip: "ไปถึงช่วง 11:30–12:00 จะได้คิวไวกว่าช่วงบ่าย",
-            map: "https://www.google.com/maps/search/?api=1&query=Gyukatsu+Motomura+Shinjuku"
-          },
-          {
-            id: "d6_t4",
-            pinId: "pin_shibuya_blue",
-            time: "16:30",
-            category: "spot",
-            catLabel: "Blue Cave Shibuya",
-            title: "เดินเล่น Shibuya & ชมอุโมงค์ไฟสีน้ำเงิน Ao no Dokutsu (ถ้าบินไฟลต์ดึก)",
-            desc: "เดินช้อปส่งท้ายที่ Shibuya (Loft / Muji / Mega Donki) และแวะชมไฟประดับสีน้ำเงินสุดโรแมนติกที่สวน Yoyogi Park / Shibuya Koen-dori (เปิดไฟ 17:00 น.)",
-            tip: "เผื่อเวลาเดินทางไปสนามบิน Narita / Haneda อย่างน้อย 3 ชั่วโมงก่อนเครื่องออก",
-            map: "https://www.google.com/maps/search/?api=1&query=Ao+no+Dokutsu+Shibuya"
-          }
-        ]
-      }
-    ];
-
-    // State Management
-    let checkedState = {};
-    let customNotes = {};
-    let activeFilter = "all";
-    let hideCompleted = false;
-
-    const syncDot = document.getElementById("syncDot");
-    const syncText = document.getElementById("syncText");
-    const itineraryRoot = document.getElementById("itineraryRoot");
-    const progressBar = document.getElementById("progressBar");
-    const progressText = document.getElementById("progressText");
-    const customNotesList = document.getElementById("customNotesList");
-
-    // Local Storage Fallback + Firebase Realtime Sync
-    try {
-      const savedLocal = localStorage.getItem(TRIP_PATH);
-      if (savedLocal) checkedState = JSON.parse(savedLocal);
-    } catch (_) {}
-
-    onValue(
-      checksRef,
-      (snapshot) => {
-        checkedState = snapshot.val() || {};
-        try {
-          localStorage.setItem(TRIP_PATH, JSON.stringify(checkedState));
-        } catch (_) {}
-        syncDot.className = "status-dot connected";
-        syncText.textContent = "Firebase Synced (Live)";
-        renderItinerary();
-        updateProgress();
-      },
-      (error) => {
-        console.error("Firebase read error:", error);
-        syncDot.className = "status-dot offline";
-        syncText.textContent = "Offline Mode (Local Saved)";
-        renderItinerary();
-        updateProgress();
-      }
-    );
-
-    onValue(customNotesRef, (snapshot) => {
-      customNotes = snapshot.val() || {};
-      renderCustomNotes();
-    });
-
-    function toggleTask(taskId, isChecked) {
-      checkedState[taskId] = isChecked;
-      try {
-        localStorage.setItem(TRIP_PATH, JSON.stringify(checkedState));
-      } catch (_) {}
-      renderItinerary();
-      updateProgress();
-
-      update(checksRef, { [taskId]: isChecked ? true : null }).catch((err) => {
-        console.warn("Firebase write error:", err);
-      });
-    }
-
-    function updateProgress() {
-      const allTasks = itineraryData.flatMap((d) => d.tasks);
-      const total = allTasks.length;
-      const done = allTasks.filter((t) => Boolean(checkedState[t.id])).length;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-      progressBar.style.width = `${pct}%`;
-      progressText.textContent = `${done} / ${total} รายการ (${pct}%)`;
-    }
+    const catVisuals = {
+      food: { color: '#fb7185', icon: '🍽' },
+      spot: { color: '#818cf8', icon: '📍' },
+      shop: { color: '#fbbf24', icon: '🛍' },
+      hotel: { color: '#34d399', icon: '🏨' },
+      konbini: { color: '#fb923c', icon: '🏪' },
+      transit: { color: '#38bdf8', icon: '🚆' }
+    };
 
     function renderItinerary() {
-      itineraryRoot.innerHTML = "";
+      const root = document.getElementById('itineraryRoot');
+      root.innerHTML = '';
 
-      const daysToRender =
-        activeFilter === "all"
-          ? itineraryData
-          : itineraryData.filter((d) => d.id === activeFilter);
+      let totalTasks = 0;
+      let completedTasks = 0;
+      const allLocs = getAllLocations();
 
-      daysToRender.forEach((day) => {
-        const section = document.createElement("section");
-        section.className = "day-section";
+      defaultItineraryDays.forEach(day => {
+        const dayTasks = getDayTasks(day);
 
-        const visibleTasks = hideCompleted
-          ? day.tasks.filter((t) => !checkedState[t.id])
-          : day.tasks;
+        dayTasks.forEach(t => {
+          totalTasks++;
+          if (appState.completed[t.id]) completedTasks++;
+        });
+
+        if (appState.activeDayFilter !== 'all' && appState.activeDayFilter !== day.id) {
+          return;
+        }
+
+        const visibleTasks = dayTasks.filter(t => !(appState.hideCompleted && appState.completed[t.id]));
+
+        const section = document.createElement('section');
+        section.className = 'day-section';
+        section.id = `section_${day.id}`;
+
+        const tasksHtml = visibleTasks.length > 0
+          ? visibleTasks.map(task => {
+              const isDone = !!appState.completed[task.id];
+              const isNew = task.id === lastAddedTaskId;
+              const loc = allLocs.find(m => m.id === task.pinId);
+              const osmHref = loc
+                ? `https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lng}#map=16/${loc.lat}/${loc.lng}`
+                : `https://www.openstreetmap.org/search?query=${encodeURIComponent(task.title + ' Tokyo')}`;
+              const reserveHref = task.reserveUrl || (loc && loc.reserveUrl) || '';
+              const reserveText = task.reserveLabel || (loc && loc.reserveLabel) || 'จองออนไลน์ ↗';
+              const hasPin = !!(task.pinId && loc);
+
+              return `
+                <div class="task-item ${isDone ? 'completed' : ''} ${isNew ? 'newly-added' : ''}" id="task_${task.id}">
+                  <label class="checkbox-wrapper">
+                    <input type="checkbox" data-task-id="${task.id}" ${isDone ? 'checked' : ''} />
+                    <span class="checkmark"></span>
+                  </label>
+                  <div class="task-content">
+                    <div class="task-top-row">
+                      <div class="task-meta">
+                        <span class="time-pill">🕒 ${task.time || 'ตามสะดวก'}</span>
+                        <span class="cat-tag cat-${task.cat}">${catLabels[task.cat] || task.cat}</span>
+                        ${task.cost ? `<span class="cost-pill">💴 ${task.cost}</span>` : ''}
+                        ${task.isCustom ? `<span class="custom-badge">เพิ่มใหม่</span>` : ''}
+                      </div>
+                      <button type="button" class="delete-task-btn" data-del-day="${day.id}" data-del-task="${task.id}" data-del-pin="${task.pinId || ''}" title="ลบรายการนี้">
+                        🗑️ ลบ
+                      </button>
+                    </div>
+                    <div class="task-title ${hasPin ? 'clickable-place-title' : ''}" ${hasPin ? `onclick="focusPin('${task.pinId}')"` : ''}>${task.title}</div>
+                    ${task.desc ? `<div class="task-desc">${task.desc}</div>` : ''}
+                    ${task.tip ? `<div class="task-tip">💡 ${task.tip}</div>` : ''}
+                    <div class="task-links-row">
+                      ${hasPin ? `<button type="button" class="fly-pin-btn" onclick="focusPin('${task.pinId}')">📍 ดูหมุดบนแผนที่</button>` : ''}
+                      ${reserveHref ? `<a class="reserve-link" href="${reserveHref}" target="_blank" rel="noopener">🎟️ ${reserveText}</a>` : ''}
+                      <a class="map-link" href="${osmHref}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `<div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:12px;">ยังไม่มีรายการแสดงในวันนี้ — กด <strong>"+ เพิ่มในวันนี้"</strong> เพื่อเพิ่มกิจกรรมได้เลย</div>`;
 
         section.innerHTML = `
           <div class="day-header">
@@ -2003,153 +2622,208 @@
             </div>
             <div class="day-badges">
               <span class="badge badge-hotel">🏨 ${day.hotelBadge}</span>
+              ${day.warnBadge ? `<span class="badge badge-warn">🔄 ${day.warnBadge}</span>` : ''}
               <span class="badge badge-area">📍 ${day.areaBadge}</span>
-              ${day.warnBadge ? `<span class="badge badge-warn">${day.warnBadge}</span>` : ""}
+              <button type="button" class="quick-day-add-btn" onclick="focusComposer('${day.id}')">+ เพิ่มในวันนี้</button>
             </div>
           </div>
-          <div class="timeline" id="timeline_${day.id}"></div>
+          <div class="timeline">
+            ${tasksHtml}
+          </div>
         `;
 
-        const timeline = section.querySelector(`#timeline_${day.id}`);
-
-        if (visibleTasks.length === 0) {
-          timeline.innerHTML = `<div style="color: var(--accent-emerald); font-size: 0.9rem; padding: 8px;">🎉 เก็บครบทุกรายการของวันนี้แล้ว!</div>`;
-        } else {
-          visibleTasks.forEach((task) => {
-            const isDone = Boolean(checkedState[task.id]);
-            const item = document.createElement("div");
-            item.className = `task-item ${isDone ? "completed" : ""}`;
-
-            item.innerHTML = `
-              <label class="checkbox-wrapper" title="ติ๊กเพื่อบันทึก">
-                <input type="checkbox" ${isDone ? "checked" : ""} data-task-id="${task.id}" />
-                <span class="checkmark"></span>
-              </label>
-              <div class="task-content">
-                <div class="task-meta">
-                  <span class="time-pill">🕒 ${task.time}</span>
-                  <span class="cat-tag cat-${task.category}">${task.catLabel}</span>
-                </div>
-                <div class="task-title">${task.title}</div>
-                <div class="task-desc">${task.desc}</div>
-                ${task.tip ? `<div class="task-tip">💡 <strong>Tip:</strong> ${task.tip}</div>` : ""}
-                <div class="task-links-row">
-                  ${
-                    task.pinId
-                      ? `<button type="button" class="fly-pin-btn" onclick="window.focusMapPin('${task.pinId}')">📍 ดูตำแหน่งบนแผนที่</button>`
-                      : ""
-                  }
-                  ${
-                    task.map
-                      ? `<a href="${task.map}" target="_blank" rel="noopener noreferrer" class="map-link">🗺️ เปิด Google Maps ↗</a>`
-                      : ""
-                  }
-                </div>
-              </div>
-            `;
-
-            const checkbox = item.querySelector("input[type='checkbox']");
-            checkbox.addEventListener("change", (e) => {
-              toggleTask(task.id, e.target.checked);
-            });
-
-            timeline.appendChild(item);
-          });
-        }
-
-        itineraryRoot.appendChild(section);
+        root.appendChild(section);
       });
+
+      root.querySelectorAll('input[type="checkbox"][data-task-id]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.taskId;
+          appState.completed[id] = e.target.checked;
+          saveState();
+          renderItinerary();
+        });
+      });
+
+      root.querySelectorAll('button[data-del-task]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deleteTask(btn.dataset.delDay, btn.dataset.delTask, btn.dataset.delPin);
+        });
+      });
+
+      const pct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      document.getElementById('progressText').textContent = `${completedTasks} / ${totalTasks} รายการ (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
     }
 
     function renderCustomNotes() {
-      customNotesList.innerHTML = "";
-      const entries = Object.entries(customNotes);
-      if (entries.length === 0) return;
-
-      entries.forEach(([key, item]) => {
-        const row = document.createElement("div");
-        row.style.cssText =
-          "display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(30,41,59,0.7); padding:8px 12px; border-radius:8px; border:1px solid var(--border-subtle);";
-
+      const list = document.getElementById('customNotesList');
+      list.innerHTML = '';
+      appState.customNotes.forEach((note, idx) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:rgba(30,41,59,0.7);border-radius:8px;font-size:0.86rem;';
         row.innerHTML = `
-          <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
-            <input type="checkbox" ${item.done ? "checked" : ""} style="width:16px; height:16px; accent-color:#34d399;" />
-            <span style="font-size:0.88rem; ${item.done ? "text-decoration:line-through; color:var(--text-muted);" : ""}">${escapeHtml(item.text)}</span>
-          </label>
-          <button type="button" style="background:none; border:none; color:#fb7185; cursor:pointer; font-size:0.85rem;" title="ลบ">✕</button>
+          <span>• ${note}</span>
+          <button type="button" style="background:none;border:none;color:#fb7185;cursor:pointer;font-weight:700;" aria-label="ลบ">✕</button>
         `;
-
-        row.querySelector("input").addEventListener("change", (e) => {
-          update(ref(db, `${TRIP_PATH}/custom_notes/${key}`), { done: e.target.checked });
+        row.querySelector('button').addEventListener('click', () => {
+          appState.customNotes.splice(idx, 1);
+          saveState();
+          renderCustomNotes();
         });
-
-        row.querySelector("button").addEventListener("click", () => {
-          remove(ref(db, `${TRIP_PATH}/custom_notes/${key}`));
-        });
-
-        customNotesList.appendChild(row);
+        list.appendChild(row);
       });
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // Event Listeners for Filters & Buttons
-    document.getElementById("filterTabs").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("tab-btn")) return;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      e.target.classList.add("active");
-      activeFilter = e.target.dataset.filter;
-      renderItinerary();
+    // Toggle Advanced Drawer in Composer
+    document.getElementById('toggleAdvancedBtn').addEventListener('click', () => {
+      const drawer = document.getElementById('advancedDrawer');
+      drawer.classList.toggle('open');
     });
 
-    document.getElementById("hideCompletedBtn").addEventListener("click", (e) => {
-      hideCompleted = !hideCompleted;
-      e.target.textContent = hideCompleted ? "👁️ แสดงทั้งหมด" : "👁️ ซ่อนที่ติ๊กแล้ว";
-      renderItinerary();
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("ต้องการล้างเครื่องหมายติ๊กถูกทั้งหมดใช่หรือไม่?")) return;
-      checkedState = {};
-      localStorage.removeItem(TRIP_PATH);
-      set(checksRef, null);
-      renderItinerary();
-      updateProgress();
-    });
-
-    document.getElementById("customNoteForm").addEventListener("submit", (e) => {
+    // Submit Easy + Complex Add Form -> adds pin to map & shows item below in the day's list
+    document.getElementById('addPlanForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const input = document.getElementById("customNoteInput");
-      const text = input.value.trim();
-      if (!text) return;
-      const newKey = "note_" + Date.now();
-      set(ref(db, `${TRIP_PATH}/custom_notes/${newKey}`), {
-        text,
-        done: false
+      const dayId = document.getElementById('planDaySelect').value;
+      const cat = document.getElementById('planCatSelect').value;
+      const title = document.getElementById('planTitleInput').value.trim();
+      if (!title) return;
+
+      const time = document.getElementById('planTimeInput').value.trim() || 'ตามสะดวก';
+      const cost = document.getElementById('planCostInput').value.trim();
+      const reserveUrl = document.getElementById('planReserveInput').value.trim();
+      const coordsRaw = document.getElementById('planCoordsInput').value.trim();
+      const descInput = document.getElementById('planDescInput').value.trim();
+      const tip = document.getElementById('planTipInput').value.trim();
+
+      const taskId = 'custom_' + Date.now();
+      const pinId = 'custom_pin_' + Date.now();
+      const vis = catVisuals[cat] || { color: '#38bdf8', icon: '★' };
+      const resolved = resolveLocationCoords(title, dayId, coordsRaw);
+
+      const desc = descInput || (resolved.area ? `${resolved.area} • คลิกเพื่อดูหมุดบนแผนที่` : 'คลิกเพื่อดูหมุดบนแผนที่');
+
+      appState.customPins.push({
+        id: pinId,
+        name: title,
+        group: dayId,
+        day: dayId,
+        color: vis.color,
+        label: vis.icon,
+        lat: resolved.lat,
+        lng: resolved.lng,
+        note: descInput || `${dayId.toUpperCase()} • ${time}`,
+        reserveUrl: reserveUrl || undefined,
+        reserveLabel: reserveUrl ? 'จองออนไลน์ ↗' : undefined
       });
-      input.value = "";
+
+      if (!appState.customTasks[dayId]) {
+        appState.customTasks[dayId] = [];
+      }
+
+      appState.customTasks[dayId].push({
+        id: taskId,
+        time,
+        cat,
+        title,
+        desc,
+        tip,
+        cost,
+        reserveUrl,
+        pinId,
+        isCustom: true
+      });
+
+      lastAddedTaskId = taskId;
+      clearSelectedSuggestion();
+      closeSuggestions();
+      saveState();
+
+      // Clear inputs while keeping selected day
+      document.getElementById('planTitleInput').value = '';
+      document.getElementById('planTimeInput').value = '';
+      document.getElementById('planCostInput').value = '';
+      document.getElementById('planReserveInput').value = '';
+      document.getElementById('planCoordsInput').value = '';
+      document.getElementById('planDescInput').value = '';
+      document.getElementById('planTipInput').value = '';
+
+      // Update map pin & center map marker silently, then scroll to the new item below
+      renderMapPins(appState.activeMapFilter, true);
+      if (map && markerMap[pinId]) {
+        map.setView([resolved.lat, resolved.lng], 14);
+        markerMap[pinId].openPopup();
+      }
+      renderItinerary();
+
+      setTimeout(() => {
+        const addedEl = document.getElementById(`task_${taskId}`);
+        if (addedEl) {
+          addedEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 120);
     });
 
-    // Subtle Winter Snowflakes
-    const snowContainer = document.getElementById("snowContainer");
-    for (let i = 0; i < 24; i++) {
-      const flake = document.createElement("div");
-      flake.className = "snowflake";
-      flake.textContent = "❄";
-      flake.style.left = Math.random() * 100 + "vw";
-      flake.style.fontSize = Math.random() * 10 + 10 + "px";
-      flake.style.animationDuration = Math.random() * 10 + 12 + "s";
-      flake.style.animationDelay = Math.random() * 10 + "s";
-      snowContainer.appendChild(flake);
-    }
+    // Event Listeners
+    document.getElementById('mapFilterControls').addEventListener('click', (e) => {
+      const btn = e.target.closest('.map-filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.map-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      appState.activeMapFilter = btn.dataset.mapDay;
+      renderMapPins(appState.activeMapFilter);
+    });
 
-    // Initial Render
-    renderItinerary();
-    updateProgress();
+    document.getElementById('filterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      appState.activeDayFilter = btn.dataset.filter;
+      renderItinerary();
+    });
+
+    document.getElementById('hideCompletedBtn').addEventListener('click', (e) => {
+      appState.hideCompleted = !appState.hideCompleted;
+      e.target.textContent = appState.hideCompleted ? '👁️ แสดงที่ติ๊กแล้ว' : '👁️ ซ่อนที่ติ๊กแล้ว';
+      saveState();
+      renderItinerary();
+    });
+
+    document.getElementById('resetCheckedBtn').addEventListener('click', () => {
+      appState.completed = {};
+      saveState();
+      renderItinerary();
+    });
+
+    document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
+      appState.deletedTaskIds = [];
+      appState.customTasks = {};
+      appState.customPins = [];
+      appState.completed = {};
+      lastAddedTaskId = null;
+      clearSelectedSuggestion();
+      saveState();
+      renderMapPins(appState.activeMapFilter);
+      renderItinerary();
+    });
+
+    document.getElementById('customNoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('customNoteInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appState.customNotes.push(val);
+      input.value = '';
+      saveState();
+      renderCustomNotes();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initMap();
+      renderItinerary();
+      renderCustomNotes();
+    });
   </script>
 </body>
 </html>
