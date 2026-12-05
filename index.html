@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tokyo Winter Trip 2026 | Dec 11 – Dec 16 (OSM, Esri, Manual & AI Order, Per-Day Google Maps)</title>
+  <title>Tokyo Winter Trip 2026 | Dec 11 – Dec 16 (AI Day Match, 3 Meals + Lunch Buffet, Manual & AI Order)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -221,7 +221,7 @@
 
     .hero p {
       color: var(--text-muted);
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto 24px;
       font-size: 0.98rem;
     }
@@ -767,7 +767,7 @@
 
     .quick-row {
       display: grid;
-      grid-template-columns: 150px 135px 145px 1fr auto;
+      grid-template-columns: 185px 140px 145px 1fr auto;
       gap: 10px;
       align-items: center;
     }
@@ -1260,6 +1260,26 @@
       border-radius: 6px;
     }
 
+    .meal-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fecdd3;
+      background: rgba(251, 113, 133, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .buffet-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
     .cost-pill {
       font-size: 0.74rem;
       font-weight: 700;
@@ -1275,6 +1295,16 @@
       color: #e0e7ff;
       background: rgba(129, 140, 248, 0.22);
       padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .ai-day-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #f3e8ff;
+      background: rgba(192, 132, 252, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      padding: 2px 8px;
       border-radius: 6px;
     }
 
@@ -1550,15 +1580,15 @@
         <span class="brand-badge">11–16 DEC</span>
       </div>
       <div class="nav-actions">
-        <button class="jump-add-btn" onclick="focusComposer('day1')">
-          ➕ เพิ่มรายการในแผน
+        <button class="jump-add-btn" onclick="focusComposer('auto')">
+          🤖 AI เพิ่มที่เที่ยวตามโซน
         </button>
         <button class="jump-map-btn" onclick="document.getElementById('mapSection').scrollIntoView({behavior:'smooth'})">
           🗺️ ดูแผนที่ปักหมุด
         </button>
         <div class="sync-status">
           <span class="status-dot" id="syncDot"></span>
-          <span id="syncText">No Login • OSM & Esri</span>
+          <span id="syncText">AI Day Match • 3 Meals + Lunch Buffet</span>
         </div>
       </div>
     </div>
@@ -1567,10 +1597,10 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-tag">❄️ Winter Family Trip • Base: Ikebukuro • Zero Registration</div>
+      <div class="hero-tag">❄️ Winter Family Trip • 3 Meals + Lunch Buffet • AI Area Day Match</div>
       <h1>แผนเที่ยวโตเกียว 11 – 16 ธันวาคม 2026</h1>
       <p>
-        วางแผนทริปจาก <strong>Toyoko Inn Ikebukuro Kita-guchi</strong> จัดลำดับได้เอง (↑/↓) หรือให้ AI จัดลำดับไม่ย้อนไปมา พร้อมลิงก์เปิด <strong>Google Maps</strong> ของแต่ละวันด้วยที่อยู่จริง
+        ครบ <strong>3 มื้อต่อวัน (เช้า • บุฟเฟต์กลางวัน • เย็น)</strong> เพิ่มที่เที่ยวแล้วให้ <strong>AI เลือกวันที่เข้ากับโซน</strong> ให้อัตโนมัติ จัดลำดับเอง (↑/↓) หรือเรียงไม่ย้อนไปมา พร้อมเปิด <strong>Google Maps</strong> ของแต่ละวัน
       </p>
     </section>
 
@@ -1612,7 +1642,7 @@
       <div class="map-legend">
         <div class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span> โรงแรม Toyoko Inn ตึก 1 & ตึก 2</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#fb923c;"></span> 7-Eleven / Lawson / FamilyMart</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span> ร้านอาหาร</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span> มื้ออาหาร & บุฟเฟต์กลางวัน</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#818cf8;"></span> ที่เที่ยว & ไฟคริสต์มาส</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24;"></span> ช้อปปิ้ง</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#38bdf8;"></span> การเดินทาง / รถไฟ</div>
@@ -1665,16 +1695,17 @@
       </div>
     </section>
 
-    <!-- Easy + Complex Add Activity Composer with Live Place Autocomplete -->
+    <!-- Easy + Complex Add Activity Composer with AI Day Placement & Live Place Autocomplete -->
     <section class="planner-composer" id="plannerComposer">
       <div class="composer-top">
-        <h3>➕ เพิ่มกิจกรรมตามโซน / ค้นหาสถานที่แล้วปักหมุดลงแผนที่</h3>
-        <button type="button" class="advanced-toggle-btn" id="toggleAdvancedBtn">⚙️ รายละเอียดเพิ่มเติม (พิกัดแผนที่ / ที่อยู่ / ลิงก์จอง / งบ / โน้ต)</button>
+        <h3>➕ เพิ่มกิจกรรม / ร้านอาหาร • ให้ AI เลือกวันที่เหมาะกับโซนให้อัตโนมัติ</h3>
+        <button type="button" class="advanced-toggle-btn" id="toggleAdvancedBtn">⚙️ รายละเอียดเพิ่มเติม (มื้ออาหาร / ที่อยู่ / พิกัด / ลิงก์จอง / งบ)</button>
       </div>
 
       <form id="addPlanForm" autocomplete="off">
         <div class="quick-row">
-          <select class="field-control" id="planDaySelect" aria-label="เลือกวัน">
+          <select class="field-control" id="planDaySelect" aria-label="เลือกวันหรือให้ AI เลือก">
+            <option value="auto">🤖 AI เลือกวันให้อัตโนมัติ</option>
             <option value="day1">Day 1 (11 ธ.ค.)</option>
             <option value="day2">Day 2 (12 ธ.ค.)</option>
             <option value="day3">Day 3 (13 ธ.ค.)</option>
@@ -1693,8 +1724,8 @@
           </select>
 
           <select class="field-control" id="planCatSelect" aria-label="หมวดหมู่">
-            <option value="food">🍽️ อาหาร</option>
             <option value="spot">🗼 สถานที่</option>
+            <option value="food">🍽️ อาหาร</option>
             <option value="shop">🛍️ ช้อปปิ้ง</option>
             <option value="transit">🚆 การเดินทาง</option>
             <option value="hotel">🏨 โรงแรม</option>
@@ -1707,7 +1738,7 @@
                 type="text"
                 class="field-control"
                 id="planTitleInput"
-                placeholder="พิมพ์ชื่อสถานที่เพื่อเลือกจากรายการ เช่น Shibuya Sky, Ichiran, Sensoji..."
+                placeholder="พิมพ์ชื่อที่เที่ยวหรือบุฟเฟต์มื้อกลางวัน เช่น Shibuya Sky, Asakusa Buffet..."
                 required
               />
               <span class="matched-pill" id="matchedPlacePill">📍 เลือกพิกัดแล้ว</span>
@@ -1721,18 +1752,28 @@
         <!-- Complex Mode: Expandable full details -->
         <div class="advanced-drawer" id="advancedDrawer">
           <div class="field-group">
+            <label class="field-label" for="planMealSlotSelect">🍽️ ช่วงมื้ออาหาร (ถ้าเป็นมื้ออาหาร)</label>
+            <select class="field-control" id="planMealSlotSelect">
+              <option value="">— ไม่ใช่มื้ออาหารหลัก —</option>
+              <option value="breakfast">🌅 มื้อเช้า (Breakfast)</option>
+              <option value="lunch_buffet">🍱 มื้อกลางวัน • บุฟเฟต์ (Lunch Buffet)</option>
+              <option value="dinner">🌙 มื้อเย็น (Dinner)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
             <label class="field-label" for="planAddressInput">🏠 ที่อยู่สำหรับ Google Maps (ภาษาอังกฤษ / ที่อยู่จริง)</label>
             <input type="text" class="field-control" id="planAddressInput" placeholder="เช่น 2-24-12 Shibuya, Shibuya-ku, Tokyo" />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="planTimeInput">🕒 เวลา / ช่วงเวลา</label>
-            <input type="text" class="field-control" id="planTimeInput" placeholder="เช่น 18:30 หรือ ช่วงบ่าย" />
+            <input type="text" class="field-control" id="planTimeInput" placeholder="เช่น 12:00 (บุฟเฟต์) หรือ 16:00" />
           </div>
 
           <div class="field-group">
             <label class="field-label" for="planCostInput">💴 งบประมาณ / ค่าใช้จ่าย (ถ้ามี)</label>
-            <input type="text" class="field-control" id="planCostInput" placeholder="เช่น ¥2,500 / คน หรือ ฟรี" />
+            <input type="text" class="field-control" id="planCostInput" placeholder="เช่น ¥2,800 / คน หรือ ฟรี" />
           </div>
 
           <div class="field-group">
@@ -1747,16 +1788,16 @@
 
           <div class="field-group" style="grid-column: 1 / -1;">
             <label class="field-label" for="planDescInput">📝 รายละเอียด / วิธีเดินทาง</label>
-            <input type="text" class="field-control" id="planDescInput" placeholder="เช่น ออกทางออก East Exit เดิน 3 นาที เมนูแนะนำ..." />
+            <input type="text" class="field-control" id="planDescInput" placeholder="เช่น เดินจากสถานี 4 นาที รายการบุฟเฟต์..." />
           </div>
 
           <div class="field-group" style="grid-column: 1 / -1;">
             <label class="field-label" for="planTipInput">💡 ทิปส์เพิ่มเติม / ข้อควรระวัง</label>
-            <input type="text" class="field-control" id="planTipInput" placeholder="เช่น ควรไปก่อน 17:30 เพื่อเลี่ยงคิวยาว" />
+            <input type="text" class="field-control" id="planTipInput" placeholder="เช่น จองโต๊ะบุฟเฟต์ล่วงหน้าหรือไปก่อน 12:15" />
           </div>
 
           <div class="smart-parse-hint">
-            ✨ <strong>จัดลำดับเอง (↑/↓) + AI ไม่ย้อนไปมา + Google Maps รายวัน:</strong> อยู่ใต้หัวข้อของแต่ละวัน กด <strong>"↕️ จัดลำดับเอง"</strong> เพื่อเปิดปุ่มเลื่อนขึ้น-ลง หรือกด <strong>"✨ จัดลำดับไม่ย้อนไปมา (AI)"</strong>
+            🤖 <strong>AI เลือกวันตามโซน:</strong> เมื่อเลือก <em>"AI เลือกวันให้อัตโนมัติ"</em> ระบบจะจับคู่วันที่มีกิจกรรมในโซนเดียวกันและยังไม่แน่นเกินไป แล้วใส่ลงวันนั้นให้ทันที
           </div>
         </div>
       </form>
@@ -1772,6 +1813,7 @@
         <button class="tab-btn" data-filter="day4">Day 4 (14 ธ.ค.)</button>
         <button class="tab-btn" data-filter="day5">Day 5 (15 ธ.ค.)</button>
         <button class="tab-btn" data-filter="day6">Day 6 (16 ธ.ค.)</button>
+        <button class="tab-btn" data-filter="buffet">🍱 บุฟเฟต์มื้อกลางวัน</button>
       </div>
       <div class="action-btns">
         <button class="btn-ghost" id="hideCompletedBtn">👁️ ซ่อนที่ติ๊กแล้ว</button>
@@ -1842,7 +1884,7 @@
     </section>
 
     <footer>
-      Tokyo Family Trip Planner (Dec 11–16, 2026) • No Login • OpenStreetMap, Esri, Manual & AI Order, Per-Day Google Maps
+      Tokyo Family Trip Planner (Dec 11–16, 2026) • AI Area Day Match • 3 Meals + Lunch Buffet • Manual & AI Order
     </footer>
   </main>
 
@@ -1868,7 +1910,7 @@
 
     const DEFAULT_HOTEL_ORIGIN = 'Toyoko Inn Tokyo Ikebukuro Kita-guchi No.2, 2-51-2 Ikebukuro, Toshima-ku, Tokyo, Japan';
 
-    // Curated Tokyo Place Directory (Clean English addresses so Google Maps resolves reliably)
+    // Curated Tokyo Place Directory (including Lunch Buffets & Spots)
     const curatedTokyoPlaces = [
       { name: 'Shibuya Sky', address: '2-24-12 Shibuya, Shibuya-ku, Tokyo 150-6145, Japan', sub: 'Shibuya Scramble Square, Shibuya, Tokyo', lat: 35.6584, lng: 139.7022, cat: 'spot', area: 'Shibuya' },
       { name: 'Shibuya Crossing', address: '2-2-1 Dogenzaka, Shibuya-ku, Tokyo 150-0043, Japan', sub: 'Dogenzaka, Shibuya, Tokyo', lat: 35.6595, lng: 139.7004, cat: 'spot', area: 'Shibuya' },
@@ -1876,20 +1918,18 @@
       { name: 'Tokyo Skytree', address: '1-1-2 Oshiage, Sumida-ku, Tokyo 131-0045, Japan', sub: '1-1-2 Oshiage, Sumida, Tokyo', lat: 35.7101, lng: 139.8107, cat: 'spot', area: 'Ueno & Asakusa' },
       { name: 'Tokyo Tower', address: '4-2-8 Shibakoen, Minato-ku, Tokyo 105-0011, Japan', sub: '4-2-8 Shibakoen, Minato, Tokyo', lat: 35.6586, lng: 139.7454, cat: 'spot', area: 'Roppongi' },
       { name: 'teamLab Planets TOKYO', address: '6-1-16 Toyosu, Koto-ku, Tokyo 135-0061, Japan', sub: '6-1-16 Toyosu, Koto, Tokyo', lat: 35.6491, lng: 139.7898, cat: 'spot', area: 'Toyosu & Maihama' },
-      { name: 'teamLab Borderless Azabudai Hills', address: '1-2-4 Azabudai, Minato-ku, Tokyo 106-0041, Japan', sub: 'Azabudai Hills, Minato, Tokyo', lat: 35.6606, lng: 139.7417, cat: 'spot', area: 'Roppongi' },
       { name: 'Tokyo DisneySea', address: '1-13 Maihama, Urayasu, Chiba 279-8511, Japan', sub: '1-13 Maihama, Urayasu, Chiba', lat: 35.6267, lng: 139.8851, cat: 'spot', area: 'Toyosu & Maihama' },
-      { name: 'Tokyo Disneyland', address: '1-1 Maihama, Urayasu, Chiba 279-0031, Japan', sub: '1-1 Maihama, Urayasu, Chiba', lat: 35.6329, lng: 139.8804, cat: 'spot', area: 'Toyosu & Maihama' },
       { name: 'Ueno Park', address: '5-20 Uenokoen, Taito-ku, Tokyo 110-0007, Japan', sub: 'Uenokoen, Taito, Tokyo', lat: 35.7148, lng: 139.7732, cat: 'spot', area: 'Ueno & Asakusa' },
       { name: 'Meiji Jingu Shrine', address: '1-1 Yoyogikamizonocho, Shibuya-ku, Tokyo 151-8557, Japan', sub: '1-1 Yoyogikamizonocho, Shibuya, Tokyo', lat: 35.6764, lng: 139.6993, cat: 'spot', area: 'Shibuya' },
       { name: 'Akihabara Electric Town', address: '1-15 Sotokanda, Chiyoda-ku, Tokyo 101-0021, Japan', sub: 'Sotokanda, Chiyoda, Tokyo', lat: 35.6984, lng: 139.7731, cat: 'shop', area: 'Ueno & Asakusa' },
-      { name: 'Ginza Six', address: '6-10-1 Ginza, Chuo-ku, Tokyo 104-0061, Japan', sub: '6-10-1 Ginza, Chuo, Tokyo', lat: 35.6696, lng: 139.7640, cat: 'shop', area: 'Roppongi' },
-      { name: 'Don Quijote Ikebukuro East Exit', address: '1-43-12 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022, Japan', sub: '1-43-12 Minami-Ikebukuro, Toshima, Tokyo', lat: 35.7294, lng: 139.7135, cat: 'shop', area: 'Ikebukuro' },
-      { name: 'Ichiran Ramen Ikebukuro', address: '1-39-11 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan', sub: '1-39-11 Higashi-Ikebukuro, Toshima, Tokyo', lat: 35.7306, lng: 139.7131, cat: 'food', area: 'Ikebukuro' },
-      { name: 'Mutekiya Ramen Ikebukuro', address: '1-17-1 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022, Japan', sub: '1-17-1 Minami-Ikebukuro, Toshima, Tokyo', lat: 35.7273, lng: 139.7124, cat: 'food', area: 'Ikebukuro' },
-      { name: 'Tsukiji Outer Market', address: '4-16-2 Tsukiji, Chuo-ku, Tokyo 104-0045, Japan', sub: '4-16-2 Tsukiji, Chuo, Tokyo', lat: 35.6655, lng: 139.7707, cat: 'food', area: 'Toyosu & Maihama' },
-      { name: 'DiverCity Tokyo Plaza', address: '1-1-10 Aomi, Koto-ku, Tokyo 135-0064, Japan', sub: '1-1-10 Aomi, Koto, Tokyo', lat: 35.6251, lng: 139.7755, cat: 'spot', area: 'Toyosu & Maihama' },
-      { name: 'Shinjuku Gyoen National Garden', address: '11 Naitomachi, Shinjuku-ku, Tokyo 160-0014, Japan', sub: '11 Naitomachi, Shinjuku, Tokyo', lat: 35.6852, lng: 139.7101, cat: 'spot', area: 'Shinjuku' },
-      { name: 'Warner Bros. Studio Tour Tokyo', address: '1-1-7 Kasugacho, Nerima-ku, Tokyo 179-0074, Japan', sub: '1-1-7 Kasugacho, Nerima, Tokyo', lat: 35.7449, lng: 139.6462, cat: 'spot', area: 'Ikebukuro' }
+      { name: 'Sunshine City Lunch Buffet', address: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630, Japan', sub: 'Sunshine City, Ikebukuro, Tokyo', lat: 35.7295, lng: 139.7191, cat: 'food', mealSlot: 'lunch_buffet', area: 'Ikebukuro' },
+      { name: 'Shinjuku Prince Hotel Lunch Buffet', address: '1-30-1 Kabukicho, Shinjuku-ku, Tokyo 160-8487, Japan', sub: 'Kabukicho, Shinjuku, Tokyo', lat: 35.6947, lng: 139.7014, cat: 'food', mealSlot: 'lunch_buffet', area: 'Shinjuku' },
+      { name: 'Shibuya Hikarie Lunch Buffet', address: '2-21-1 Shibuya, Shibuya-ku, Tokyo 150-8510, Japan', sub: '2-21-1 Shibuya, Shibuya, Tokyo', lat: 35.6590, lng: 139.7035, cat: 'food', mealSlot: 'lunch_buffet', area: 'Shibuya' },
+      { name: 'Roppongi Hills Lunch Buffet', address: '6-10-1 Roppongi, Minato-ku, Tokyo 106-6108, Japan', sub: '6-10-1 Roppongi, Minato, Tokyo', lat: 35.6604, lng: 139.7292, cat: 'food', mealSlot: 'lunch_buffet', area: 'Roppongi' },
+      { name: 'Asakusa View Hotel Lunch Buffet', address: '3-17-1 Nishiasakusa, Taito-ku, Tokyo 111-8765, Japan', sub: '3-17-1 Nishiasakusa, Taito, Tokyo', lat: 35.7165, lng: 139.7918, cat: 'food', mealSlot: 'lunch_buffet', area: 'Ueno & Asakusa' },
+      { name: 'Toyosu Market Lunch Buffet', address: '6-6-1 Toyosu, Koto-ku, Tokyo 135-0061, Japan', sub: '6-6-1 Toyosu, Koto, Tokyo', lat: 35.6458, lng: 139.7826, cat: 'food', mealSlot: 'lunch_buffet', area: 'Toyosu & Maihama' },
+      { name: 'Ichiran Ramen Ikebukuro', address: '1-39-11 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan', sub: '1-39-11 Higashi-Ikebukuro, Toshima, Tokyo', lat: 35.7306, lng: 139.7131, cat: 'food', mealSlot: 'dinner', area: 'Ikebukuro' },
+      { name: 'Gyukatsu Motomura Shinjuku Honten', address: '3-32-2 Shinjuku, Shinjuku-ku, Tokyo 160-0022, Japan', sub: '3-32-2 Shinjuku, Shinjuku, Tokyo', lat: 35.6909, lng: 139.7003, cat: 'food', mealSlot: 'dinner', area: 'Shinjuku' }
     ];
 
     // Default Map Pins
@@ -1944,7 +1984,7 @@
         label: '1',
         lat: 35.7295,
         lng: 139.7191,
-        note: 'เดินเล่น ช้อปปิ้ง และโซนครอบครัว'
+        note: 'เดินเล่น ช้อปปิ้ง และบุฟเฟต์กลางวัน'
       },
       {
         id: 'sushiro_ike',
@@ -1953,10 +1993,10 @@
         group: 'day1',
         day: 'day1',
         color: '#fb7185',
-        label: '🍣',
+        label: '🍽',
         lat: 35.7298,
         lng: 139.7124,
-        note: 'ซูชิสายพานยอดฮิต'
+        note: 'มื้อเย็นซูชิสายพาน'
       },
       {
         id: 'rikimaru',
@@ -1965,10 +2005,10 @@
         group: 'day2',
         day: 'day2',
         color: '#fb7185',
-        label: '🥩',
+        label: '🍽',
         lat: 35.7302,
         lng: 139.7136,
-        note: 'ปิ้งย่างยากินิกุ'
+        note: 'ปิ้งย่างยากินิกุ (มื้อเย็น / บุฟเฟต์)'
       },
       {
         id: 'nishimatsuya',
@@ -1989,10 +2029,10 @@
         group: 'day3',
         day: 'day3',
         color: '#fb7185',
-        label: '🍣',
+        label: '🍱',
         lat: 35.7289,
         lng: 139.7118,
-        note: 'ซูชิสายพาน & กาชาปอง'
+        note: 'มื้อกลางวัน & บุฟเฟต์/จานหมุน'
       },
       {
         id: 'roppongi_xmas',
@@ -2013,10 +2053,10 @@
         group: 'day4',
         day: 'day4',
         color: '#fb7185',
-        label: '🍣',
+        label: '🍱',
         lat: 35.7310,
         lng: 139.7105,
-        note: 'ซูชิสายพานราคาน่ารัก'
+        note: 'บุฟเฟต์กลางวัน & มื้ออาหารยืดหยุ่น'
       },
       {
         id: 'motomura',
@@ -2028,7 +2068,7 @@
         label: '🍱',
         lat: 35.6909,
         lng: 139.7003,
-        note: 'เนื้อทอดกิวคัตสึย่างบนหินร้อน',
+        note: 'มื้อกลางวันสายกิน Shinjuku',
         reserveUrl: 'https://www.tablecheck.com/en/shops/gyukatsu-motomura-nishishinjuku/reserve',
         reserveLabel: 'จอง Gyukatsu Motomura ↗'
       },
@@ -2039,10 +2079,10 @@
         group: 'day5',
         day: 'day5',
         color: '#fb7185',
-        label: '🍜',
+        label: '🍽',
         lat: 35.6915,
         lng: 139.6995,
-        note: 'ราเมนยูซุหอมสดชื่น'
+        note: 'มื้อเย็นราเมนยูซุ Shinjuku'
       },
       {
         id: 'costco_tokyo',
@@ -2054,32 +2094,55 @@
         label: '🛒',
         lat: 35.8872,
         lng: 139.8655,
-        note: 'ช้อปของฝากและขนมก่อนเดินทางกลับ'
+        note: 'ช้อปของฝากและบุฟเฟต์ฟู้ดคอร์ทกลางวัน'
       }
     ];
 
-    // Default Itinerary Days (Clean English street addresses for Google Maps)
+    // Default Itinerary Days: Every day has 3 meals (Breakfast, Lunch Buffet, Dinner) + Spots/Activities
     const defaultItineraryDays = [
       {
         id: 'day1',
         title: 'Day 1 • ศุกร์ 11 ธ.ค. 2026 — ถึงโตเกียว & เดินเล่นอิเคะบุคุโระ',
-        subtitle: 'เช็กอินตึก 2 เดินสำรวจย่านอิเคะบุคุโระและมื้อเย็นซูชิสายพาน',
+        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) เช็กอินตึก 2 เดินสำรวจ Ikebukuro',
         hotelBadge: 'พัก ตึก 2',
         areaBadge: 'Ikebukuro',
         tasks: [
           {
+            id: 'd1_m1',
+            time: '08:30',
+            cat: 'food',
+            mealSlot: 'breakfast',
+            area: 'Ikebukuro',
+            address: '2-46-3 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
+            title: 'มื้อเช้า: แซนด์วิช กาแฟร้อน & ผลไม้สด (7-Eleven / โรงแรม)',
+            desc: 'เติมพลังมื้อเช้าแบบไว ๆ ก่อนเริ่มเดินเที่ยวและเช็กอิน',
+            pinId: '7eleven_ike'
+          },
+          {
             id: 'd1_1',
-            time: 'บ่าย',
+            time: '10:30',
             cat: 'hotel',
             area: 'Ikebukuro',
             address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
             title: 'เช็กอิน Toyoko Inn Ikebukuro Kita-guchi No.2 (ตึก 2)',
-            desc: 'เก็บกระเป๋า พักผ่อน และเช็กเส้นทางเดินรอบสถานี',
+            desc: 'ฝากกระเป๋า / เช็กอิน และเช็กเส้นทางเดินรอบสถานี',
             pinId: 'hotel2'
           },
           {
+            id: 'd1_m2',
+            time: '12:00',
+            cat: 'food',
+            mealSlot: 'lunch_buffet',
+            isBuffet: true,
+            area: 'Ikebukuro',
+            address: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630, Japan',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์นานาชาติ & ของหวานที่ Sunshine City',
+            desc: 'อิ่มไม่อั้นช่วงเที่ยงในย่าน Ikebukuro เติมพลังก่อนเดินช้อปปิ้งช่วงบ่าย',
+            pinId: 'sunshine'
+          },
+          {
             id: 'd1_2',
-            time: 'เย็น',
+            time: '15:00',
             cat: 'spot',
             area: 'Ikebukuro',
             address: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630, Japan',
@@ -2088,25 +2151,37 @@
             pinId: 'sunshine'
           },
           {
-            id: 'd1_3',
-            time: 'ค่ำ',
+            id: 'd1_m3',
+            time: '18:30',
             cat: 'food',
+            mealSlot: 'dinner',
             area: 'Ikebukuro',
             address: '1-15-9 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan',
-            title: 'มื้อเย็นที่ Sushiro',
-            desc: 'เลือกเมนูซูชิ แซลมอน ของทอด และของหวานตามใจชอบ',
+            title: 'มื้อเย็น: Sushiro Ikebukuro East Exit',
+            desc: 'เลือกเมนูซูชิ แซลมอน ของทอด และของหวานปิดท้ายวันแรก',
             pinId: 'sushiro_ike'
           }
         ]
       },
       {
         id: 'day2',
-        title: 'Day 2 • เสาร์ 12 ธ.ค. 2026 — วันสลับตึกโรงแรม & ปิ้งย่าง Rikimaru',
-        subtitle: 'ฝากกระเป๋าย้ายไปตึก 1 ช้อปปิ้ง และจัดปิ้งย่างมื้อค่ำ',
+        title: 'Day 2 • เสาร์ 12 ธ.ค. 2026 — สลับตึกโรงแรม & บุฟเฟต์กลางวัน',
+        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) ฝากกระเป๋าย้ายไปตึก 1 และช้อปปิ้ง',
         hotelBadge: 'ย้ายไป ตึก 1',
         warnBadge: 'Switch Building',
         areaBadge: 'Ikebukuro',
         tasks: [
+          {
+            id: 'd2_m1',
+            time: '08:00',
+            cat: 'food',
+            mealSlot: 'breakfast',
+            area: 'Ikebukuro',
+            address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
+            title: 'มื้อเช้า: อาหารเช้าที่ Toyoko Inn / คาเฟ่ใกล้สถานี',
+            desc: 'ทานมื้อเช้าก่อนแพ็กของย้ายไปตึก 1',
+            pinId: 'hotel2'
+          },
           {
             id: 'd2_1',
             time: '09:30',
@@ -2114,12 +2189,24 @@
             area: 'Ikebukuro',
             address: '2-5-11 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
             title: 'ฝากกระเป๋าและเตรียมย้ายไป ตึก 1 (Building 1)',
-            desc: 'แพ็กของให้เรียบร้อย เช็กอินตึก 1 ช่วงบ่าย (15:00)',
+            desc: 'เช็กอินตึก 1 ช่วงบ่าย (15:00) เดินใกล้กันนิดเดียว',
             pinId: 'hotel1'
           },
           {
+            id: 'd2_m2',
+            time: '12:00',
+            cat: 'food',
+            mealSlot: 'lunch_buffet',
+            isBuffet: true,
+            area: 'Ikebukuro',
+            address: '1-34-5 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์ปิ้งย่าง & ซูชิย่าน Ikebukuro',
+            desc: 'บุฟเฟต์มื้อกลางวันสุดคุ้ม เนื้อสไลซ์ ผักสด ซุป และเครื่องดื่ม',
+            pinId: 'rikimaru'
+          },
+          {
             id: 'd2_2',
-            time: 'บ่าย',
+            time: '15:00',
             cat: 'shop',
             area: 'Ikebukuro',
             address: '2-65-18 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
@@ -2128,13 +2215,14 @@
             pinId: 'nishimatsuya'
           },
           {
-            id: 'd2_3',
-            time: 'ค่ำ',
+            id: 'd2_m3',
+            time: '18:30',
             cat: 'food',
+            mealSlot: 'dinner',
             area: 'Ikebukuro',
             address: '1-34-5 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan',
-            title: 'มื้อเย็นปิ้งย่าง Yakiniku Rikimaru',
-            desc: 'อิ่มอร่อยกับเนื้อย่างและเครื่องเคียงสไตล์ญี่ปุ่น',
+            title: 'มื้อเย็น: Yakiniku Rikimaru Ikebukuro',
+            desc: 'มื้อเย็นปิ้งย่างยากินิกุและเครื่องเคียงสไตล์ญี่ปุ่น',
             pinId: 'rikimaru'
           }
         ]
@@ -2142,14 +2230,25 @@
       {
         id: 'day3',
         title: 'Day 3 • อาทิตย์ 13 ธ.ค. 2026 — กลับตึก 2 & ไฟคริสต์มาส Roppongi Hills',
-        subtitle: 'ย้ายกลับตึก 2 ทาน Kura Sushi และชมไฟประดับช่วงเย็น',
+        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) ย้ายกลับตึก 2 และชมไฟช่วงค่ำ',
         hotelBadge: 'กลับ ตึก 2',
         warnBadge: 'Switch Back',
-        areaBadge: 'Ikebukuro & Roppongi',
+        areaBadge: 'Roppongi',
         tasks: [
           {
+            id: 'd3_m1',
+            time: '08:00',
+            cat: 'food',
+            mealSlot: 'breakfast',
+            area: 'Ikebukuro',
+            address: '2-5-11 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
+            title: 'มื้อเช้า: มื้อเช้าก่อนย้ายกลับตึก 2',
+            desc: 'ทานมื้อเช้าอุ่น ๆ ที่โรงแรมหรือร้านเบเกอรี่ย่าน Ikebukuro',
+            pinId: 'hotel1'
+          },
+          {
             id: 'd3_1',
-            time: 'เช้า/บ่าย',
+            time: '10:00',
             cat: 'hotel',
             area: 'Ikebukuro',
             address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
@@ -2158,71 +2257,132 @@
             pinId: 'hotel2'
           },
           {
-            id: 'd3_2',
-            time: 'กลางวัน',
+            id: 'd3_m2',
+            time: '12:00',
             cat: 'food',
-            area: 'Ikebukuro',
-            address: '1-20-9 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan',
-            title: 'ทานซูชิสายพาน Kura Sushi',
-            desc: 'สนุกกับการสั่งอาหารผ่านหน้าจอและลุ้นแคปซูล',
-            pinId: 'kura_sushi'
+            mealSlot: 'lunch_buffet',
+            isBuffet: true,
+            area: 'Roppongi',
+            address: '6-10-1 Roppongi, Minato-ku, Tokyo 106-6108, Japan',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวันย่าน Roppongi Hills',
+            desc: 'บุฟเฟต์ช่วงกลางวันก่อนเดินเล่นและรอชมไฟคริสต์มาส',
+            pinId: 'roppongi_xmas'
           },
           {
-            id: 'd3_3',
-            time: 'ค่ำ',
+            id: 'd3_2',
+            time: '17:30',
             cat: 'spot',
             area: 'Roppongi',
             address: '6-10-1 Roppongi, Minato-ku, Tokyo 106-6108, Japan',
             title: 'ชมไฟคริสต์มาส Roppongi Hills',
             desc: 'ถ่ายรูป Keyakizaka Illumination และวิวเมืองยามค่ำคืน',
             pinId: 'roppongi_xmas'
+          },
+          {
+            id: 'd3_m3',
+            time: '19:30',
+            cat: 'food',
+            mealSlot: 'dinner',
+            area: 'Ikebukuro',
+            address: '1-20-9 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan',
+            title: 'มื้อเย็น: Kura Sushi Ikebukuro Sunshine 60 Street',
+            desc: 'มื้อเย็นซูชิและของร้อนก่อนกลับเข้าที่พัก',
+            pinId: 'kura_sushi'
           }
         ]
       },
       {
         id: 'day4',
         title: 'Day 4 • จันทร์ 14 ธ.ค. 2026 — วันสบาย ๆ / ยืดหยุ่นตามอากาศ',
-        subtitle: 'พักต่อเนื่องตึก 2 ไม่ต้องย้ายกระเป๋า ทาน Hama-Sushi หรือปรับแผน DisneySea / สกี',
+        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) พักต่อเนื่องตึก 2 ปรับได้ตามอากาศ',
         hotelBadge: 'พัก ตึก 2',
-        areaBadge: 'Flexible Day',
+        areaBadge: 'Shibuya',
         tasks: [
           {
-            id: 'd4_1',
-            time: 'กลางวัน/เย็น',
+            id: 'd4_m1',
+            time: '08:15',
             cat: 'food',
+            mealSlot: 'breakfast',
+            area: 'Ikebukuro',
+            address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
+            title: 'มื้อเช้า: มื้อเช้าชิล ๆ รอบ Ikebukuro',
+            desc: 'ไม่รีบย้ายกระเป๋า ทานมื้อเช้าแล้วเช็กสภาพอากาศ',
+            pinId: 'hotel2'
+          },
+          {
+            id: 'd4_m2',
+            time: '12:00',
+            cat: 'food',
+            mealSlot: 'lunch_buffet',
+            isBuffet: true,
+            area: 'Shibuya',
+            address: '2-21-1 Shibuya, Shibuya-ku, Tokyo 150-8510, Japan',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวันย่าน Shibuya',
+            desc: 'บุฟเฟต์มื้อกลางวันเติมพลังเต็มที่ (หรือสลับเป็นมื้อกลางวัน DisneySea / สกี หากเปลี่ยนแผน)',
+            tip: 'หากอากาศดีฟ้าใส สามารถสลับไป Tokyo DisneySea หรือ Gala Yuzawa ได้',
+            pinId: 'hama_sushi'
+          },
+          {
+            id: 'd4_m3',
+            time: '18:30',
+            cat: 'food',
+            mealSlot: 'dinner',
             area: 'Ikebukuro',
             address: '1-29-1 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022, Japan',
-            title: 'แวะทาน Hama-Sushi',
+            title: 'มื้อเย็น: Hama-Sushi Ikebukuro',
             desc: 'เลือกซูชิและเมนูอุด้ง/ซุปอุ่น ๆ คลายหนาว',
-            tip: 'หากอากาศดีฟ้าใส สามารถสลับไป Tokyo DisneySea หรือ Gala Yuzawa ได้',
             pinId: 'hama_sushi'
           }
         ]
       },
       {
         id: 'day5',
-        title: 'Day 5 • อังคาร 15 ธ.ค. 2026 — สายกินฟิน ๆ Motomura & AFURI',
-        subtitle: 'คืนสุดท้ายที่ตึก 2 จัดเต็มเนื้อทอดกิวคัตสึและราเมน',
+        title: 'Day 5 • อังคาร 15 ธ.ค. 2026 — สายกิน Shinjuku • บุฟเฟต์ & ราเมน',
+        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) คืนสุดท้ายที่ตึก 2',
         hotelBadge: 'พัก ตึก 2',
-        areaBadge: 'Shinjuku / Central',
+        areaBadge: 'Shinjuku',
         tasks: [
           {
+            id: 'd5_m1',
+            time: '08:00',
+            cat: 'food',
+            mealSlot: 'breakfast',
+            area: 'Ikebukuro',
+            address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
+            title: 'มื้อเช้า: มื้อเช้าก่อนเข้า Shinjuku',
+            desc: 'ทานมื้อเช้าเบา ๆ รองท้องสำหรับบุฟเฟต์มื้อกลางวัน',
+            pinId: 'hotel2'
+          },
+          {
+            id: 'd5_m2',
+            time: '12:00',
+            cat: 'food',
+            mealSlot: 'lunch_buffet',
+            isBuffet: true,
+            area: 'Shinjuku',
+            address: '1-30-1 Kabukicho, Shinjuku-ku, Tokyo 160-8487, Japan',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวัน Shinjuku',
+            desc: 'บุฟเฟต์มื้อกลางวันจัดเต็มหลากหลายเมนู ก่อนแวะ Gyukatsu Motomura / เดินเล่น Shinjuku',
+            pinId: 'motomura'
+          },
+          {
             id: 'd5_1',
-            time: 'กลางวัน',
+            time: '15:00',
             cat: 'food',
             area: 'Shinjuku',
             address: '3-32-2 Shinjuku, Shinjuku-ku, Tokyo 160-0022, Japan',
-            title: 'ทาน Gyukatsu Motomura Shinjuku Honten',
+            title: 'แวะ Gyukatsu Motomura Shinjuku Honten',
             desc: 'เนื้อชุบเกล็ดขนมปังทอดกรอบ ย่างเพิ่มบนเตาหินร้อนตามชอบ',
             pinId: 'motomura'
           },
           {
-            id: 'd5_2',
-            time: 'เย็น/ค่ำ',
+            id: 'd5_m3',
+            time: '18:30',
             cat: 'food',
+            mealSlot: 'dinner',
             area: 'Shinjuku',
             address: '1-1-5 Nishi-Shinjuku, Shinjuku-ku, Tokyo 160-0023, Japan',
-            title: 'ปิดท้ายด้วย AFURI Ramen',
+            title: 'มื้อเย็น: AFURI Ramen Shinjuku Lumine',
             desc: 'ซดน้ำซุปร้อน ๆ หอมยูซุ ก่อนเตรียมตัวเก็บกระเป๋า',
             pinId: 'afuri'
           }
@@ -2231,13 +2391,24 @@
       {
         id: 'day6',
         title: 'Day 6 • พุธ 16 ธ.ค. 2026 — ช้อปส่งท้าย & เดินทางกลับ',
-        subtitle: 'เช็กเอาต์ แวะซื้อของฝาก และเดินทางกลับโดยสวัสดิภาพ',
+        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) เช็กเอาต์และเดินทางกลับ',
         hotelBadge: 'Check-out',
-        areaBadge: 'Departure',
+        areaBadge: 'Toyosu & Maihama',
         tasks: [
           {
+            id: 'd6_m1',
+            time: '07:30',
+            cat: 'food',
+            mealSlot: 'breakfast',
+            area: 'Ikebukuro',
+            address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
+            title: 'มื้อเช้า: มื้อเช้าวันเช็กเอาต์',
+            desc: 'ทานมื้อเช้าและตรวจเช็กสัมภาระก่อนออกจากโรงแรม',
+            pinId: 'hotel2'
+          },
+          {
             id: 'd6_1',
-            time: 'เช้า',
+            time: '09:00',
             cat: 'hotel',
             area: 'Ikebukuro',
             address: '2-51-2 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
@@ -2246,12 +2417,24 @@
             pinId: 'hotel2'
           },
           {
+            id: 'd6_m2',
+            time: '12:00',
+            cat: 'food',
+            mealSlot: 'lunch_buffet',
+            isBuffet: true,
+            area: 'Toyosu & Maihama',
+            address: '2-337-1 Shinmisato, Misato, Saitama 341-0009, Japan',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวันก่อนช้อปส่งท้าย',
+            desc: 'อิ่มมื้อกลางวันแบบบุฟเฟต์ก่อนเดินเลือกของฝากและขนม',
+            pinId: 'costco_tokyo'
+          },
+          {
             id: 'd6_2',
-            time: 'สาย/บ่าย',
+            time: '14:00',
             cat: 'shop',
             area: 'Toyosu & Maihama',
             address: '2-337-1 Shinmisato, Misato, Saitama 341-0009, Japan',
-            title: 'แวะช้อปของฝาก / Costco',
+            title: 'แวะช้อปของฝาก / Costco & เดินทางกลับ',
             desc: 'เลือกซื้อขนมและของฝากติดไม้ติดมือก่อนมุ่งหน้าสู่สนามบิน',
             pinId: 'costco_tokyo'
           }
@@ -2260,7 +2443,7 @@
     ];
 
     // State Management
-    const STORAGE_KEY = 'tokyo_2026_trip_state_v7';
+    const STORAGE_KEY = 'tokyo_2026_trip_state_v8';
     let appState = {
       completed: {},
       customNotes: [],
@@ -2280,9 +2463,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('tokyo_2026_trip_state_v6')
-          || localStorage.getItem('tokyo_2026_trip_state_v5');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = {
@@ -2307,6 +2488,62 @@
 
     function getAllLocations() {
       return [...defaultMapLocations, ...appState.customPins];
+    }
+
+    function getRawCombinedDayTasks(day) {
+      const baseTasks = day.tasks.filter(t => !appState.deletedTaskIds.includes(t.id));
+      const addedTasks = (appState.customTasks[day.id] || []).filter(t => !appState.deletedTaskIds.includes(t.id));
+      return [...baseTasks, ...addedTasks];
+    }
+
+    function getDayTasks(day) {
+      const combined = getRawCombinedDayTasks(day);
+      const savedOrder = appState.optimizedDayOrders[day.id];
+      if (!Array.isArray(savedOrder) || savedOrder.length === 0) {
+        return combined;
+      }
+
+      const taskById = new Map(combined.map(t => [t.id, t]));
+      const ordered = [];
+      savedOrder.forEach(id => {
+        if (taskById.has(id)) {
+          ordered.push(taskById.get(id));
+          taskById.delete(id);
+        }
+      });
+      taskById.forEach(t => ordered.push(t));
+      return ordered;
+    }
+
+    // AI Day Placement by Area: picks the best day matching the area and balance
+    function aiPickBestDayForArea(areaName) {
+      const target = (areaName || '').toLowerCase();
+      let bestDayId = 'day1';
+      let bestScore = -Infinity;
+
+      defaultItineraryDays.forEach((day, idx) => {
+        const tasks = getRawCombinedDayTasks(day);
+        let score = 0;
+
+        if (day.areaBadge && day.areaBadge.toLowerCase().includes(target)) {
+          score += 50;
+        }
+        const areaMatches = tasks.filter(t => (t.area || '').toLowerCase() === target).length;
+        score += areaMatches * 25;
+
+        // Avoid overloading already packed days
+        score -= tasks.length * 4;
+
+        // Slight preference for mid-trip days (Day 2-5) when tie
+        if (idx >= 1 && idx <= 4) score += 2;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestDayId = day.id;
+        }
+      });
+
+      return bestDayId;
     }
 
     function haversineKm(a, b) {
@@ -2393,31 +2630,6 @@
       return [...route.map(x => x.task), ...withoutCoords];
     }
 
-    function getRawCombinedDayTasks(day) {
-      const baseTasks = day.tasks.filter(t => !appState.deletedTaskIds.includes(t.id));
-      const addedTasks = (appState.customTasks[day.id] || []).filter(t => !appState.deletedTaskIds.includes(t.id));
-      return [...baseTasks, ...addedTasks];
-    }
-
-    function getDayTasks(day) {
-      const combined = getRawCombinedDayTasks(day);
-      const savedOrder = appState.optimizedDayOrders[day.id];
-      if (!Array.isArray(savedOrder) || savedOrder.length === 0) {
-        return combined;
-      }
-
-      const taskById = new Map(combined.map(t => [t.id, t]));
-      const ordered = [];
-      savedOrder.forEach(id => {
-        if (taskById.has(id)) {
-          ordered.push(taskById.get(id));
-          taskById.delete(id);
-        }
-      });
-      taskById.forEach(t => ordered.push(t));
-      return ordered;
-    }
-
     function toggleManualOrderMode(dayId) {
       const currentlyOn = !!appState.manualEditDays[dayId];
       if (!currentlyOn) {
@@ -2457,7 +2669,6 @@
       const day = defaultItineraryDays.find(d => d.id === dayId);
       if (!day) return;
       const combined = getRawCombinedDayTasks(day);
-
       const hotel2 = getAllLocations().find(l => l.id === 'hotel2');
       const startCoords = hotel2 ? { lat: hotel2.lat, lng: hotel2.lng } : { lat: 35.7327, lng: 139.7082 };
 
@@ -2476,7 +2687,6 @@
       renderItinerary();
     }
 
-    // Strip Thai characters and Thai parenthetical notes so Google Maps gets a clean address
     function cleanAddressOnly(rawAddr, fallbackArea) {
       let s = (rawAddr || '').replace(/[\u0E00-\u0E7F]+/g, ' ');
       s = s.replace(/\(\s*\)/g, ' ');
@@ -2506,12 +2716,9 @@
       return cleanAddressOnly(task.address || (loc && loc.address) || '', task.area);
     }
 
-    // Standard Google Maps directions URL using clean address strings (no Thai)
     function buildGoogleMapsAddressUrl(addresses) {
       const cleanList = (addresses || []).map(a => cleanAddressOnly(a)).filter(Boolean);
-      if (!cleanList.length) {
-        return 'https://www.google.com/maps';
-      }
+      if (!cleanList.length) return 'https://www.google.com/maps';
       if (cleanList.length === 1) {
         return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanList[0])}`;
       }
@@ -2535,7 +2742,6 @@
       return buildGoogleMapsAddressUrl(addrs);
     }
 
-    // Parse Lat/Lng from coordinates or map URLs, or infer a clickable Tokyo pin
     function resolveLocationCoords(title, dayId, rawCoords, areaName) {
       if (selectedSuggestion && typeof selectedSuggestion.lat === 'number' && typeof selectedSuggestion.lng === 'number') {
         return {
@@ -2601,12 +2807,10 @@
       titleInputEl.value = item.name;
       matchedPillEl.classList.add('visible');
 
-      if (item.cat) {
-        document.getElementById('planCatSelect').value = item.cat;
-      }
-      if (item.area) {
-        document.getElementById('planAreaSelect').value = item.area;
-      }
+      if (item.cat) document.getElementById('planCatSelect').value = item.cat;
+      if (item.area) document.getElementById('planAreaSelect').value = item.area;
+      if (item.mealSlot) document.getElementById('planMealSlotSelect').value = item.mealSlot;
+
       const addrInputEl = document.getElementById('planAddressInput');
       if (addrInputEl) {
         addrInputEl.value = cleanAddressOnly(item.address || item.sub, item.area);
@@ -2652,7 +2856,7 @@
 
       const headerHtml = `
         <div class="suggestion-header">
-          <span>📍 เลือกสถานที่เพื่อดึงพิกัด & ที่อยู่ปักหมุดอัตโนมัติ</span>
+          <span>📍 เลือกสถานที่เพื่อดึงพิกัด & โซนสำหรับ AI จัดวัน</span>
           <span>${isLoading ? 'กำลังค้นหาเพิ่มเติม...' : `${items.length} รายการ`}</span>
         </div>
       `;
@@ -2660,10 +2864,10 @@
       const rowsHtml = items.map((item, idx) => `
         <button type="button" class="suggestion-item" data-sug-idx="${idx}">
           <div class="suggestion-main">
-            <div class="suggestion-title">${item.name}</div>
+            <div class="suggestion-title">${item.name} ${item.mealSlot === 'lunch_buffet' ? '🍱' : ''}</div>
             <div class="suggestion-sub">${item.address || item.sub || `${item.lat.toFixed(4)}, ${item.lng.toFixed(4)}`}</div>
           </div>
-          <span class="suggestion-badge">${item.source === 'osm' ? 'OSM Map' : 'Tokyo Hit'}</span>
+          <span class="suggestion-badge">${item.area || (item.source === 'osm' ? 'OSM Map' : 'Tokyo Hit')}</span>
         </button>
       `).join('');
 
@@ -2690,15 +2894,13 @@
 
       const lower = q.toLowerCase();
       const localMatches = curatedTokyoPlaces
-        .filter(p => p.name.toLowerCase().includes(lower) || (p.address || '').toLowerCase().includes(lower) || p.sub.toLowerCase().includes(lower))
-        .slice(0, 4)
+        .filter(p => p.name.toLowerCase().includes(lower) || (p.address || '').toLowerCase().includes(lower) || p.sub.toLowerCase().includes(lower) || (p.area || '').toLowerCase().includes(lower))
+        .slice(0, 5)
         .map(p => ({ ...p, source: 'preset' }));
 
       renderSuggestionsList(localMatches, true, q);
 
-      if (activeSearchController) {
-        activeSearchController.abort();
-      }
+      if (activeSearchController) activeSearchController.abort();
       activeSearchController = new AbortController();
 
       try {
@@ -2979,6 +3181,12 @@
       transit: 'การเดินทาง'
     };
 
+    const mealSlotLabels = {
+      breakfast: '🌅 มื้อเช้า',
+      lunch_buffet: '🍱 บุฟเฟต์มื้อกลางวัน',
+      dinner: '🌙 มื้อเย็น'
+    };
+
     const catVisuals = {
       food: { color: '#fb7185', icon: '🍽' },
       spot: { color: '#818cf8', icon: '📍' },
@@ -3007,11 +3215,18 @@
           if (appState.completed[t.id]) completedTasks++;
         });
 
-        if (appState.activeDayFilter !== 'all' && appState.activeDayFilter !== day.id) {
+        if (appState.activeDayFilter === 'buffet') {
+          const buffetOnly = dayTasks.filter(t => t.mealSlot === 'lunch_buffet' || t.isBuffet);
+          if (buffetOnly.length === 0) return;
+        } else if (appState.activeDayFilter !== 'all' && appState.activeDayFilter !== day.id) {
           return;
         }
 
-        const visibleTasks = dayTasks.filter(t => !(appState.hideCompleted && appState.completed[t.id]));
+        const filteredByTab = appState.activeDayFilter === 'buffet'
+          ? dayTasks.filter(t => t.mealSlot === 'lunch_buffet' || t.isBuffet)
+          : dayTasks;
+
+        const visibleTasks = filteredByTab.filter(t => !(appState.hideCompleted && appState.completed[t.id]));
         const dayGmapsUrl = getDayGoogleMapsUrl(day);
 
         const section = document.createElement('section');
@@ -3019,7 +3234,7 @@
         section.id = `section_${day.id}`;
 
         const tasksHtml = visibleTasks.length > 0
-          ? visibleTasks.map((task, idx) => {
+          ? visibleTasks.map(task => {
               const isDone = !!appState.completed[task.id];
               const isNew = task.id === lastAddedTaskId;
               const loc = allLocs.find(m => m.id === task.pinId);
@@ -3035,6 +3250,7 @@
               const fullIdx = dayTasks.findIndex(item => item.id === task.id);
               const canMoveUp = fullIdx > 0;
               const canMoveDown = fullIdx < dayTasks.length - 1;
+              const isBuffetMeal = task.mealSlot === 'lunch_buffet' || task.isBuffet;
 
               return `
                 <div class="task-item ${isDone ? 'completed' : ''} ${isNew ? 'newly-added' : ''}" id="task_${task.id}">
@@ -3047,9 +3263,11 @@
                       <div class="task-meta">
                         ${(hasCustomOrder || isManualEdit) ? `<span class="step-order-badge ${orderSource === 'manual' ? 'manual-badge' : ''}">ลำดับ #${fullIdx + 1}</span>` : ''}
                         <span class="time-pill">🕒 ${task.time || 'ตามสะดวก'}</span>
+                        ${task.mealSlot ? `<span class="${isBuffetMeal ? 'buffet-pill' : 'meal-pill'}">${mealSlotLabels[task.mealSlot] || task.mealSlot}</span>` : ''}
                         <span class="cat-tag cat-${task.cat}">${catLabels[task.cat] || task.cat}</span>
                         ${task.area ? `<span class="cost-pill">📍 ${task.area}</span>` : ''}
                         ${task.cost ? `<span class="cost-pill">💴 ${task.cost}</span>` : ''}
+                        ${task.aiMatchedDay ? `<span class="ai-day-badge">🤖 AI จัดเข้าวันนี้ (โซน ${task.area})</span>` : ''}
                         ${task.isCustom ? `<span class="custom-badge">เพิ่มใหม่</span>` : ''}
                       </div>
                       <div class="task-right-controls">
@@ -3078,7 +3296,7 @@
                 </div>
               `;
             }).join('')
-          : `<div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:12px;">ยังไม่มีรายการแสดงในวันนี้ — กด <strong>"+ เพิ่มในวันนี้"</strong> เพื่อเพิ่มกิจกรรมได้เลย</div>`;
+          : `<div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:12px;">ยังไม่มีรายการแสดงในวันนี้</div>`;
 
         let statusText = 'จัดลำดับเอง (↑/↓) หรือให้ AI จัดลำดับไม่ย้อนไปมา';
         if (isManualEdit) {
@@ -3166,21 +3384,29 @@
 
     // Toggle Advanced Drawer in Composer
     document.getElementById('toggleAdvancedBtn').addEventListener('click', () => {
-      const drawer = document.getElementById('advancedDrawer');
-      drawer.classList.toggle('open');
+      document.getElementById('advancedDrawer').classList.toggle('open');
     });
 
-    // Submit Easy + Complex Add Form
+    // Submit Easy + Complex Add Form (with AI Auto-Day by Area)
     document.getElementById('addPlanForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const dayId = document.getElementById('planDaySelect').value;
+      const rawDayChoice = document.getElementById('planDaySelect').value;
       const area = document.getElementById('planAreaSelect').value;
       const cat = document.getElementById('planCatSelect').value;
       const title = document.getElementById('planTitleInput').value.trim();
       if (!title) return;
 
+      const aiMatchedDay = rawDayChoice === 'auto';
+      const dayId = aiMatchedDay ? aiPickBestDayForArea(area) : rawDayChoice;
+
+      let mealSlot = document.getElementById('planMealSlotSelect').value;
+      if (!mealSlot && /buffet|บุฟเฟต์/i.test(title)) {
+        mealSlot = 'lunch_buffet';
+      }
+      const isBuffet = mealSlot === 'lunch_buffet' || /buffet|บุฟเฟต์/i.test(title);
+
       const addressInput = document.getElementById('planAddressInput').value.trim();
-      const time = document.getElementById('planTimeInput').value.trim() || 'ตามสะดวก';
+      const time = document.getElementById('planTimeInput').value.trim() || (isBuffet ? '12:00 (บุฟเฟต์)' : 'ตามสะดวก');
       const cost = document.getElementById('planCostInput').value.trim();
       const reserveUrl = document.getElementById('planReserveInput').value.trim();
       const coordsRaw = document.getElementById('planCoordsInput').value.trim();
@@ -3193,7 +3419,7 @@
       const resolved = resolveLocationCoords(title, dayId, coordsRaw, area);
       const finalAddress = cleanAddressOnly(addressInput || resolved.address, area);
 
-      const desc = descInput || `โซน ${area} • คลิกเพื่อดูหมุดบนแผนที่`;
+      const desc = descInput || `โซน ${area} • ${aiMatchedDay ? `AI จัดเข้า ${dayId.toUpperCase()} ให้ตามโซน` : 'คลิกเพื่อดูหมุดบนแผนที่'}`;
 
       appState.customPins.push({
         id: pinId,
@@ -3218,6 +3444,8 @@
         id: taskId,
         time,
         cat,
+        mealSlot: mealSlot || undefined,
+        isBuffet,
         area,
         address: finalAddress,
         lat: resolved.lat,
@@ -3228,6 +3456,7 @@
         cost,
         reserveUrl,
         pinId,
+        aiMatchedDay,
         isCustom: true
       });
 
@@ -3237,6 +3466,7 @@
       saveState();
 
       document.getElementById('planTitleInput').value = '';
+      document.getElementById('planMealSlotSelect').value = '';
       document.getElementById('planAddressInput').value = '';
       document.getElementById('planTimeInput').value = '';
       document.getElementById('planCostInput').value = '';
@@ -3300,6 +3530,8 @@
       appState.orderSourceByDay = {};
       appState.manualEditDays = {};
       appState.completed = {};
+      appState.activeDayFilter = 'all';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
       lastAddedTaskId = null;
       clearSelectedSuggestion();
       saveState();
