@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tokyo Winter Trip 2026 | Dec 11 – Dec 16 (AI Day Match, 3 Meals + Lunch Buffet, Manual & AI Order)</title>
+  <title>Tokyo Winter Trip 2026 | Dec 11 – Dec 16 (Smart Proximity AI, Live Address Search, What to Buy, 3 Meals + Lunch Buffet)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -221,7 +221,7 @@
 
     .hero p {
       color: var(--text-muted);
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto 24px;
       font-size: 0.98rem;
     }
@@ -735,7 +735,7 @@
       text-decoration: underline;
     }
 
-    /* Easy + Complex Planner Composer with Live Place Autocomplete */
+    /* Easy + Complex Planner Composer with Live Place & Address Autocomplete */
     .planner-composer {
       background: var(--bg-card);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -767,7 +767,7 @@
 
     .quick-row {
       display: grid;
-      grid-template-columns: 185px 140px 145px 1fr auto;
+      grid-template-columns: 185px 155px 140px 1fr auto;
       gap: 10px;
       align-items: center;
     }
@@ -788,7 +788,7 @@
       border-color: var(--accent-blue);
     }
 
-    /* Place Search Autocomplete Dropdown */
+    /* Place & Address Search Autocomplete Dropdown */
     .place-autocomplete-wrap {
       position: relative;
       width: 100%;
@@ -801,7 +801,7 @@
     }
 
     .place-input-inner input {
-      padding-right: 110px;
+      padding-right: 118px;
     }
 
     .matched-pill {
@@ -830,12 +830,12 @@
       left: 0;
       right: 0;
       background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.55);
       border-radius: var(--radius-md);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
-      max-height: 290px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.82);
+      max-height: 310px;
       overflow-y: auto;
-      z-index: 999;
+      z-index: 1200;
       display: none;
     }
 
@@ -848,7 +848,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
-      background: rgba(30, 41, 59, 0.75);
+      background: rgba(30, 41, 59, 0.85);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
@@ -878,7 +878,7 @@
 
     .suggestion-item:hover,
     .suggestion-item.active {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
     }
 
     .suggestion-main {
@@ -1364,6 +1364,16 @@
       color: var(--text-muted);
     }
 
+    .task-buy-box {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #fef3c7;
+      background: rgba(251, 191, 36, 0.12);
+      border-left: 3px solid var(--accent-amber);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
     .task-tip {
       margin-top: 8px;
       font-size: 0.82rem;
@@ -1442,7 +1452,7 @@
       color: #064e3b;
     }
 
-    /* Extra Sections (Flex Weather & Konbini Guide) */
+    /* Extra Sections (Shopping / What to Buy, Flex Weather & Konbini Guide) */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -1581,14 +1591,14 @@
       </div>
       <div class="nav-actions">
         <button class="jump-add-btn" onclick="focusComposer('auto')">
-          🤖 AI เพิ่มที่เที่ยวตามโซน
+          🤖 AI เพิ่มที่เที่ยวใกล้กัน
         </button>
         <button class="jump-map-btn" onclick="document.getElementById('mapSection').scrollIntoView({behavior:'smooth'})">
           🗺️ ดูแผนที่ปักหมุด
         </button>
         <div class="sync-status">
           <span class="status-dot" id="syncDot"></span>
-          <span id="syncText">AI Day Match • 3 Meals + Lunch Buffet</span>
+          <span id="syncText">Smart Proximity AI • Live Address Search</span>
         </div>
       </div>
     </div>
@@ -1597,10 +1607,10 @@
   <main class="container">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-tag">❄️ Winter Family Trip • 3 Meals + Lunch Buffet • AI Area Day Match</div>
+      <div class="hero-tag">❄️ Winter Family Trip • Smart Proximity AI • What to Buy Guide • 3 Meals + Lunch Buffet</div>
       <h1>แผนเที่ยวโตเกียว 11 – 16 ธันวาคม 2026</h1>
       <p>
-        ครบ <strong>3 มื้อต่อวัน (เช้า • บุฟเฟต์กลางวัน • เย็น)</strong> เพิ่มที่เที่ยวแล้วให้ <strong>AI เลือกวันที่เข้ากับโซน</strong> ให้อัตโนมัติ จัดลำดับเอง (↑/↓) หรือเรียงไม่ย้อนไปมา พร้อมเปิด <strong>Google Maps</strong> ของแต่ละวัน
+        พิมพ์ชื่อสถานที่หรือที่อยู่แล้วเลือกจากรายการป๊อปอัป <strong>AI จะคำนวณระยะทางจริง (km)</strong> แล้วจัดลงวันที่อยู่ใกล้กันที่สุดให้อัตโนมัติ พร้อมแนะนำ <strong>สิ่งที่ควรซื้อ (What to Buy)</strong> และ <strong>3 มื้อ + บุฟเฟต์มื้อกลางวัน</strong>
       </p>
     </section>
 
@@ -1644,7 +1654,7 @@
         <div class="legend-item"><span class="legend-swatch" style="background:#fb923c;"></span> 7-Eleven / Lawson / FamilyMart</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span> มื้ออาหาร & บุฟเฟต์กลางวัน</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#818cf8;"></span> ที่เที่ยว & ไฟคริสต์มาส</div>
-        <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24;"></span> ช้อปปิ้ง</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24;"></span> ช้อปปิ้ง & ของฝาก</div>
         <div class="legend-item"><span class="legend-swatch" style="background:#38bdf8;"></span> การเดินทาง / รถไฟ</div>
       </div>
     </section>
@@ -1695,17 +1705,17 @@
       </div>
     </section>
 
-    <!-- Easy + Complex Add Activity Composer with AI Day Placement & Live Place Autocomplete -->
+    <!-- Easy + Complex Add Activity Composer with Proximity AI & Live Address Autocomplete -->
     <section class="planner-composer" id="plannerComposer">
       <div class="composer-top">
-        <h3>➕ เพิ่มกิจกรรม / ร้านอาหาร • ให้ AI เลือกวันที่เหมาะกับโซนให้อัตโนมัติ</h3>
-        <button type="button" class="advanced-toggle-btn" id="toggleAdvancedBtn">⚙️ รายละเอียดเพิ่มเติม (มื้ออาหาร / ที่อยู่ / พิกัด / ลิงก์จอง / งบ)</button>
+        <h3>➕ เพิ่มกิจกรรม / ที่อยู่ • AI จับคู่วันที่อยู่ใกล้กันที่สุดให้อัตโนมัติ</h3>
+        <button type="button" class="advanced-toggle-btn" id="toggleAdvancedBtn">⚙️ รายละเอียดเพิ่มเติม (ค้นหาที่อยู่ / สิ่งที่ควรซื้อ / มื้ออาหาร / ลิงก์จอง)</button>
       </div>
 
       <form id="addPlanForm" autocomplete="off">
         <div class="quick-row">
           <select class="field-control" id="planDaySelect" aria-label="เลือกวันหรือให้ AI เลือก">
-            <option value="auto">🤖 AI เลือกวันให้อัตโนมัติ</option>
+            <option value="auto">🤖 AI เลือกวันที่ใกล้กัน</option>
             <option value="day1">Day 1 (11 ธ.ค.)</option>
             <option value="day2">Day 2 (12 ธ.ค.)</option>
             <option value="day3">Day 3 (13 ธ.ค.)</option>
@@ -1714,12 +1724,14 @@
             <option value="day6">Day 6 (16 ธ.ค.)</option>
           </select>
 
-          <select class="field-control" id="planAreaSelect" aria-label="เลือกโซน">
+          <select class="field-control" id="planAreaSelect" aria-label="เลือกโซนหรือให้ AI ตรวจจับ">
+            <option value="auto">🧭 ตรวจจับโซนอัตโนมัติ</option>
             <option value="Ikebukuro">Ikebukuro</option>
             <option value="Shinjuku">Shinjuku</option>
             <option value="Shibuya">Shibuya</option>
             <option value="Roppongi">Roppongi</option>
             <option value="Ueno & Asakusa">Ueno & Asakusa</option>
+            <option value="Ginza & Tokyo">Ginza & Tokyo</option>
             <option value="Toyosu & Maihama">Toyosu & Maihama</option>
           </select>
 
@@ -1738,10 +1750,10 @@
                 type="text"
                 class="field-control"
                 id="planTitleInput"
-                placeholder="พิมพ์ชื่อที่เที่ยวหรือบุฟเฟต์มื้อกลางวัน เช่น Shibuya Sky, Asakusa Buffet..."
+                placeholder="พิมพ์ชื่อสถานที่หรือที่อยู่ เช่น Shibuya Sky, 2-24-12 Shibuya, Senso-ji..."
                 required
               />
-              <span class="matched-pill" id="matchedPlacePill">📍 เลือกพิกัดแล้ว</span>
+              <span class="matched-pill" id="matchedPlacePill">📍 ได้พิกัดแล้ว</span>
             </div>
             <div class="place-suggestions" id="placeSuggestions"></div>
           </div>
@@ -1749,8 +1761,21 @@
           <button type="submit" class="btn-primary">+ เพิ่มลงแผน</button>
         </div>
 
-        <!-- Complex Mode: Expandable full details -->
+        <!-- Complex Mode: Expandable full details + Live Address Search -->
         <div class="advanced-drawer" id="advancedDrawer">
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label class="field-label" for="planAddressInput">🏠 ค้นหาที่อยู่สำหรับ Google Maps (พิมพ์ชื่อถนน/เขต แล้วเลือกจากรายการป๊อปอัป)</label>
+            <div class="place-autocomplete-wrap" id="addressAutocompleteWrap">
+              <input type="text" class="field-control" id="planAddressInput" placeholder="พิมพ์ที่อยู่ เช่น 2-24-12 Shibuya, Roppongi 6-10-1, Asakusa..." />
+              <div class="place-suggestions" id="addressSuggestions"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="planBuyInput">🛍️ สิ่งที่ควรซื้อที่นี่ (What to Buy)</label>
+            <input type="text" class="field-control" id="planBuyInput" placeholder="เช่น Tokyo Banana, เสื้อกันหนาว Heattech, บัตร Suica..." />
+          </div>
+
           <div class="field-group">
             <label class="field-label" for="planMealSlotSelect">🍽️ ช่วงมื้ออาหาร (ถ้าเป็นมื้ออาหาร)</label>
             <select class="field-control" id="planMealSlotSelect">
@@ -1759,11 +1784,6 @@
               <option value="lunch_buffet">🍱 มื้อกลางวัน • บุฟเฟต์ (Lunch Buffet)</option>
               <option value="dinner">🌙 มื้อเย็น (Dinner)</option>
             </select>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="planAddressInput">🏠 ที่อยู่สำหรับ Google Maps (ภาษาอังกฤษ / ที่อยู่จริง)</label>
-            <input type="text" class="field-control" id="planAddressInput" placeholder="เช่น 2-24-12 Shibuya, Shibuya-ku, Tokyo" />
           </div>
 
           <div class="field-group">
@@ -1782,22 +1802,22 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="planCoordsInput">📍 พิกัดแผนที่ (อัปเดตอัตโนมัติเมื่อเลือกสถานที่)</label>
-            <input type="text" class="field-control" id="planCoordsInput" placeholder="35.xxxx, 139.xxxx หรือวางลิงก์แผนที่" />
+            <label class="field-label" for="planCoordsInput">📍 พิกัดแผนที่ (อัปเดตอัตโนมัติเมื่อเลือกสถานที่/ที่อยู่)</label>
+            <input type="text" class="field-control" id="planCoordsInput" placeholder="35.xxxx, 139.xxxx" />
           </div>
 
           <div class="field-group" style="grid-column: 1 / -1;">
             <label class="field-label" for="planDescInput">📝 รายละเอียด / วิธีเดินทาง</label>
-            <input type="text" class="field-control" id="planDescInput" placeholder="เช่น เดินจากสถานี 4 นาที รายการบุฟเฟต์..." />
+            <input type="text" class="field-control" id="planDescInput" placeholder="เช่น เดินจากสถานี 4 นาที..." />
           </div>
 
           <div class="field-group" style="grid-column: 1 / -1;">
             <label class="field-label" for="planTipInput">💡 ทิปส์เพิ่มเติม / ข้อควรระวัง</label>
-            <input type="text" class="field-control" id="planTipInput" placeholder="เช่น จองโต๊ะบุฟเฟต์ล่วงหน้าหรือไปก่อน 12:15" />
+            <input type="text" class="field-control" id="planTipInput" placeholder="เช่น ควรไปก่อน 17:30 เพื่อเลี่ยงคิวยาว" />
           </div>
 
           <div class="smart-parse-hint">
-            🤖 <strong>AI เลือกวันตามโซน:</strong> เมื่อเลือก <em>"AI เลือกวันให้อัตโนมัติ"</em> ระบบจะจับคู่วันที่มีกิจกรรมในโซนเดียวกันและยังไม่แน่นเกินไป แล้วใส่ลงวันนั้นให้ทันที
+            🤖 <strong>AI ฉลาดขึ้น:</strong> เมื่อเลือกสถานที่หรือที่อยู่ ระบบจะวัดระยะทางจริง (km) กับทุกจุดใน <strong>Day 1 – Day 6</strong> แล้วใส่ลงวันที่อยู่ใกล้กันที่สุด และจัดลำดับเส้นทางไม่ย้อนไปมาให้อัตโนมัติ
           </div>
         </div>
       </form>
@@ -1814,6 +1834,7 @@
         <button class="tab-btn" data-filter="day5">Day 5 (15 ธ.ค.)</button>
         <button class="tab-btn" data-filter="day6">Day 6 (16 ธ.ค.)</button>
         <button class="tab-btn" data-filter="buffet">🍱 บุฟเฟต์มื้อกลางวัน</button>
+        <button class="tab-btn" data-filter="buy">🛍️ สิ่งที่ควรซื้อ</button>
       </div>
       <div class="action-btns">
         <button class="btn-ghost" id="hideCompletedBtn">👁️ ซ่อนที่ติ๊กแล้ว</button>
@@ -1825,26 +1846,36 @@
     <!-- Itinerary Container -->
     <div id="itineraryRoot"></div>
 
-    <!-- Weather Flex & Konbini Guide -->
+    <!-- Shopping / What to Buy Guide + Flex Weather & Konbini Guide -->
     <section class="grid-2">
       <div class="info-panel">
-        <h3>⛅ แผนสำรองวันอากาศดี (DisneySea / เล่นสกี)</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
-          เช็กแอป <strong>Weathernews.jp</strong> (พยากรณ์แม่นระดับ 5 นาที) หากวันไหนฟ้าใส ลมไม่แรง สามารถสลับแผนได้ทันที:
-        </p>
+        <h3>🛍️ คู่มือสิ่งที่ควรซื้อในโตเกียว (What to Buy Guide)</h3>
         <div class="konbini-list">
           <div class="konbini-box">
-            <div class="konbini-name">🎢 Tokyo DisneySea (สลับแทน Day 4 หรือ Day 5)</div>
-            <div class="task-desc">นั่ง JR Saikyo/Yamanote ไป Shin-Kiba ต่อ JR Keiyo Line ลง Maihama (ประมาณ 45 นาทีจาก Ikebukuro)</div>
+            <div class="konbini-name">
+              <span>🚆 บัตรเดินทาง & ซิม (ซื้อวันแรกที่สนามบิน/สถานี)</span>
+              <span class="cat-tag cat-transit">Day 1</span>
+            </div>
+            <div class="task-desc"><strong>Welcome Suica / Pasmo</strong> สำหรับแตะขึ้นรถไฟและจ่ายร้านสะดวกซื้อ, ถุงร้อน <strong>Kairo (カイロ)</strong> แบบแปะ/กำมือสำหรับกันหนาวเดือนธันวาคม</div>
           </div>
           <div class="konbini-box">
-            <div class="konbini-name">🎿 เล่นสกี Gala Yuzawa (สลับแทน Day 3 หรือ Day 4)</div>
-            <div class="task-desc">นั่ง Shinkansen จากสถานี Ueno หรือ Tokyo ใช้เวลาเพียง 75 นาทีถึงลานสกีหน้าสถานีเลย</div>
+            <div class="konbini-name">
+              <span>🧥 เสื้อผ้ากันหนาว & ของใช้เด็ก/ครอบครัว</span>
+              <span class="cat-tag cat-shop">Ikebukuro</span>
+            </div>
+            <div class="task-desc"><strong>Nishimatsuya:</strong> เสื้อกันหนาว ถุงเท้าหนา ถุงมือเด็ก • <strong>Uniqlo / GU Sunshine City:</strong> เสื้อ Heattech Extra Warm, เสื้อขนเป็ด Ultra Light Down</div>
           </div>
           <div class="konbini-box">
-            <div class="konbini-name">📝 โน้ตย่อ / เช็กลิสต์ของครอบครัว</div>
+            <div class="konbini-name">
+              <span>🍫 ขนมของฝากยอดฮิต & ยา/สกินแคร์ (Tax-Free)</span>
+              <span class="cat-tag cat-shop">Don Quijote / Costco</span>
+            </div>
+            <div class="task-desc"><strong>ขนม:</strong> Tokyo Banana, Royce Nama Chocolate, Shiroi Koibito, KitKat ชาเขียว, Pocky รสพิเศษ • <strong>ยา/ความงาม:</strong> แผ่นแปะแก้ปวดขา Roihi-Tsuboko, วิตามิน DHC, ลิปมัน DHC, มาส์กหน้า LuLuLun</div>
+          </div>
+          <div class="konbini-box">
+            <div class="konbini-name">📝 ลิสต์ของที่ต้องซื้อของครอบครัว (เพิ่ม/ลบได้)</div>
             <form class="custom-add-form" id="customNoteForm">
-              <input type="text" class="custom-input" id="customNoteInput" placeholder="เช่น ซื้อขนม Tokyo Banana, เช็กพยากรณ์อากาศ..." required />
+              <input type="text" class="custom-input" id="customNoteInput" placeholder="เช่น ซื้อขนม Tokyo Banana 2 กล่อง, ถุงมือเด็ก..." required />
               <button type="submit" class="btn-primary">+ เพิ่ม</button>
             </form>
             <div id="customNotesList" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;"></div>
@@ -1853,38 +1884,36 @@
       </div>
 
       <div class="info-panel">
-        <h3>🏪 คู่มือ Konbini รอบ Toyoko Inn Ikebukuro</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
-          รอบโรงแรมตึก 1 และตึก 2 (ฝั่งทางออก Kita-guchi / 20a) มีร้านสะดวกซื้อเปิด 24 ชม. เดินแค่ 1–2 นาที:
-        </p>
+        <h3>🏪 คู่มือ Konbini & แผนสำรองวันอากาศดี</h3>
         <div class="konbini-list">
           <div class="konbini-box">
             <div class="konbini-name">
-              <span>🟢 7-Eleven Ikebukuro 2-Chome</span>
-              <span class="cat-tag cat-konbini">เดิน 1 นาที</span>
+              <span>🟢 7-Eleven Ikebukuro 2-Chome (เดิน 1 นาที)</span>
+              <span class="cat-tag cat-konbini">สิ่งที่ควรซื้อ</span>
             </div>
-            <div class="task-desc">กดเงินตู้ Seven Bank, ซื้อสมูทตี้ผลไม้ปั่นสดในตู้แช่, แซนด์วิชไข่ต้ม, ไก่ทอด Nanachiki และเติมบัตร Suica/IC</div>
+            <div class="task-desc">สมูทตี้ผลไม้ปั่นสดในตู้แช่, แซนด์วิชไข่ต้ม (Tamago Sando), ไก่ทอด Nanachiki, กดเงินตู้ Seven Bank และเติมบัตร Suica</div>
           </div>
           <div class="konbini-box">
             <div class="konbini-name">
-              <span>🔵 Lawson Ikebukuro Kita-guchi</span>
-              <span class="cat-tag cat-konbini">เดิน 2 นาที</span>
+              <span>🔵 Lawson & 🟩 FamilyMart (เดิน 2 นาที)</span>
+              <span class="cat-tag cat-konbini">สิ่งที่ควรซื้อ</span>
             </div>
-            <div class="task-desc">ต้องลองไก่ทอด Karaage-kun (รสดั้งเดิม/ชีส), โรลเค้กครีมสด Uchi Café และพุดดิ้ง</div>
+            <div class="task-desc"><strong>Lawson:</strong> ไก่ทอด Karaage-kun, โรลเค้ก Uchi Café • <strong>FamilyMart:</strong> ไก่ทอด Famichiki, ถุงเท้าลายเส้นสี</div>
           </div>
           <div class="konbini-box">
-            <div class="konbini-name">
-              <span>🟩 FamilyMart Ikebukuro North Exit</span>
-              <span class="cat-tag cat-konbini">เดิน 2 นาที</span>
-            </div>
-            <div class="task-desc">ไก่ทอด Famichiki กรอบฉ่ำ, ถุงเท้าลายเส้นสีอันโด่งดัง และกาแฟ Famima Café</div>
+            <div class="konbini-name">🎢 Tokyo DisneySea (สลับแทน Day 4 หรือ Day 5)</div>
+            <div class="task-desc">เช็กแอป <strong>Weathernews.jp</strong> หากฟ้าใส สามารถนั่งรถไฟไป Maihama (45 นาที) — ควรซื้อที่คาดผม Duffy & Friends และป๊อปคอร์นถังลิมิเต็ด</div>
+          </div>
+          <div class="konbini-box">
+            <div class="konbini-name">🎿 เล่นสกี Gala Yuzawa (สลับแทน Day 3 หรือ Day 4)</div>
+            <div class="task-desc">นั่ง Shinkansen จาก Ueno/Tokyo 75 นาทีถึงลานสกีหน้าสถานี</div>
           </div>
         </div>
       </div>
     </section>
 
     <footer>
-      Tokyo Family Trip Planner (Dec 11–16, 2026) • AI Area Day Match • 3 Meals + Lunch Buffet • Manual & AI Order
+      Tokyo Family Trip Planner (Dec 11–16, 2026) • Smart Proximity AI • Live Photon/OSM Address Search • What to Buy Guide
     </footer>
   </main>
 
@@ -1910,26 +1939,28 @@
 
     const DEFAULT_HOTEL_ORIGIN = 'Toyoko Inn Tokyo Ikebukuro Kita-guchi No.2, 2-51-2 Ikebukuro, Toshima-ku, Tokyo, Japan';
 
-    // Curated Tokyo Place Directory (including Lunch Buffets & Spots)
+    // Curated Tokyo Place & Street Address Directory (with What to Buy suggestions)
     const curatedTokyoPlaces = [
-      { name: 'Shibuya Sky', address: '2-24-12 Shibuya, Shibuya-ku, Tokyo 150-6145, Japan', sub: 'Shibuya Scramble Square, Shibuya, Tokyo', lat: 35.6584, lng: 139.7022, cat: 'spot', area: 'Shibuya' },
-      { name: 'Shibuya Crossing', address: '2-2-1 Dogenzaka, Shibuya-ku, Tokyo 150-0043, Japan', sub: 'Dogenzaka, Shibuya, Tokyo', lat: 35.6595, lng: 139.7004, cat: 'spot', area: 'Shibuya' },
-      { name: 'Senso-ji Temple', address: '2-3-1 Asakusa, Taito-ku, Tokyo 111-0032, Japan', sub: '2-3-1 Asakusa, Taito, Tokyo', lat: 35.7148, lng: 139.7967, cat: 'spot', area: 'Ueno & Asakusa' },
-      { name: 'Tokyo Skytree', address: '1-1-2 Oshiage, Sumida-ku, Tokyo 131-0045, Japan', sub: '1-1-2 Oshiage, Sumida, Tokyo', lat: 35.7101, lng: 139.8107, cat: 'spot', area: 'Ueno & Asakusa' },
-      { name: 'Tokyo Tower', address: '4-2-8 Shibakoen, Minato-ku, Tokyo 105-0011, Japan', sub: '4-2-8 Shibakoen, Minato, Tokyo', lat: 35.6586, lng: 139.7454, cat: 'spot', area: 'Roppongi' },
-      { name: 'teamLab Planets TOKYO', address: '6-1-16 Toyosu, Koto-ku, Tokyo 135-0061, Japan', sub: '6-1-16 Toyosu, Koto, Tokyo', lat: 35.6491, lng: 139.7898, cat: 'spot', area: 'Toyosu & Maihama' },
-      { name: 'Tokyo DisneySea', address: '1-13 Maihama, Urayasu, Chiba 279-8511, Japan', sub: '1-13 Maihama, Urayasu, Chiba', lat: 35.6267, lng: 139.8851, cat: 'spot', area: 'Toyosu & Maihama' },
-      { name: 'Ueno Park', address: '5-20 Uenokoen, Taito-ku, Tokyo 110-0007, Japan', sub: 'Uenokoen, Taito, Tokyo', lat: 35.7148, lng: 139.7732, cat: 'spot', area: 'Ueno & Asakusa' },
-      { name: 'Meiji Jingu Shrine', address: '1-1 Yoyogikamizonocho, Shibuya-ku, Tokyo 151-8557, Japan', sub: '1-1 Yoyogikamizonocho, Shibuya, Tokyo', lat: 35.6764, lng: 139.6993, cat: 'spot', area: 'Shibuya' },
-      { name: 'Akihabara Electric Town', address: '1-15 Sotokanda, Chiyoda-ku, Tokyo 101-0021, Japan', sub: 'Sotokanda, Chiyoda, Tokyo', lat: 35.6984, lng: 139.7731, cat: 'shop', area: 'Ueno & Asakusa' },
-      { name: 'Sunshine City Lunch Buffet', address: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630, Japan', sub: 'Sunshine City, Ikebukuro, Tokyo', lat: 35.7295, lng: 139.7191, cat: 'food', mealSlot: 'lunch_buffet', area: 'Ikebukuro' },
-      { name: 'Shinjuku Prince Hotel Lunch Buffet', address: '1-30-1 Kabukicho, Shinjuku-ku, Tokyo 160-8487, Japan', sub: 'Kabukicho, Shinjuku, Tokyo', lat: 35.6947, lng: 139.7014, cat: 'food', mealSlot: 'lunch_buffet', area: 'Shinjuku' },
-      { name: 'Shibuya Hikarie Lunch Buffet', address: '2-21-1 Shibuya, Shibuya-ku, Tokyo 150-8510, Japan', sub: '2-21-1 Shibuya, Shibuya, Tokyo', lat: 35.6590, lng: 139.7035, cat: 'food', mealSlot: 'lunch_buffet', area: 'Shibuya' },
-      { name: 'Roppongi Hills Lunch Buffet', address: '6-10-1 Roppongi, Minato-ku, Tokyo 106-6108, Japan', sub: '6-10-1 Roppongi, Minato, Tokyo', lat: 35.6604, lng: 139.7292, cat: 'food', mealSlot: 'lunch_buffet', area: 'Roppongi' },
-      { name: 'Asakusa View Hotel Lunch Buffet', address: '3-17-1 Nishiasakusa, Taito-ku, Tokyo 111-8765, Japan', sub: '3-17-1 Nishiasakusa, Taito, Tokyo', lat: 35.7165, lng: 139.7918, cat: 'food', mealSlot: 'lunch_buffet', area: 'Ueno & Asakusa' },
-      { name: 'Toyosu Market Lunch Buffet', address: '6-6-1 Toyosu, Koto-ku, Tokyo 135-0061, Japan', sub: '6-6-1 Toyosu, Koto, Tokyo', lat: 35.6458, lng: 139.7826, cat: 'food', mealSlot: 'lunch_buffet', area: 'Toyosu & Maihama' },
-      { name: 'Ichiran Ramen Ikebukuro', address: '1-39-11 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-0013, Japan', sub: '1-39-11 Higashi-Ikebukuro, Toshima, Tokyo', lat: 35.7306, lng: 139.7131, cat: 'food', mealSlot: 'dinner', area: 'Ikebukuro' },
-      { name: 'Gyukatsu Motomura Shinjuku Honten', address: '3-32-2 Shinjuku, Shinjuku-ku, Tokyo 160-0022, Japan', sub: '3-32-2 Shinjuku, Shinjuku, Tokyo', lat: 35.6909, lng: 139.7003, cat: 'food', mealSlot: 'dinner', area: 'Shinjuku' }
+      { name: 'Shibuya Sky', address: '2-24-12 Shibuya, Shibuya-ku, Tokyo 150-6145, Japan', sub: '2-24-12 Shibuya, Shibuya-ku, Tokyo', lat: 35.6584, lng: 139.7022, cat: 'spot', area: 'Shibuya', whatToBuy: 'ของที่ระลึก Shibuya Sky และขนมลิมิเต็ดชั้น 1 Shibuya Scramble Square' },
+      { name: 'Shibuya Crossing & Hachiko', address: '2-2-1 Dogenzaka, Shibuya-ku, Tokyo 150-0043, Japan', sub: '2-2-1 Dogenzaka, Shibuya-ku, Tokyo', lat: 35.6595, lng: 139.7004, cat: 'spot', area: 'Shibuya', whatToBuy: 'เสื้อผ้าสตรีทแวร์ & ของฝากฮาจิโกะที่ Shibuya109 / MEGA Don Quijote Shibuya' },
+      { name: 'Meiji Jingu Shrine & Harajuku', address: '1-1 Yoyogikamizonocho, Shibuya-ku, Tokyo 151-8557, Japan', sub: '1-1 Yoyogikamizonocho, Shibuya-ku, Tokyo', lat: 35.6764, lng: 139.6993, cat: 'spot', area: 'Shibuya', whatToBuy: 'เครื่องรางศาลเจ้าเมจิ และเครป/ขนมย่าน Takeshita Street' },
+      { name: 'Senso-ji Temple & Nakamise Street', address: '2-3-1 Asakusa, Taito-ku, Tokyo 111-0032, Japan', sub: '2-3-1 Asakusa, Taito-ku, Tokyo', lat: 35.7148, lng: 139.7967, cat: 'spot', area: 'Ueno & Asakusa', whatToBuy: 'ขนม Ningyo-yaki ไส้ถั่วแดง, เซมเบ้ปิ้งสด, เครื่องรางวัดอาซากุสะ และพัดญี่ปุ่น' },
+      { name: 'Tokyo Skytree & Solamachi', address: '1-1-2 Oshiage, Sumida-ku, Tokyo 131-0045, Japan', sub: '1-1-2 Oshiage, Sumida-ku, Tokyo', lat: 35.7101, lng: 139.8107, cat: 'spot', area: 'Ueno & Asakusa', whatToBuy: 'ของที่ระลึกโตเกียวสกายทรี, Tokyo Banana ลายสกายทรี และสินค้าคาแรกเตอร์ใน Solamachi' },
+      { name: 'Ueno Park & Ameyoko Market', address: '5-20 Uenokoen, Taito-ku, Tokyo 110-0007, Japan', sub: '5-20 Uenokoen, Taito-ku, Tokyo', lat: 35.7148, lng: 139.7732, cat: 'shop', area: 'Ueno & Asakusa', whatToBuy: 'ขนมญี่ปุ่นราคาส่ง, ชาเขียวมัทฉะ, ผลไม้สด และรองเท้าผ้าใบย่าน Ameyoko' },
+      { name: 'Akihabara Electric Town', address: '1-15 Sotokanda, Chiyoda-ku, Tokyo 101-0021, Japan', sub: '1-15 Sotokanda, Chiyoda-ku, Tokyo', lat: 35.6984, lng: 139.7731, cat: 'shop', area: 'Ueno & Asakusa', whatToBuy: 'ฟิกเกอร์ การ์ดเกม กาชาปอง และอุปกรณ์อิเล็กทรอนิกส์ปลอดภาษีที่ Yodobashi Akiba' },
+      { name: 'Tokyo Tower', address: '4-2-8 Shibakoen, Minato-ku, Tokyo 105-0011, Japan', sub: '4-2-8 Shibakoen, Minato-ku, Tokyo', lat: 35.6586, lng: 139.7454, cat: 'spot', area: 'Roppongi', whatToBuy: 'โมเดล Tokyo Tower และขนมของฝากในอาคาร FootTown' },
+      { name: 'Roppongi Hills & Keyakizaka', address: '6-10-1 Roppongi, Minato-ku, Tokyo 106-6108, Japan', sub: '6-10-1 Roppongi, Minato-ku, Tokyo', lat: 35.6604, lng: 139.7292, cat: 'spot', area: 'Roppongi', whatToBuy: 'ช็อกโกแลต & ขนมพรีเมียมช่วงเทศกาลคริสต์มาสใน Roppongi Hills' },
+      { name: 'teamLab Borderless Azabudai Hills', address: '1-2-4 Azabudai, Minato-ku, Tokyo 106-0041, Japan', sub: '1-2-4 Azabudai, Minato-ku, Tokyo', lat: 35.6606, lng: 139.7417, cat: 'spot', area: 'Roppongi', whatToBuy: 'เบเกอรี่และขนมฝรั่งเศสใน Azabudai Hills Market' },
+      { name: 'Ginza Six & Chuo-dori', address: '6-10-1 Ginza, Chuo-ku, Tokyo 104-0061, Japan', sub: '6-10-1 Ginza, Chuo-ku, Tokyo', lat: 35.6696, lng: 139.7640, cat: 'shop', area: 'Ginza & Tokyo', whatToBuy: 'ขนมญี่ปุ่นพรีเมียมชั้น B2 Ginza Six, Uniqlo Flagship 12 ชั้น และเครื่องเขียน Itoya' },
+      { name: 'Tokyo Station Character Street', address: '1-9-1 Marunouchi, Chiyoda-ku, Tokyo 100-0005, Japan', sub: '1-9-1 Marunouchi, Chiyoda-ku, Tokyo', lat: 35.6812, lng: 139.7671, cat: 'shop', area: 'Ginza & Tokyo', whatToBuy: 'ขนมของฝากโตเกียวตัวท็อป (NewYork Perfect Cheese, Tokyo Banana) และสินค้า Pokemon/Ghibli' },
+      { name: 'teamLab Planets TOKYO', address: '6-1-16 Toyosu, Koto-ku, Tokyo 135-0061, Japan', sub: '6-1-16 Toyosu, Koto-ku, Tokyo', lat: 35.6491, lng: 139.7898, cat: 'spot', area: 'Toyosu & Maihama', whatToBuy: 'ราเมนวีแกนและของที่ระลึก teamLab Toyosu' },
+      { name: 'Tokyo DisneySea', address: '1-13 Maihama, Urayasu, Chiba 279-8511, Japan', sub: '1-13 Maihama, Urayasu, Chiba', lat: 35.6267, lng: 139.8851, cat: 'spot', area: 'Toyosu & Maihama', whatToBuy: 'ตุ๊กตา Duffy & Friends, ที่คาดผม และถังป๊อปคอร์นลิมิเต็ด' },
+      { name: 'Shinjuku Gyoen & Shinjuku Station', address: '3-38-1 Shinjuku, Shinjuku-ku, Tokyo 160-0022, Japan', sub: '3-38-1 Shinjuku, Shinjuku-ku, Tokyo', lat: 35.6896, lng: 139.7006, cat: 'spot', area: 'Shinjuku', whatToBuy: 'กล้อง/แกดเจ็ตที่ Yodobashi Shinjuku และขนมใต้ดินห้าง Isetan Shinjuku' },
+      { name: 'Don Quijote Ikebukuro East Exit', address: '1-43-12 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022, Japan', sub: '1-43-12 Minami-Ikebukuro, Toshima-ku, Tokyo', lat: 35.7294, lng: 139.7135, cat: 'shop', area: 'Ikebukuro', whatToBuy: 'ขนม KitKat, คอลลาเจน/วิตามิน, แผ่นแปะแก้ปวดขา และของฝากปลอดภาษี 24 ชม.' },
+      { name: 'Sunshine City Lunch Buffet', address: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630, Japan', sub: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo', lat: 35.7295, lng: 139.7191, cat: 'food', mealSlot: 'lunch_buffet', area: 'Ikebukuro', whatToBuy: 'สินค้า Pokemon Center Mega Tokyo และเสื้อกันหนาว Uniqlo' },
+      { name: 'Shinjuku Prince Hotel Lunch Buffet', address: '1-30-1 Kabukicho, Shinjuku-ku, Tokyo 160-8487, Japan', sub: '1-30-1 Kabukicho, Shinjuku-ku, Tokyo', lat: 35.6947, lng: 139.7014, cat: 'food', mealSlot: 'lunch_buffet', area: 'Shinjuku', whatToBuy: 'ขนมของฝากญี่ปุ่นที่ Don Quijote Shinjuku Kabukicho ใกล้โรงแรม' },
+      { name: 'Shibuya Hikarie Lunch Buffet', address: '2-21-1 Shibuya, Shibuya-ku, Tokyo 150-8510, Japan', sub: '2-21-1 Shibuya, Shibuya-ku, Tokyo', lat: 35.6590, lng: 139.7035, cat: 'food', mealSlot: 'lunch_buffet', area: 'Shibuya', whatToBuy: 'เบเกอรี่และขนมฝรั่งเศสชั้น B2 Shibuya Hikarie' },
+      { name: 'Asakusa View Hotel Lunch Buffet', address: '3-17-1 Nishiasakusa, Taito-ku, Tokyo 111-8765, Japan', sub: '3-17-1 Nishiasakusa, Taito-ku, Tokyo', lat: 35.7165, lng: 139.7918, cat: 'food', mealSlot: 'lunch_buffet', area: 'Ueno & Asakusa', whatToBuy: 'ขนมญี่ปุ่นโบราณและของฝากย่านอาซากุสะ' }
     ];
 
     // Default Map Pins
@@ -2032,7 +2063,7 @@
         label: '🍱',
         lat: 35.7289,
         lng: 139.7118,
-        note: 'มื้อกลางวัน & บุฟเฟต์/จานหมุน'
+        note: 'มื้อเย็นซูชิสายพาน'
       },
       {
         id: 'roppongi_xmas',
@@ -2047,16 +2078,28 @@
         note: 'ไฟคริสต์มาสและวิวโตเกียวทาวเวอร์'
       },
       {
+        id: 'shibuya_hikarie',
+        name: 'Shibuya Hikarie',
+        address: '2-21-1 Shibuya, Shibuya-ku, Tokyo 150-8510, Japan',
+        group: 'day4',
+        day: 'day4',
+        color: '#fb7185',
+        label: '🍱',
+        lat: 35.6590,
+        lng: 139.7035,
+        note: 'บุฟเฟต์มื้อกลางวัน & เดินเล่น Shibuya'
+      },
+      {
         id: 'hama_sushi',
         name: 'Hama-Sushi Ikebukuro',
         address: '1-29-1 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022, Japan',
         group: 'day4',
         day: 'day4',
         color: '#fb7185',
-        label: '🍱',
+        label: '🍽',
         lat: 35.7310,
         lng: 139.7105,
-        note: 'บุฟเฟต์กลางวัน & มื้ออาหารยืดหยุ่น'
+        note: 'มื้อเย็นย่าน Ikebukuro'
       },
       {
         id: 'motomura',
@@ -2068,7 +2111,7 @@
         label: '🍱',
         lat: 35.6909,
         lng: 139.7003,
-        note: 'มื้อกลางวันสายกิน Shinjuku',
+        note: 'สายกิน Shinjuku',
         reserveUrl: 'https://www.tablecheck.com/en/shops/gyukatsu-motomura-nishishinjuku/reserve',
         reserveLabel: 'จอง Gyukatsu Motomura ↗'
       },
@@ -2098,12 +2141,12 @@
       }
     ];
 
-    // Default Itinerary Days: Every day has 3 meals (Breakfast, Lunch Buffet, Dinner) + Spots/Activities
+    // Default Itinerary Days: Balanced across Tokyo areas + 3 meals + Lunch Buffet + What to Buy
     const defaultItineraryDays = [
       {
         id: 'day1',
         title: 'Day 1 • ศุกร์ 11 ธ.ค. 2026 — ถึงโตเกียว & เดินเล่นอิเคะบุคุโระ',
-        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) เช็กอินตึก 2 เดินสำรวจ Ikebukuro',
+        subtitle: 'โซน Ikebukuro • ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) & เช็กอินตึก 2',
         hotelBadge: 'พัก ตึก 2',
         areaBadge: 'Ikebukuro',
         tasks: [
@@ -2114,8 +2157,9 @@
             mealSlot: 'breakfast',
             area: 'Ikebukuro',
             address: '2-46-3 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
-            title: 'มื้อเช้า: แซนด์วิช กาแฟร้อน & ผลไม้สด (7-Eleven / โรงแรม)',
+            title: 'มื้อเช้า: แซนด์วิช กาแฟร้อน & ผลไม้สด (7-Eleven / สถานี)',
             desc: 'เติมพลังมื้อเช้าแบบไว ๆ ก่อนเริ่มเดินเที่ยวและเช็กอิน',
+            whatToBuy: 'บัตร Welcome Suica/IC, ถุงร้อน Kairo กันหนาว และสมูทตี้ผลไม้ปั่น 7-Eleven',
             pinId: '7eleven_ike'
           },
           {
@@ -2148,6 +2192,7 @@
             address: '3-1 Higashi-Ikebukuro, Toshima-ku, Tokyo 170-8630, Japan',
             title: 'เดินเล่น Sunshine City Ikebukuro',
             desc: 'เดินย่อย ชมบรรยากาศไฟหน้าหนาวและร้านค้าในห้าง',
+            whatToBuy: 'เสื้อกันหนาว Heattech ที่ Uniqlo, สินค้า Pokemon Center Mega Tokyo และขนมญี่ปุ่น',
             pinId: 'sunshine'
           },
           {
@@ -2165,8 +2210,8 @@
       },
       {
         id: 'day2',
-        title: 'Day 2 • เสาร์ 12 ธ.ค. 2026 — สลับตึกโรงแรม & บุฟเฟต์กลางวัน',
-        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) ฝากกระเป๋าย้ายไปตึก 1 และช้อปปิ้ง',
+        title: 'Day 2 • เสาร์ 12 ธ.ค. 2026 — สลับตึกโรงแรม & ช้อปปิ้ง Ikebukuro',
+        subtitle: 'โซน Ikebukuro • ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) & ย้ายไปตึก 1',
         hotelBadge: 'ย้ายไป ตึก 1',
         warnBadge: 'Switch Building',
         areaBadge: 'Ikebukuro',
@@ -2212,6 +2257,7 @@
             address: '2-65-18 Ikebukuro, Toshima-ku, Tokyo 171-0014, Japan',
             title: 'แวะช้อปปิ้งที่ Nishimatsuya',
             desc: 'เลือกซื้อเสื้อผ้ากันหนาวและของใช้จุกจิก',
+            whatToBuy: 'เสื้อกันหนาวเด็ก/ผู้ใหญ่, ถุงเท้ากันหนาว, ถุงมือ และของใช้จำเป็นในญี่ปุ่น',
             pinId: 'nishimatsuya'
           },
           {
@@ -2230,7 +2276,7 @@
       {
         id: 'day3',
         title: 'Day 3 • อาทิตย์ 13 ธ.ค. 2026 — กลับตึก 2 & ไฟคริสต์มาส Roppongi Hills',
-        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) ย้ายกลับตึก 2 และชมไฟช่วงค่ำ',
+        subtitle: 'โซน Roppongi / Tokyo Tower • ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น)',
         hotelBadge: 'กลับ ตึก 2',
         warnBadge: 'Switch Back',
         areaBadge: 'Roppongi',
@@ -2274,8 +2320,9 @@
             cat: 'spot',
             area: 'Roppongi',
             address: '6-10-1 Roppongi, Minato-ku, Tokyo 106-6108, Japan',
-            title: 'ชมไฟคริสต์มาส Roppongi Hills',
+            title: 'ชมไฟคริสต์มาส Roppongi Hills & วิว Tokyo Tower',
             desc: 'ถ่ายรูป Keyakizaka Illumination และวิวเมืองยามค่ำคืน',
+            whatToBuy: 'ขนมคริสต์มาส & ช็อกโกแลตพรีเมียมใน Roppongi Hills',
             pinId: 'roppongi_xmas'
           },
           {
@@ -2293,8 +2340,8 @@
       },
       {
         id: 'day4',
-        title: 'Day 4 • จันทร์ 14 ธ.ค. 2026 — วันสบาย ๆ / ยืดหยุ่นตามอากาศ',
-        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) พักต่อเนื่องตึก 2 ปรับได้ตามอากาศ',
+        title: 'Day 4 • จันทร์ 14 ธ.ค. 2026 — โซน Shibuya / ยืดหยุ่นตามอากาศ',
+        subtitle: 'โซน Shibuya • ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) ปรับได้ตามอากาศ',
         hotelBadge: 'พัก ตึก 2',
         areaBadge: 'Shibuya',
         tasks: [
@@ -2317,10 +2364,11 @@
             isBuffet: true,
             area: 'Shibuya',
             address: '2-21-1 Shibuya, Shibuya-ku, Tokyo 150-8510, Japan',
-            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวันย่าน Shibuya',
-            desc: 'บุฟเฟต์มื้อกลางวันเติมพลังเต็มที่ (หรือสลับเป็นมื้อกลางวัน DisneySea / สกี หากเปลี่ยนแผน)',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวันย่าน Shibuya Hikarie',
+            desc: 'บุฟเฟต์มื้อกลางวันเติมพลังเต็มที่ (หรือสลับเป็น DisneySea / สกี หากฟ้าใส)',
+            whatToBuy: 'ขนมเบเกอรี่ชั้น B2 Shibuya Hikarie และของฝากย่าน Shibuya',
             tip: 'หากอากาศดีฟ้าใส สามารถสลับไป Tokyo DisneySea หรือ Gala Yuzawa ได้',
-            pinId: 'hama_sushi'
+            pinId: 'shibuya_hikarie'
           },
           {
             id: 'd4_m3',
@@ -2338,7 +2386,7 @@
       {
         id: 'day5',
         title: 'Day 5 • อังคาร 15 ธ.ค. 2026 — สายกิน Shinjuku • บุฟเฟต์ & ราเมน',
-        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) คืนสุดท้ายที่ตึก 2',
+        subtitle: 'โซน Shinjuku • ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) คืนสุดท้ายที่ตึก 2',
         hotelBadge: 'พัก ตึก 2',
         areaBadge: 'Shinjuku',
         tasks: [
@@ -2360,19 +2408,10 @@
             mealSlot: 'lunch_buffet',
             isBuffet: true,
             area: 'Shinjuku',
-            address: '1-30-1 Kabukicho, Shinjuku-ku, Tokyo 160-8487, Japan',
-            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวัน Shinjuku',
-            desc: 'บุฟเฟต์มื้อกลางวันจัดเต็มหลากหลายเมนู ก่อนแวะ Gyukatsu Motomura / เดินเล่น Shinjuku',
-            pinId: 'motomura'
-          },
-          {
-            id: 'd5_1',
-            time: '15:00',
-            cat: 'food',
-            area: 'Shinjuku',
             address: '3-32-2 Shinjuku, Shinjuku-ku, Tokyo 160-0022, Japan',
-            title: 'แวะ Gyukatsu Motomura Shinjuku Honten',
-            desc: 'เนื้อชุบเกล็ดขนมปังทอดกรอบ ย่างเพิ่มบนเตาหินร้อนตามชอบ',
+            title: 'มื้อกลางวัน (บุฟเฟต์): บุฟเฟต์มื้อกลางวัน Shinjuku & Gyukatsu Motomura',
+            desc: 'อิ่มมื้อกลางวันจัดเต็มย่าน Shinjuku ก่อนเดินช้อปปิ้งรอบสถานี',
+            whatToBuy: 'เครื่องสำอาง/ยาที่ Matsumoto Kiyoshi Shinjuku และขนมใต้ดินห้าง Isetan / Lumine',
             pinId: 'motomura'
           },
           {
@@ -2391,7 +2430,7 @@
       {
         id: 'day6',
         title: 'Day 6 • พุธ 16 ธ.ค. 2026 — ช้อปส่งท้าย & เดินทางกลับ',
-        subtitle: 'ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น) เช็กเอาต์และเดินทางกลับ',
+        subtitle: 'โซน Toyosu / Costco & Airport • ครบ 3 มื้อ (เช้า • บุฟเฟต์กลางวัน • เย็น)',
         hotelBadge: 'Check-out',
         areaBadge: 'Toyosu & Maihama',
         tasks: [
@@ -2436,6 +2475,7 @@
             address: '2-337-1 Shinmisato, Misato, Saitama 341-0009, Japan',
             title: 'แวะช้อปของฝาก / Costco & เดินทางกลับ',
             desc: 'เลือกซื้อขนมและของฝากติดไม้ติดมือก่อนมุ่งหน้าสู่สนามบิน',
+            whatToBuy: 'ขนมแพ็กใหญ่ Costco Japan, Tokyo Banana, Royce และของฝาก Duty Free สนามบิน',
             pinId: 'costco_tokyo'
           }
         ]
@@ -2443,7 +2483,7 @@
     ];
 
     // State Management
-    const STORAGE_KEY = 'tokyo_2026_trip_state_v8';
+    const STORAGE_KEY = 'tokyo_2026_trip_state_v9';
     let appState = {
       completed: {},
       customNotes: [],
@@ -2515,37 +2555,6 @@
       return ordered;
     }
 
-    // AI Day Placement by Area: picks the best day matching the area and balance
-    function aiPickBestDayForArea(areaName) {
-      const target = (areaName || '').toLowerCase();
-      let bestDayId = 'day1';
-      let bestScore = -Infinity;
-
-      defaultItineraryDays.forEach((day, idx) => {
-        const tasks = getRawCombinedDayTasks(day);
-        let score = 0;
-
-        if (day.areaBadge && day.areaBadge.toLowerCase().includes(target)) {
-          score += 50;
-        }
-        const areaMatches = tasks.filter(t => (t.area || '').toLowerCase() === target).length;
-        score += areaMatches * 25;
-
-        // Avoid overloading already packed days
-        score -= tasks.length * 4;
-
-        // Slight preference for mid-trip days (Day 2-5) when tie
-        if (idx >= 1 && idx <= 4) score += 2;
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestDayId = day.id;
-        }
-      });
-
-      return bestDayId;
-    }
-
     function haversineKm(a, b) {
       const toRad = d => (d * Math.PI) / 180;
       const R = 6371;
@@ -2566,6 +2575,90 @@
         return { lat: loc.lat, lng: loc.lng };
       }
       return null;
+    }
+
+    // Detect area automatically from place text or coordinates
+    function detectAreaFromTextOrCoords(text, coords) {
+      const s = (text || '').toLowerCase();
+      if (/shibuya|harajuku|meiji|yoyogi|omotesando|ebisu|daikanyama/.test(s)) return 'Shibuya';
+      if (/shinjuku|kabukicho|okubo|takadanobaba/.test(s)) return 'Shinjuku';
+      if (/roppongi|tokyo tower|azabudai|minato|shibakoen|odaiba/.test(s)) return 'Roppongi';
+      if (/asakusa|senso|ueno|skytree|oshiage|akihabara|taito|sumida/.test(s)) return 'Ueno & Asakusa';
+      if (/ginza|tokyo station|marunouchi|nihonbashi|tsukiji|chiyoda|chuo/.test(s)) return 'Ginza & Tokyo';
+      if (/toyosu|disney|maihama|costco|shinmisato|koto|urayasu/.test(s)) return 'Toyosu & Maihama';
+      if (/ikebukuro|sunshine|toshima/.test(s)) return 'Ikebukuro';
+
+      if (coords && typeof coords.lat === 'number' && typeof coords.lng === 'number') {
+        const hubs = [
+          { area: 'Ikebukuro', lat: 35.7295, lng: 139.7109 },
+          { area: 'Shinjuku', lat: 35.6909, lng: 139.7003 },
+          { area: 'Shibuya', lat: 35.6595, lng: 139.7004 },
+          { area: 'Roppongi', lat: 35.6604, lng: 139.7292 },
+          { area: 'Ueno & Asakusa', lat: 35.7148, lng: 139.7860 },
+          { area: 'Ginza & Tokyo', lat: 35.6750, lng: 139.7650 },
+          { area: 'Toyosu & Maihama', lat: 35.6491, lng: 139.7898 }
+        ];
+        let nearest = hubs[0];
+        let minD = Infinity;
+        hubs.forEach(h => {
+          const d = haversineKm(coords, h);
+          if (d < minD) {
+            minD = d;
+            nearest = h;
+          }
+        });
+        return nearest.area;
+      }
+
+      return 'Ikebukuro';
+    }
+
+    // Smart Proximity AI: finds the day whose stops are geographically closest to the new place
+    function aiPickClosestDay(newCoords, detectedArea) {
+      let bestDayId = 'day4';
+      let bestScore = -Infinity;
+      let bestDistKm = null;
+
+      defaultItineraryDays.forEach((day, idx) => {
+        const tasks = getRawCombinedDayTasks(day);
+        let score = 0;
+
+        // 1. Real physical proximity to stops already on that day (excluding the Ikebukuro hotel base so Ikebukuro doesn't hijack every day)
+        let minStopKm = Infinity;
+        tasks.forEach(t => {
+          if (t.cat === 'hotel') return;
+          const c = getTaskCoords(t);
+          if (c && newCoords) {
+            const d = haversineKm(newCoords, c);
+            if (d < minStopKm) minStopKm = d;
+          }
+        });
+
+        if (minStopKm < Infinity) {
+          // Very strong reward if within 0 - 3 km of existing day stops
+          score += Math.max(0, 90 - minStopKm * 12);
+        }
+
+        // 2. Area match bonus
+        const areaLower = (detectedArea || '').toLowerCase();
+        if (day.areaBadge && day.areaBadge.toLowerCase().includes(areaLower)) {
+          score += 35;
+        }
+        const sameAreaCount = tasks.filter(t => t.cat !== 'hotel' && (t.area || '').toLowerCase() === areaLower).length;
+        score += sameAreaCount * 15;
+
+        // 3. Load balancing: avoid stuffing Day 1/Day 2 when Day 3-5 have room
+        score -= tasks.length * 3.5;
+        if (idx >= 2 && idx <= 4) score += 4;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestDayId = day.id;
+          bestDistKm = minStopKm < Infinity ? minStopKm : null;
+        }
+      });
+
+      return { dayId: bestDayId, distKm: bestDistKm };
     }
 
     function computeNoBacktrackOrder(tasks, startPoint) {
@@ -2700,6 +2793,7 @@
           Shibuya: 'Shibuya, Shibuya-ku, Tokyo, Japan',
           Roppongi: 'Roppongi, Minato-ku, Tokyo, Japan',
           'Ueno & Asakusa': 'Asakusa, Taito-ku, Tokyo, Japan',
+          'Ginza & Tokyo': 'Ginza, Chuo-ku, Tokyo, Japan',
           'Toyosu & Maihama': 'Toyosu, Koto-ku, Tokyo, Japan'
         };
         return areaMap[fallbackArea] || 'Ikebukuro, Toshima-ku, Tokyo, Japan';
@@ -2742,7 +2836,7 @@
       return buildGoogleMapsAddressUrl(addrs);
     }
 
-    function resolveLocationCoords(title, dayId, rawCoords, areaName) {
+    function resolveLocationCoords(title, rawCoords, areaName) {
       if (selectedSuggestion && typeof selectedSuggestion.lat === 'number' && typeof selectedSuggestion.lng === 'number') {
         return {
           lat: selectedSuggestion.lat,
@@ -2780,6 +2874,7 @@
         Shibuya: { lat: 35.6595, lng: 139.7004, address: 'Shibuya, Shibuya-ku, Tokyo, Japan' },
         Roppongi: { lat: 35.6620, lng: 139.7305, address: 'Roppongi, Minato-ku, Tokyo, Japan' },
         'Ueno & Asakusa': { lat: 35.7145, lng: 139.7860, address: 'Asakusa, Taito-ku, Tokyo, Japan' },
+        'Ginza & Tokyo': { lat: 35.6750, lng: 139.7650, address: 'Ginza, Chuo-ku, Tokyo, Japan' },
         'Toyosu & Maihama': { lat: 35.6490, lng: 139.7950, address: 'Toyosu, Koto-ku, Tokyo, Japan' }
       };
 
@@ -2788,76 +2883,94 @@
       return { lat: base.lat + step, lng: base.lng - step, inferred: true, address: base.address };
     }
 
-    // Live Place Autocomplete
+    // Live Place & Address Autocomplete (Photon OpenStreetMap API biased to Tokyo + Local Directory)
     const titleInputEl = document.getElementById('planTitleInput');
+    const addrInputEl = document.getElementById('planAddressInput');
     const suggestionsBoxEl = document.getElementById('placeSuggestions');
+    const addrSuggestionsBoxEl = document.getElementById('addressSuggestions');
     const matchedPillEl = document.getElementById('matchedPlacePill');
+
     let searchDebounceTimer = null;
     let activeSearchController = null;
     let currentSuggestions = [];
     let highlightedIndex = -1;
+    let activeTargetBox = suggestionsBoxEl;
 
     function clearSelectedSuggestion() {
       selectedSuggestion = null;
       matchedPillEl.classList.remove('visible');
     }
 
-    function applySuggestion(item) {
+    function applySuggestion(item, sourceField = 'title') {
       selectedSuggestion = item;
-      titleInputEl.value = item.name;
+      const detectedArea = item.area || detectAreaFromTextOrCoords(`${item.name} ${item.address || ''}`, { lat: item.lat, lng: item.lng });
+      item.area = detectedArea;
+
+      if (sourceField === 'address') {
+        addrInputEl.value = cleanAddressOnly(item.address || item.sub, detectedArea);
+        if (!titleInputEl.value.trim()) {
+          titleInputEl.value = item.name;
+        }
+      } else {
+        titleInputEl.value = item.name;
+        addrInputEl.value = cleanAddressOnly(item.address || item.sub, detectedArea);
+      }
+
       matchedPillEl.classList.add('visible');
 
       if (item.cat) document.getElementById('planCatSelect').value = item.cat;
-      if (item.area) document.getElementById('planAreaSelect').value = item.area;
+      document.getElementById('planAreaSelect').value = detectedArea;
       if (item.mealSlot) document.getElementById('planMealSlotSelect').value = item.mealSlot;
-
-      const addrInputEl = document.getElementById('planAddressInput');
-      if (addrInputEl) {
-        addrInputEl.value = cleanAddressOnly(item.address || item.sub, item.area);
+      if (item.whatToBuy && !document.getElementById('planBuyInput').value.trim()) {
+        document.getElementById('planBuyInput').value = item.whatToBuy;
       }
+
       document.getElementById('planCoordsInput').value = `${item.lat.toFixed(5)}, ${item.lng.toFixed(5)}`;
       const descEl = document.getElementById('planDescInput');
       if (!descEl.value.trim() && (item.address || item.sub)) {
         descEl.value = item.address || item.sub;
       }
 
-      closeSuggestions();
+      closeAllSuggestions();
     }
 
-    function closeSuggestions() {
+    function closeAllSuggestions() {
       suggestionsBoxEl.classList.remove('open');
       suggestionsBoxEl.innerHTML = '';
+      addrSuggestionsBoxEl.classList.remove('open');
+      addrSuggestionsBoxEl.innerHTML = '';
       currentSuggestions = [];
       highlightedIndex = -1;
     }
 
-    function inferCategoryFromOSM(osmClass, osmType) {
-      if (osmClass === 'amenity' && ['restaurant', 'cafe', 'fast_food', 'bar', 'izakaya', 'food_court'].includes(osmType)) return 'food';
-      if (osmClass === 'shop' || osmType === 'mall' || osmType === 'department_store') return 'shop';
-      if (osmClass === 'tourism' && ['hotel', 'hostel', 'guest_house'].includes(osmType)) return 'hotel';
-      if (osmClass === 'railway' || osmType === 'station') return 'transit';
-      if (osmType === 'convenience') return 'konbini';
+    function inferCategoryFromPhoton(osmKey, osmValue) {
+      if (osmKey === 'amenity' && ['restaurant', 'cafe', 'fast_food', 'bar', 'izakaya', 'food_court'].includes(osmValue)) return 'food';
+      if (osmKey === 'shop' || osmValue === 'mall' || osmValue === 'department_store') return 'shop';
+      if (osmKey === 'tourism' && ['hotel', 'hostel', 'guest_house'].includes(osmValue)) return 'hotel';
+      if (osmKey === 'railway' || osmValue === 'station') return 'transit';
+      if (osmValue === 'convenience') return 'konbini';
       return 'spot';
     }
 
-    function renderSuggestionsList(items, isLoading = false, queryText = '') {
+    function renderSuggestionsList(targetBox, sourceField, items, isLoading = false, queryText = '') {
+      activeTargetBox = targetBox;
       currentSuggestions = items;
       highlightedIndex = -1;
 
       if (items.length === 0 && !isLoading) {
-        suggestionsBoxEl.innerHTML = `
+        targetBox.innerHTML = `
           <div class="suggestion-status">
-            ไม่พบชื่อสถานที่ที่ตรงเป๊ะในรายการ — สามารถกด <strong>"+ เพิ่มลงแผน"</strong> เพื่อเพิ่ม "${queryText}" ได้เลย
+            ไม่พบที่อยู่ที่ตรงเป๊ะ — สามารถกด <strong>"+ เพิ่มลงแผน"</strong> เพื่อเพิ่ม "${queryText}" ได้เลย
           </div>
         `;
-        suggestionsBoxEl.classList.add('open');
+        targetBox.classList.add('open');
         return;
       }
 
       const headerHtml = `
         <div class="suggestion-header">
-          <span>📍 เลือกสถานที่เพื่อดึงพิกัด & โซนสำหรับ AI จัดวัน</span>
-          <span>${isLoading ? 'กำลังค้นหาเพิ่มเติม...' : `${items.length} รายการ`}</span>
+          <span>📍 เลือกสถานที่ / ที่อยู่ (AI จะจับคู่กับวันที่อยู่ใกล้กันให้อัตโนมัติ)</span>
+          <span>${isLoading ? 'กำลังค้นหา...' : `${items.length} รายการ`}</span>
         </div>
       `;
 
@@ -2867,122 +2980,145 @@
             <div class="suggestion-title">${item.name} ${item.mealSlot === 'lunch_buffet' ? '🍱' : ''}</div>
             <div class="suggestion-sub">${item.address || item.sub || `${item.lat.toFixed(4)}, ${item.lng.toFixed(4)}`}</div>
           </div>
-          <span class="suggestion-badge">${item.area || (item.source === 'osm' ? 'OSM Map' : 'Tokyo Hit')}</span>
+          <span class="suggestion-badge">${item.area || 'Tokyo'}</span>
         </button>
       `).join('');
 
-      suggestionsBoxEl.innerHTML = headerHtml + rowsHtml;
-      suggestionsBoxEl.classList.add('open');
+      targetBox.innerHTML = headerHtml + rowsHtml;
+      targetBox.classList.add('open');
 
-      suggestionsBoxEl.querySelectorAll('.suggestion-item').forEach(btn => {
+      targetBox.querySelectorAll('.suggestion-item').forEach(btn => {
         btn.addEventListener('mousedown', (e) => {
           e.preventDefault();
           const idx = parseInt(btn.dataset.sugIdx, 10);
           if (currentSuggestions[idx]) {
-            applySuggestion(currentSuggestions[idx]);
+            applySuggestion(currentSuggestions[idx], sourceField);
           }
         });
       });
     }
 
-    async function searchPlaces(query) {
+    async function searchPlacesAndAddresses(query, targetBox, sourceField, inputEl) {
       const q = query.trim();
       if (q.length < 2) {
-        closeSuggestions();
+        closeAllSuggestions();
         return;
       }
 
       const lower = q.toLowerCase();
       const localMatches = curatedTokyoPlaces
-        .filter(p => p.name.toLowerCase().includes(lower) || (p.address || '').toLowerCase().includes(lower) || p.sub.toLowerCase().includes(lower) || (p.area || '').toLowerCase().includes(lower))
+        .filter(p =>
+          p.name.toLowerCase().includes(lower) ||
+          (p.address || '').toLowerCase().includes(lower) ||
+          p.sub.toLowerCase().includes(lower) ||
+          (p.area || '').toLowerCase().includes(lower)
+        )
         .slice(0, 5)
         .map(p => ({ ...p, source: 'preset' }));
 
-      renderSuggestionsList(localMatches, true, q);
+      renderSuggestionsList(targetBox, sourceField, localMatches, true, q);
 
       if (activeSearchController) activeSearchController.abort();
       activeSearchController = new AbortController();
 
       try {
-        const searchQ = /tokyo|japan|โตเกียว/i.test(q) ? q : `${q} Tokyo`;
-        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(searchQ)}&countrycodes=jp&limit=6&addressdetails=1`;
-        const res = await fetch(url, {
-          signal: activeSearchController.signal,
-          headers: { 'Accept-Language': 'en' }
-        });
-        if (!res.ok) throw new Error('Search failed');
-        const data = await res.json();
+        const searchQ = /tokyo|japan|chiba|saitama/i.test(q) ? q : `${q} Tokyo`;
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(searchQ)}&lat=35.6895&lon=139.6917&limit=7&lang=en`;
+        const res = await fetch(url, { signal: activeSearchController.signal });
+        if (!res.ok) throw new Error('Photon search failed');
+        const geojson = await res.json();
 
-        const osmMatches = data.map(row => {
-          const shortName = row.name || (row.display_name ? row.display_name.split(',')[0] : q);
-          const fullAddr = cleanAddressOnly(row.display_name || `${shortName}, Tokyo, Japan`);
-          const cleanAddress = row.display_name
-            ? cleanAddressOnly(row.display_name.split(',').slice(1, 5).join(','))
-            : 'Tokyo, Japan';
+        const photonMatches = (geojson.features || []).map(feat => {
+          const props = feat.properties || {};
+          const coords = (feat.geometry && feat.geometry.coordinates) || [139.71, 35.73];
+          const lng = parseFloat(coords[0]);
+          const lat = parseFloat(coords[1]);
+          const shortName = props.name || [props.housenumber, props.street].filter(Boolean).join(' ') || q;
+          const parts = [
+            [props.housenumber, props.street].filter(Boolean).join(' '),
+            props.district || props.locality || props.suburb,
+            props.city || props.county || 'Tokyo',
+            props.postcode,
+            props.country || 'Japan'
+          ].filter(Boolean);
+          const fullAddr = cleanAddressOnly(parts.join(', '));
+          const detectedArea = detectAreaFromTextOrCoords(`${shortName} ${fullAddr}`, { lat, lng });
+
           return {
             name: shortName,
             address: fullAddr,
-            sub: cleanAddress || 'Tokyo, Japan',
-            lat: parseFloat(row.lat),
-            lng: parseFloat(row.lon),
-            cat: inferCategoryFromOSM(row.class, row.type),
-            source: 'osm'
+            sub: fullAddr,
+            lat,
+            lng,
+            cat: inferCategoryFromPhoton(props.osm_key, props.osm_value),
+            area: detectedArea,
+            source: 'photon'
           };
         });
 
         const combined = [...localMatches];
-        osmMatches.forEach(osm => {
+        photonMatches.forEach(pm => {
           const dup = combined.some(c =>
-            c.name.toLowerCase() === osm.name.toLowerCase() &&
-            Math.abs(c.lat - osm.lat) < 0.002
+            c.name.toLowerCase() === pm.name.toLowerCase() &&
+            Math.abs(c.lat - pm.lat) < 0.002
           );
-          if (!dup) combined.push(osm);
+          if (!dup) combined.push(pm);
         });
 
-        if (titleInputEl.value.trim() === q) {
-          renderSuggestionsList(combined.slice(0, 8), false, q);
+        if (inputEl.value.trim() === q) {
+          renderSuggestionsList(targetBox, sourceField, combined.slice(0, 8), false, q);
         }
       } catch (err) {
-        if (err.name !== 'AbortError' && titleInputEl.value.trim() === q) {
-          renderSuggestionsList(localMatches, false, q);
+        if (err.name !== 'AbortError' && inputEl.value.trim() === q) {
+          renderSuggestionsList(targetBox, sourceField, localMatches, false, q);
         }
       }
     }
 
-    titleInputEl.addEventListener('input', () => {
-      clearSelectedSuggestion();
-      clearTimeout(searchDebounceTimer);
-      const val = titleInputEl.value;
-      if (val.trim().length < 2) {
-        closeSuggestions();
-        return;
-      }
-      searchDebounceTimer = setTimeout(() => searchPlaces(val), 280);
-    });
+    function wireAutocompleteInput(inputEl, targetBox, sourceField) {
+      inputEl.addEventListener('input', () => {
+        clearSelectedSuggestion();
+        clearTimeout(searchDebounceTimer);
+        const val = inputEl.value;
+        if (val.trim().length < 2) {
+          closeAllSuggestions();
+          return;
+        }
+        searchDebounceTimer = setTimeout(() => {
+          searchPlacesAndAddresses(val, targetBox, sourceField, inputEl);
+        }, 240);
+      });
 
-    titleInputEl.addEventListener('keydown', (e) => {
-      if (!suggestionsBoxEl.classList.contains('open') || currentSuggestions.length === 0) return;
-      const items = suggestionsBoxEl.querySelectorAll('.suggestion-item');
+      inputEl.addEventListener('keydown', (e) => {
+        if (!targetBox.classList.contains('open') || currentSuggestions.length === 0) return;
+        const items = targetBox.querySelectorAll('.suggestion-item');
 
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        highlightedIndex = (highlightedIndex + 1) % items.length;
-        items.forEach((el, i) => el.classList.toggle('active', i === highlightedIndex));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        highlightedIndex = (highlightedIndex - 1 + items.length) % items.length;
-        items.forEach((el, i) => el.classList.toggle('active', i === highlightedIndex));
-      } else if (e.key === 'Enter' && highlightedIndex >= 0) {
-        e.preventDefault();
-        applySuggestion(currentSuggestions[highlightedIndex]);
-      } else if (e.key === 'Escape') {
-        closeSuggestions();
-      }
-    });
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          highlightedIndex = (highlightedIndex + 1) % items.length;
+          items.forEach((el, i) => el.classList.toggle('active', i === highlightedIndex));
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          highlightedIndex = (highlightedIndex - 1 + items.length) % items.length;
+          items.forEach((el, i) => el.classList.toggle('active', i === highlightedIndex));
+        } else if (e.key === 'Enter' && highlightedIndex >= 0) {
+          e.preventDefault();
+          applySuggestion(currentSuggestions[highlightedIndex], sourceField);
+        } else if (e.key === 'Escape') {
+          closeAllSuggestions();
+        }
+      });
+    }
+
+    wireAutocompleteInput(titleInputEl, suggestionsBoxEl, 'title');
+    wireAutocompleteInput(addrInputEl, addrSuggestionsBoxEl, 'address');
 
     document.addEventListener('click', (e) => {
-      if (!document.getElementById('placeAutocompleteWrap').contains(e.target)) {
-        closeSuggestions();
+      if (
+        !document.getElementById('placeAutocompleteWrap').contains(e.target) &&
+        !document.getElementById('addressAutocompleteWrap').contains(e.target)
+      ) {
+        closeAllSuggestions();
       }
     });
 
@@ -3215,16 +3351,16 @@
           if (appState.completed[t.id]) completedTasks++;
         });
 
+        let filteredByTab = dayTasks;
         if (appState.activeDayFilter === 'buffet') {
-          const buffetOnly = dayTasks.filter(t => t.mealSlot === 'lunch_buffet' || t.isBuffet);
-          if (buffetOnly.length === 0) return;
+          filteredByTab = dayTasks.filter(t => t.mealSlot === 'lunch_buffet' || t.isBuffet);
+          if (filteredByTab.length === 0) return;
+        } else if (appState.activeDayFilter === 'buy') {
+          filteredByTab = dayTasks.filter(t => !!(t.whatToBuy && t.whatToBuy.trim()));
+          if (filteredByTab.length === 0) return;
         } else if (appState.activeDayFilter !== 'all' && appState.activeDayFilter !== day.id) {
           return;
         }
-
-        const filteredByTab = appState.activeDayFilter === 'buffet'
-          ? dayTasks.filter(t => t.mealSlot === 'lunch_buffet' || t.isBuffet)
-          : dayTasks;
 
         const visibleTasks = filteredByTab.filter(t => !(appState.hideCompleted && appState.completed[t.id]));
         const dayGmapsUrl = getDayGoogleMapsUrl(day);
@@ -3267,7 +3403,7 @@
                         <span class="cat-tag cat-${task.cat}">${catLabels[task.cat] || task.cat}</span>
                         ${task.area ? `<span class="cost-pill">📍 ${task.area}</span>` : ''}
                         ${task.cost ? `<span class="cost-pill">💴 ${task.cost}</span>` : ''}
-                        ${task.aiMatchedDay ? `<span class="ai-day-badge">🤖 AI จัดเข้าวันนี้ (โซน ${task.area})</span>` : ''}
+                        ${task.aiMatchedDay ? `<span class="ai-day-badge">🤖 AI จัดเข้าวันนี้${typeof task.aiDistKm === 'number' ? ` (ห่างจุดอื่น ~${task.aiDistKm.toFixed(1)} กม.)` : ''}</span>` : ''}
                         ${task.isCustom ? `<span class="custom-badge">เพิ่มใหม่</span>` : ''}
                       </div>
                       <div class="task-right-controls">
@@ -3285,6 +3421,7 @@
                     <div class="task-title ${hasPin ? 'clickable-place-title' : ''}" ${hasPin ? `onclick="focusPin('${task.pinId}')"` : ''}>${task.title}</div>
                     ${mapsAddr ? `<div class="task-desc" style="font-size:0.8rem;color:#cbd5e1;margin-bottom:2px;">${mapsAddr}</div>` : ''}
                     ${task.desc ? `<div class="task-desc">${task.desc}</div>` : ''}
+                    ${task.whatToBuy ? `<div class="task-buy-box">🛍️ <strong>สิ่งที่ควรซื้อ (What to Buy):</strong> ${task.whatToBuy}</div>` : ''}
                     ${task.tip ? `<div class="task-tip">💡 ${task.tip}</div>` : ''}
                     <div class="task-links-row">
                       ${hasPin ? `<button type="button" class="fly-pin-btn" onclick="focusPin('${task.pinId}')">📍 ดูหมุดบนแผนที่</button>` : ''}
@@ -3370,7 +3507,7 @@
         const row = document.createElement('div');
         row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:rgba(30,41,59,0.7);border-radius:8px;font-size:0.86rem;';
         row.innerHTML = `
-          <span>• ${note}</span>
+          <span>🛍️ ${note}</span>
           <button type="button" style="background:none;border:none;color:#fb7185;cursor:pointer;font-weight:700;" aria-label="ลบ">✕</button>
         `;
         row.querySelector('button').addEventListener('click', () => {
@@ -3387,17 +3524,32 @@
       document.getElementById('advancedDrawer').classList.toggle('open');
     });
 
-    // Submit Easy + Complex Add Form (with AI Auto-Day by Area)
+    // Submit Easy + Complex Add Form (Smart Proximity AI + Auto-Route Order)
     document.getElementById('addPlanForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const rawDayChoice = document.getElementById('planDaySelect').value;
-      const area = document.getElementById('planAreaSelect').value;
+      const rawAreaChoice = document.getElementById('planAreaSelect').value;
       const cat = document.getElementById('planCatSelect').value;
       const title = document.getElementById('planTitleInput').value.trim();
       if (!title) return;
 
+      const addressInput = document.getElementById('planAddressInput').value.trim();
+      const buyInput = document.getElementById('planBuyInput').value.trim();
+      const coordsRaw = document.getElementById('planCoordsInput').value.trim();
+
+      // Detect real area from title/address/selected suggestion before resolving coords
+      const preArea = rawAreaChoice === 'auto'
+        ? detectAreaFromTextOrCoords(`${title} ${addressInput}`, selectedSuggestion)
+        : rawAreaChoice;
+
+      const resolved = resolveLocationCoords(title, coordsRaw, preArea);
+      const finalArea = rawAreaChoice === 'auto'
+        ? detectAreaFromTextOrCoords(`${title} ${addressInput} ${resolved.address || ''}`, resolved)
+        : rawAreaChoice;
+
       const aiMatchedDay = rawDayChoice === 'auto';
-      const dayId = aiMatchedDay ? aiPickBestDayForArea(area) : rawDayChoice;
+      const aiPick = aiMatchedDay ? aiPickClosestDay(resolved, finalArea) : { dayId: rawDayChoice, distKm: null };
+      const dayId = aiPick.dayId;
 
       let mealSlot = document.getElementById('planMealSlotSelect').value;
       if (!mealSlot && /buffet|บุฟเฟต์/i.test(title)) {
@@ -3405,21 +3557,18 @@
       }
       const isBuffet = mealSlot === 'lunch_buffet' || /buffet|บุฟเฟต์/i.test(title);
 
-      const addressInput = document.getElementById('planAddressInput').value.trim();
       const time = document.getElementById('planTimeInput').value.trim() || (isBuffet ? '12:00 (บุฟเฟต์)' : 'ตามสะดวก');
       const cost = document.getElementById('planCostInput').value.trim();
       const reserveUrl = document.getElementById('planReserveInput').value.trim();
-      const coordsRaw = document.getElementById('planCoordsInput').value.trim();
       const descInput = document.getElementById('planDescInput').value.trim();
       const tip = document.getElementById('planTipInput').value.trim();
 
       const taskId = 'custom_' + Date.now();
       const pinId = 'custom_pin_' + Date.now();
       const vis = catVisuals[cat] || { color: '#38bdf8', icon: '★' };
-      const resolved = resolveLocationCoords(title, dayId, coordsRaw, area);
-      const finalAddress = cleanAddressOnly(addressInput || resolved.address, area);
+      const finalAddress = cleanAddressOnly(addressInput || resolved.address, finalArea);
 
-      const desc = descInput || `โซน ${area} • ${aiMatchedDay ? `AI จัดเข้า ${dayId.toUpperCase()} ให้ตามโซน` : 'คลิกเพื่อดูหมุดบนแผนที่'}`;
+      const desc = descInput || `โซน ${finalArea} • ${aiMatchedDay ? `AI จับคู่เข้า ${dayId.toUpperCase()} เพราะอยู่ใกล้จุดอื่นในวันนั้น` : 'คลิกเพื่อดูหมุดบนแผนที่'}`;
 
       appState.customPins.push({
         id: pinId,
@@ -3431,7 +3580,7 @@
         label: vis.icon,
         lat: resolved.lat,
         lng: resolved.lng,
-        note: `${area} • ${time}`,
+        note: `${finalArea} • ${time}`,
         reserveUrl: reserveUrl || undefined,
         reserveLabel: reserveUrl ? 'จองออนไลน์ ↗' : undefined
       });
@@ -3446,28 +3595,34 @@
         cat,
         mealSlot: mealSlot || undefined,
         isBuffet,
-        area,
+        area: finalArea,
         address: finalAddress,
         lat: resolved.lat,
         lng: resolved.lng,
         title,
         desc,
+        whatToBuy: buyInput || undefined,
         tip,
         cost,
         reserveUrl,
         pinId,
         aiMatchedDay,
+        aiDistKm: aiPick.distKm,
         isCustom: true
       });
 
+      // Automatically optimize the route order of that day so stops don't backtrack
+      optimizeDayRoute(dayId);
+
       lastAddedTaskId = taskId;
       clearSelectedSuggestion();
-      closeSuggestions();
+      closeAllSuggestions();
       saveState();
 
       document.getElementById('planTitleInput').value = '';
       document.getElementById('planMealSlotSelect').value = '';
       document.getElementById('planAddressInput').value = '';
+      document.getElementById('planBuyInput').value = '';
       document.getElementById('planTimeInput').value = '';
       document.getElementById('planCostInput').value = '';
       document.getElementById('planReserveInput').value = '';
